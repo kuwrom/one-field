@@ -1,66 +1,53 @@
 """Gravitationally induced entanglement: what the framework predicts for two masses in superposition.
 
-THE QUESTION. Two masses, each in a superposition of two places and
-interacting only through gravity, pick up a phase that depends on both
-places. If gravity's mediator can carry the masses' joint state, the
-masses entangle. If it records which place each mass is in, the
-superposition decoheres. If it is a classical field, no entanglement
-forms (Bose et al., arXiv:1707.06050; Marletto and Vedral,
+THE QUESTION. Two masses, each in a superposition of two places and interacting only through gravity,
+pick up a phase that depends on both places. If gravity's mediator can carry the masses'
+joint state, the masses entangle. If it records which place each mass is in, the superposition decoheres.
+If it is a classical field, no entanglement forms (Bose et al., arXiv:1707.06050;
+Marletto and Vedral,
 arXiv:1707.06036). What does the framework say, and what ends it?
 
-PREMISES. P1 records are primitive: a phase between two branches of
-one closure is a record, a ratio of two clocks (bell.py,
-gates_as_records.py). P2 the web holds no stochastic term: every edge
-is a registered backreaction, and none reads a branch (root.py, THE
-KERNEL). P3 the metric is the second order
-common mode bilinear of the carrier, a quantum field, and its kernel is
-the massless spin-2 pole (composite_pole.py, gate T). P4 the engine's
-G (root.py). P5 the setup of Bose et al.: m = 1e-14 kg, superposition
-Delta x = 250 um, trap separation d = 450 um, interaction time
-tau = 2.5 s, the branch state mapped to two spins.
+PREMISES. P1 records are primitive: a phase between two branches of one closure is a record, a ratio
+of two clocks (bell.py,
+gates_as_records.py). P2 the web holds no stochastic term: every edge is a registered backreaction,
+and none reads a branch (root.py, THE KERNEL). P3 the metric is the second order
+common mode bilinear of the carrier, a quantum field, and its kernel is the massless spin-2 pole (composite_pole.py,
+gate T). P4 the engine's G (root.py). P5 the setup of Bose et al.: m = 1e-14 kg,
+superposition Delta x = 250 um, trap separation d = 450 um, interaction time tau = 2.5 s, the branch
+state mapped to two spins.
 
 STATEMENTS (the numbers below check each one).
 
   Q1 (the phase). Each branch pair (i, j) acquires
-     phi_ij = G m^2 tau/(hbar d_ij), with d_ij = d, d - Delta x,
-     d + Delta x: 0.352 at d, 0.791 at the closest approach and 0.226
-     at the farthest. The nonseparable part,
+     phi_ij = G m^2 tau/(hbar d_ij), with d_ij = d, d - Delta x, d + Delta x: 0.352 at d, 0.791 at
+     the closest approach and 0.226 at the farthest. The nonseparable part,
      Phi = phi_LL + phi_RR - phi_LR - phi_RL, is -0.314.
-  Q2 (the reading). The mediator is the common mode, a composite of the
-     quantum carrier (P3). The field each branch configuration produces
-     is a function of the branch positions.  No quanta are radiated at
-     this order, so the field returns to the vacuum when the branches
-     recombine.  It keeps no record of the branch, and the branches keep
-     their relative phases (P1). The masses entangle: with the engine's
+  Q2 (the reading). The mediator is the common mode, a composite of the quantum carrier (P3). The
+     field each branch configuration produces is a function of the branch positions.  No quanta are
+     radiated at this order, so the field returns to the vacuum when the branches recombine.  It
+     keeps no record of the branch, and the branches keep their relative phases (P1). The masses entangle:
+     with the engine's
      G the concurrence |sin(Phi/2)| is 0.156 of a maximum of 1.  The 55
-     ppm between the engine's G and the recommended value moves it by
-     under 1e-5. The concurrence is basis free. The relative phases the
-     paper quotes, -0.2 and 0.7, exceed the 0.44 and -0.13 that its
-     stated parameters give here.  Its witness value 1.16 rests on
-     them.
-  Q3 (the alternatives). A classical mediator acts by local operations
-     and classical communication, which leave the product state
-     separable: concurrence 0, separable by construction. A
+     ppm between the engine's G and the recommended value moves it by under 1e-5. The concurrence is
+     basis free. The relative phases the paper quotes, -0.2 and 0.7, exceed the 0.44 and -0.13 that
+     its stated parameters give here.  Its witness value 1.16 rests on them.
+  Q3 (the alternatives). A classical mediator acts by local operations and classical communication,
+     which leave the product state separable: concurrence 0, separable by construction. A
      gravitational collapse at the Diosi-Penrose rate
-     Gamma = E_Delta/hbar, with E_Delta = (12/5) G m^2/R for two uniform
-     spheres of radius 1 um displaced by more than their size, gives
-     tau_DP = 6.6 ms, under a three hundredth of tau: the coherence is
-     gone before the phase forms. The web carries no such term (P2).
+     Gamma = E_Delta/hbar, with E_Delta = (12/5) G m^2/R for two uniform spheres of radius 1 um
+     displaced by more than their size, gives tau_DP = 6.6 ms, under a three hundredth of tau: the
+     coherence is gone before the phase forms. The web carries no such term (P2).
 
-RESULT. The framework predicts gravitationally induced entanglement at
-the Newtonian phase, and no gravitational decoherence.  The reason is
-that the mediator is a composite of the quantum carrier, and the web
-holds no stochastic term. Linearized quantized gravity makes the same
-prediction.  The experiment therefore tests the framework against
-classical mediators and collapse models, not against other quantum
-readings of gravity.  The reading fails if a BMV class experiment, with
-its environmental decoherence controlled, finds the spins separable at
-the predicted phase.  It also fails on any measured gravity sourced
-decoherence rate.
+RESULT. The framework predicts gravitationally induced entanglement at the Newtonian phase, and no
+gravitational decoherence.  The reason is that the mediator is a composite of the quantum carrier,
+and the web holds no stochastic term. Linearized quantized gravity makes the same prediction.  The
+experiment therefore tests the framework against classical mediators and collapse models, not
+against other quantum readings of gravity.  The reading fails if a BMV class experiment, with its
+environmental decoherence controlled, finds the spins separable at the predicted phase.  It also
+fails on any measured gravity sourced decoherence rate.
 
-Scope: the static exchange between the branches at the engine's G.
-Radiation from the branches' accelerations is not computed. The
-Diosi-Penrose rate is the uniform sphere estimate.
+Scope: the static exchange between the branches at the engine's G. Radiation from the branches'
+accelerations is not computed. The Diosi-Penrose rate is the uniform sphere estimate.
 
 Usage: python3 tests/probes/gravity_entanglement.py
 """

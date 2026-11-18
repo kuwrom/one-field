@@ -14,17 +14,16 @@ def out():
 
 
 def test_c1_a_common_factor_is_no_record(out):
-    """The depth two factor common to the three lepton rates moves the
-    readings in M_b units (K1 to K3) by -1161 ppm.  It does not move the
-    ratio readings K4, K5, K7, K8.  So K1, K2, K3 fail gate U."""
+    """The depth two factor common to the three lepton rates moves the readings in M_b units (K1 to K3)
+    by -1161 ppm.  It does not move the ratio readings K4, K5, K7, K8.  So K1, K2, K3 fail gate U."""
     u = out["gate_U"]
     assert all(u[k] * 1e6 == pytest.approx(-1161.4, abs=0.1) for k in ("K1", "K2", "K3"))
     assert all(abs(u[k]) < 1e-14 for k in ("K4", "K5", "K7", "K8"))
 
 
 def test_c2_the_nodes_own_object(out):
-    """Base 0 and two edges, 1/2 each on the searchlight's circulant,
-    summing on the solved web to P v^2 P: the node's object."""
+    """Base 0 and two edges, 1/2 each on the searchlight's circulant, summing on the solved web to P
+    v^2 P: the node's object."""
     from interference import root as r
 
     node = r.WEB["common_mode"]
@@ -34,8 +33,8 @@ def test_c2_the_nodes_own_object(out):
 
 
 def test_c4_the_quark_triplets_are_not_the_population(out):
-    """The crossing triplets' moments 3 Q - 1 = 1 + 6.9e-3 and 1 + 3.1e-3
-    put G over 400 standard deviations high."""
+    """The crossing triplets' moments 3 Q - 1 = 1 + 6.9e-3 and 1 + 3.1e-3 put G over 400 standard
+    deviations high."""
     from interference import root as r
     from probes import common_mode_count as cc
 
@@ -47,9 +46,8 @@ def test_c4_the_quark_triplets_are_not_the_population(out):
 
 
 def test_c5_the_survivor_and_the_measured_masses(out):
-    """G M_b^2 = 3 Q_l - 1 = 1 - 7.50 L with Q_l 5.06 ppm below 2/3. The
-    measured lepton masses give 1 + (-4.9 +- 11.3) L, and the engine
-    lies -0.23 of the spread from it."""
+    """G M_b^2 = 3 Q_l - 1 = 1 - 7.50 L with Q_l 5.06 ppm below 2/3. The measured lepton masses give 1
+    + (-4.9 +- 11.3) L, and the engine lies -0.23 of the spread from it."""
     from interference import root as r
 
     L = r.WEB.state["eq_loop"]
@@ -62,8 +60,8 @@ def test_c5_the_survivor_and_the_measured_masses(out):
 
 
 def test_c6_the_test(out):
-    """G = 6.673936e-11: -2.43 sigma of the recommended value, +0.17 with
-    a spread added, -0.63 against the median."""
+    """G = 6.673936e-11: -2.43 sigma of the recommended value, +0.17 with a spread added, -0.63 against
+    the median."""
     from interference import root as r
 
     assert out["G"] == pytest.approx(r.G_PRED, rel=1e-14)

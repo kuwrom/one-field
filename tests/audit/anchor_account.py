@@ -1,77 +1,61 @@
 """
 anchor_account.py: the account of the anchor relation, with every factor between m_e and G entered once.
 
-The lepton masses are web ledgers with registered echo terms
-(interference/masses.py).  The anchor inverts the electron's closure in
-one expression (root.py, _F_e_of).  g_path_trials.py,
-gravity_resolution.py and g_lane_exhaustion.py each write that
-expression out again.  The comparison with G passes through a constant
-printed to six digits.  This module holds the relation as one object
-and checks what a hand written product cannot.
+The lepton masses are web ledgers with registered echo terms (interference/masses.py).  The anchor
+inverts the electron's closure in one expression (root.py, _F_e_of).  g_path_trials.py,
+gravity_resolution.py and g_lane_exhaustion.py each write that expression out again.  The comparison
+with G passes through a constant printed to six digits.  This module holds the relation as one
+object and checks what a hand written product cannot.
 
 THE ACCOUNT.  With e = alpha/(2 pi), Delta_k = 1 + (B/A) cos(theta + 2 pi k/3):
-    m_k  = M_b C_EFF exp(-S0) Delta_k^2 (1 + c2 e) (1 - w4 e^2 Delta_k)
-    v_EW = M_b exp(-S0 + C2 - dS + w16 e^2)
+    m_k  = M_b C_EFF exp(-S0) Delta_k^2 (1 + c2 e) (1 - w4 e^2 Delta_k) v_EW = M_b exp(-S0 + C2 - dS
+    + w16 e^2)
     G    = 1/(c M_b^2)
-    1/alpha(0): the root of x^3 = 16 A [(1 - 1/(2 pi)) x^2 - 1/(2 pi^2)],
-                A = 24 pi - (b0/2 pi)(S0 - C2), the lever arm's endpoint
-The last line is root.py's own.  Running from the boundary over
-S0 - C2 gives 1/alpha_G2(mu*) = 32/pi, "Computed here, not assumed".
-The EM base is that endpoint divided by 16.
-Each symbol on the right is an Entry: its value, the web depth it
-enters at, the repository's status word for it, and where it is fixed.
+    1/alpha(0): the root of x^3 = 16 A [(1 - 1/(2 pi)) x^2 - 1/(2 pi^2)], A = 24 pi - (b0/2 pi)(S0 - C2),
+                the lever arm's endpoint
+The last line is root.py's own.  Running from the boundary over S0 - C2 gives 1/alpha_G2(mu*) = 32/pi,
+"Computed here, not assumed". The EM base is that endpoint divided by 16.
+Each symbol on the right is an Entry: its value, the web depth it enters at, the repository's status
+word for it, and where it is fixed.
 
 WHAT THE OBJECT ENFORCES (the numbers below check each one).
-  A1 (nothing left out).  Evaluated at the entries' values, the
-     account gives the engine's M_Pl, m_mu, m_tau and v_EW to 1e-12, and
-     the three hand written copies of the inversion agree with it.
-  A2 (readers are computed).  An entry's readers are the observables
-     that move when it is shifted.  They are found by finite
-     differences on the account, never declared.
-  A3 (what fixes each entry).  For each entry, the largest shift that
-     keeps every reader other than G within two standard deviations.
-  A4 (where G's residual can sit).  For each entry, the shift that
-     takes G's pull to zero and the largest pull it then leaves on the
-     other observables.  An entry is a home if that pull stays below
-     two.  There is one home: c, the boundary reading, which only G
-     reads.  S0, the exponent every mass shares, moves no mass ratio.
-     But S0 is also the length of the lever arm whose endpoint is the
-     EM base.  The shift that zeroes G's pull moves 1/alpha(0) by 6e-4,
-     which is twenty three thousand standard deviations.  Every entry
-     specific to one sector is excluded by G_F or by the lepton ratios,
-     by tens to thousands of standard deviations.
-  A5 (second order entries enter once).  The account holds three
-     entries of order e^2: w4 on each lepton, w16 on v_EW, and the square
-     of the depth-2 term, which is absent.  G_F reads the electron's
-     terms and v_EW's terms together.  It fixes w16 minus the electron's
-     terms to 0.38 at two standard deviations, not each one alone.  A
-     term common to every mass node is a factor on M_b, which is a
-     shift of c.
-  A6 (comparison constants from primaries).  sqrt(hbar c^5/G) from the
-     exact SI constants and G = 6.67430e-11 is 1.2208901e19 GeV. The
-     engine's comparison constant is printed as 1.22089e19, lower by
-     0.105 ppm.  Computed from primaries the engine's G is
-     6.6739371e-11 and its pull is -2.42.  Through the printed constant
-     they are 6.673936e-11 and -2.43 (root.py G_PRED).  The anchor's own
-     uncertainty is 6e-10 from m_e.
+  A1 (nothing left out).  Evaluated at the entries' values, the account gives the engine's M_Pl, m_mu,
+     m_tau and v_EW to 1e-12, and the three hand written copies of the inversion agree with it.
+  A2 (readers are computed).  An entry's readers are the observables that move when it is shifted.
+     They are found by finite differences on the account, never declared.
+  A3 (what fixes each entry).  For each entry, the largest shift that keeps every reader other than
+     G within two standard deviations.
+  A4 (where G's residual can sit).  For each entry, the shift that takes G's pull to zero and the
+     largest pull it then leaves on the other observables.  An entry is a home if that pull stays
+     below two.  There is one home: c, the boundary reading, which only G reads.  S0, the exponent
+     every mass shares, moves no mass ratio. But S0 is also the length of the lever arm whose
+     endpoint is the EM base.  The shift that zeroes G's pull moves 1/alpha(0) by 6e-4, which is
+     twenty three thousand standard deviations.  Every entry specific to one sector is excluded by
+     G_F or by the lepton ratios, by tens to thousands of standard deviations.
+  A5 (second order entries enter once).  The account holds three entries of order e^2: w4 on each lepton,
+     w16 on v_EW, and the square of the depth 2 term, which is absent.  G_F reads the
+     electron's terms and v_EW's terms together.  It fixes w16 minus the electron's terms to 0.38 at
+     two standard deviations, not each one alone.  A term common to every mass node is a factor on M_b,
+     which is a shift of c.
+  A6 (comparison constants from primaries).  sqrt(hbar c^5/G) from the exact SI constants and G =
+     6.67430e-11 is 1.2208901e19 GeV. The engine's comparison constant is printed as 1.22089e19,
+     lower by 0.105 ppm.  Computed from primaries the engine's G is
+     6.6739371e-11 and its pull is -2.42.  Through the printed constant they are 6.673936e-11 and
+     -2.43 (root.py G_PRED).  The anchor's own uncertainty is 6e-10 from m_e.
 
-RESULT.  The 22 ppm has one possible home in the account: the boundary
-reading c.  G is its only reader.  No other observable can test a term
-placed there, no term specific to one sector can carry it, and the
-fine structure constant holds the shared exponent fixed.  The account
-carries the common mode as the engine reads it, G M_b^2 = 3 Q_l - 1
-(root.py, THE COMMON MODE).  This is the count of the lepton circulant
-on the depth four web, 1 - 7.50 (alpha/2pi)^2, fixed with no measured G
-(tests/probes/common_mode_count.py).  It is computed from the account's
-own theta, B/A and w4, so each of these is read by G as well as by the
-lepton ratios.  The count carries none of the residual and moves G by
--10.1 ppm.  The entry c is the boundary reading beside the count.  Its
-value is 1, and only G reads it.
+RESULT.  The 22 ppm has one possible home in the account: the boundary reading c.  G is its only reader.
+No other observable can test a term placed there, no term specific to one sector can carry it,
+and the fine structure constant holds the shared exponent fixed.  The account carries the common
+mode as the engine reads it, G M_b^2 = 3 Q_l - 1 (root.py, THE COMMON MODE).  This is the count of
+the lepton circulant on the depth four web, 1 - 7.50 (alpha/2pi)^2, fixed with no measured G (tests/probes/common_mode_count.py).
+It is computed from the account's own theta, B/A and w4, so
+each of these is read by G as well as by the lepton ratios.  The count carries none of the residual
+and moves G by -10.1 ppm.  The entry c is the boundary reading beside the count.  Its value is 1,
+and only G reads it.
 If c is read as the whole second moment, c = 2/B^2
-(tests/probes/boundary_whole.py B5), it moves with the harmonic, and
-the lepton ratio holds it to 9e-10.  The residual is G's distance from
-the recommended value, which depends on the rule that combines the
-measurements (tests/audit/boundary_reading_scan.py).
+(tests/probes/boundary_whole.py B5), it moves with the harmonic, and the lepton ratio holds it to 9e-10.
+The residual is G's distance from the recommended value, which depends on the rule that
+combines the measurements (tests/audit/boundary_reading_scan.py).
 
 Usage: python3 tests/audit/anchor_account.py     (about 20 s, runs the chain)
 """
@@ -118,7 +102,7 @@ class Account:
         rows = [
             Entry("S0", r.S_lepton, 1, "closure action, one loop (identification G tests)", "root.py S_lepton",
                   "every node", 1e-7),
-            Entry("c", 1.0, 0, "identification by necessity (T8), the boundary reading beside the count",
+            Entry("c", 1.0, 0, "identification by necessity, the boundary reading beside the count",
                   "root.py, the boundary reading", "G", 1e-7),
             Entry("C_EFF", r.C_EFF, 1, "the closure's common mode read whole (frame_coefficients F1), tested by G_F", "root.py C_EFF", "leptons", 1e-8),
             Entry("theta", float(r.h10), 1, "derived (h10)", "root.py h10", "leptons", 1e-9),

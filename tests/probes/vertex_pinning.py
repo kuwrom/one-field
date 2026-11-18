@@ -1,54 +1,47 @@
 """
-vertex_pinning.py: the response rule multiplicities, constrained.
+The response rule multiplicities, constrained.
 
-WHAT THIS ESTABLISHES. The response rule assigns the depth-4
-multiplicities
+WHAT THIS ESTABLISHES. The response rule assigns the depth 4 multiplicities
 
     coupling node (1/alpha):  2      (unweighted orientation count)
     action node   (S_quark):  16     (charge_trace x C2(26))
     amplitude node (m_lep):   27/2   (W(fund) x dim J3(O))
 
-by composing each node's own depth-1 vertex stack (the constructive
-demonstration is echo_naturality.py).  What this probe establishes
-is that the rule's three outputs are not one collective fit:
-EACH multiplicity is independently pinned by its own precision
-observable, through three different channels of the web:
+by composing each node's own depth 1 vertex stack (the constructive demonstration is echo_naturality.py).
+What this probe establishes is that the rule's three outputs are not one
+collective fit: EACH multiplicity is independently pinned by its own precision observable, through
+three different channels of the web:
 
     m1 (coupling)  -> 1/alpha(0)   vs Berkeley Cs  (sigma = 2.7e-8)
     m2 (action)    -> v_EW         vs G_F          (sigma ~ 6.3e-5 GeV)
     m3 (amplitude) -> m_mu         vs CODATA       (sigma = 2.3e-6 MeV)
 
-The probe solves again the relevant closure with the multiplicity
-replaced by EVERY value in the committed 4 x 7 vertex product menu
-(28 candidates per node, plus 0 = "no term"), holding the others at
-canon, and reports the sigma pull of each.  Frozen assertions: canon
-is the UNIQUE candidate within 2 sigma at every node, and the nearest
-menu alternative is dead by a wide margin.  The per node 1-sigma
+The probe solves again the relevant closure with the multiplicity replaced by EVERY value in the
+committed 4 x 7 vertex product menu (28 candidates per node, plus 0 = "no term"), holding the others
+at canon, and reports the sigma pull of each.  Frozen assertions: canon is the UNIQUE candidate
+within 2 sigma at every node, and the nearest menu alternative is dead by a wide margin.  The per
+node 1-sigma
 pinning width |Delta m| is printed. The data do not merely prefer
 the composed values. They pin them to a small fraction of a menu step.
 
-WHY THIS MATTERS.  Triangulation turns "the rule matched three
-times" into "three independent subppm observables each lock one
-multiplicity".  The kill condition is sharp: a derivation forcing
-any other value at any node is dead on arrival against the
+WHY THIS MATTERS.  Triangulation turns "the rule matched three times" into "three independent subppm
+observables each lock one multiplicity".  The kill condition is sharp: a derivation forcing any
+other value at any node is dead on arrival against the
 corresponding observable.
 
 THE NATURALITY STATEMENT (the rule's formal content):
 
-    NATURALITY OF ECHO COMPOSITION.  Let a ledger node carry
-    depth-1 echo terms with vertex data V = {v_i} (the node's own
-    OPE couplings). Then every admissible depth-4 response through the
-    e<->q 2-cycle carries multiplicity  Prod_{v in V'} v  for some
-    V' subset of V fixed by the cycle's endpoints, the unweighted
-    orientation count when V' is empty, and NO echo introduces a
-    coupling outside V.  (In RCFT language: the integrated 2-cycle
-    insertion factorizes on the existing 3-point data of the node's
-    boundary sector; no new primary enters the OPE closure.)
+    NATURALITY OF ECHO COMPOSITION.  Let a ledger node carry depth 1 echo terms with vertex data V =
+    {v_i} (the node's own OPE couplings). Then every admissible depth 4 response through the e<->q
+    2-cycle carries multiplicity  Prod_{v in V'} v  for some V' subset of V fixed by the cycle's endpoints,
+    the unweighted orientation count when V' is empty, and NO echo introduces a coupling
+    outside V.  (In RCFT language: the integrated 2-cycle insertion factorizes on the existing
+    3-point data of the node's boundary sector; no new primary enters the OPE closure.)
 
-The statement is formal, the targets are frozen, and the rigidity is
-quantified. The constructive witness is echo_naturality.py.
+The statement is formal, the targets are frozen, and the rigidity is quantified. The constructive
+witness is echo_naturality.py.
 
-Usage: python3 vertex_pinning.py
+Usage: python3 tests/probes/vertex_pinning.py
 """
 
 import math
@@ -73,9 +66,8 @@ M_MU_CODATA = (105.6583755, 2.3e-6)     # MeV
 
 
 def menu():
-    """The committed 4 x 7 vertex product menu (the e-side and q-side
-    vertex weights root.py's depth-4 readings are built from, frozen
-    executably in wiring_theorem_probe.py, PART D), plus 0 (no term)."""
+    """The committed 4 x 7 vertex product menu (the e-side and q-side vertex weights root.py's depth 4
+    readings are built from, frozen executably in wiring_theorem_probe.py, PART D), plus 0 (no term)."""
     e_side = [Fraction(1), Fraction(2), Fraction(8, 3), Fraction(1, 2)]
     q_side = [Fraction(1), Fraction(6), Fraction(27), Fraction(26),
               Fraction(9), Fraction(3, 5), Fraction(182)]

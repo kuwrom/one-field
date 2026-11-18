@@ -1,45 +1,47 @@
 """Clock vacuum fluctuation operator and neutral tensor response.
 
-This is a Gaussian calculation for the *implemented* three complex scalar
-NLS, not a tensor completion of it. The Hessian is differentiated from
-the interaction in nls_soliton.py and checked against its live force.
+This is a Gaussian calculation for the *implemented* three complex scalar NLS, not a tensor
+completion of it. The Hessian is differentiated from the interaction in nls_soliton.py and checked
+against its live force.
 
-Write psi = exp(-i mu t) (phi + eta), phi_a = sqrt(rho) w^a,
-w = exp(2 pi i/3), r = g1 rho, mu = (3 g0 - g1) rho. Then
+Write psi = exp(-i mu t) (phi + eta), phi_a = sqrt(rho) w^a, w = exp(2 pi i/3), r = g1 rho, mu = (3
+g0 - g1) rho. Then
 
     i d_t (eta, eta*) = [[A+epsilon, B], [-B*, -A*-epsilon]] (eta, eta*)
 
 with epsilon = |p|^2/2. In the condensate aligned frame eta_a/w^a,
-the unitary Z3 transform gives A = diag(mu, 2r, r/2), B_00 = mu,
-B_12 = B_21 = r/2. The three positive frequencies are
+the unitary Z3 transform gives A = diag(mu, 2r, r/2), B_00 = mu, B_12 = B_21 = r/2. The three
+positive frequencies are
 
     omega_0 = sqrt(epsilon (epsilon + 2 mu)),
     omega_+/- = sqrt((epsilon + 5r/4)^2 - r^2/4) +/- 3r/4.
 
-The q=0 label here is in the aligned frame. The physical phase tangent
-i phi lies in raw component Fourier q=1 (q=2 for the conjugate clock).
-The first order NLS has three canonical pairs, a nondegenerate
-symplectic form, and a *global* U(1), not a local metric gauge freedom.
+The q=0 label here is in the aligned frame. The physical phase tangent i phi lies in raw component
+Fourier q=1 (q=2 for the conjugate clock). The first order NLS has three canonical pairs, a
+nondegenerate symplectic form, and a *global* U(1), not a local metric gauge freedom.
 
 Q_ij = Re sum_a d_i psi_a* d_j psi_a - delta_ij |grad psi|^2/3
-is internally neutral and spatially rank two. On a uniform background
-it starts at order eta^2. There is no one quasiparticle Q vertex.
-For standard canonical bosonic quantization of the quadratic NLS, its
-zero temperature positive frequency spectral measure is therefore a
-two quasiparticle continuum. This quantization is an explicit premise.
-The classical substrate simulations alone do not establish it.
+is internally neutral and spatially rank two. On a uniform background it starts at order eta^2.
+There is no one quasiparticle Q vertex. For standard canonical bosonic quantization of the quadratic NLS,
+its zero temperature positive frequency spectral measure is therefore a two quasiparticle continuum.
+This quantization is an explicit premise. The classical substrate simulations alone do
+not establish it.
 
 The spectral density below sums the two orthonormal TT polarizations,
 per unit volume, with convention integral d^3p/(2pi)^3 |vertex|^2
-delta(Omega E_p E_{k-p}) (no extra 2pi in the frequency delta).
-Neutral pairs are 0,0 (identical: factor 1/2) and +,- (distinct: 1).
-Their coherence vertex is u_p v_q + v_p u_q. Angular integration of
-the frequency delta reduces the answer to one radial quadrature.
-An externally imposed TT source is only a diagnostic, not a new field.
+delta(Omega E_p E_{k-p}) (no extra 2pi in the frequency delta). Neutral pairs are 0,0 (identical:
+factor 1/2) and +,- (distinct: 1). Their coherence vertex is u_p v_q + v_p u_q. Angular integration
+of the frequency delta reduces the answer to one radial quadrature. An externally imposed TT source
+is only a diagnostic, not a new field.
 
-This excludes a separate tensor pole at Gaussian order about this
-uniform vacuum. It does not exclude an interacting bound state or a
-different phase. No bridge mass or gravitational coupling is inferred.
+This excludes a separate tensor pole at Gaussian order about this uniform vacuum. It does not
+exclude an interacting bound state or a different phase. No bridge mass or gravitational coupling is inferred.
+
+RESULT. Computed about the uniform clock vacuum at g0 > 0, the gas sign: the analytic Hessian
+matches the live force, with one global U(1) zero direction and no local metric gauge constraint.
+The neutral tensor Q starts at order eta^2, and at k = 0 its infrared TT density scales as Omega^4,
+a two quasiparticle continuum. Under standard canonical bosonic quantization a separate massless
+spin 2 pole at Gaussian order about this vacuum is excluded.
 
 Usage: python3 tests/probes/gravity_tensor.py
 """
@@ -60,8 +62,8 @@ from nls_soliton import G1_OVER_G0, interaction_matrix  # noqa: E402
 def interaction_hessian(phi, g0, g1, mu):
     """Analytic Wirtinger A=dF/dpsi, B=dF/dpsi* for alpha=0.
 
-    F = interaction_matrix(psi) @ psi - mu psi. This function also
-    accepts nonstationary backgrounds for independent derivative checks.
+    F = interaction_matrix(psi) @ psi - mu psi. This function also accepts nonstationary backgrounds
+    for independent derivative checks.
     """
     phi = np.asarray(phi, dtype=complex)
     if phi.shape != (3,):
@@ -165,10 +167,9 @@ def pair_threshold(k, mu, r, channel="phase"):
 def tensor_spectral_density(k, frequency, mu, r, channel="phase"):
     """Gaussian Q^TT spectral density for one neutral pair channel.
 
-    Frequencies of the relative pair are D(p)+s and D(q)-s, so their
-    splitting cancels. Both channels reduce to E(p)=sqrt((p^2/2+a)^2-b^2).
-    No Lorentzian peak broadening, fitted pole, or adjustable mass is used.
-    k=0 denotes the limit with a fixed choice of TT projection axis.
+    Frequencies of the relative pair are D(p)+s and D(q)-s, so their splitting cancels. Both
+    channels reduce to E(p)=sqrt((p^2/2+a)^2-b^2). No Lorentzian peak broadening, fitted pole, or
+    adjustable mass is used. k=0 denotes the limit with a fixed choice of TT projection axis.
     """
     if k < 0 or frequency < 0 or mu <= 0 or r <= 0:
         raise ValueError("require k, frequency >= 0 and mu, r > 0")

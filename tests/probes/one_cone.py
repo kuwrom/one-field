@@ -1,57 +1,53 @@
 """One cone: does the knot carrying branch share the phonon's light cone?
 
-Gate C of the gravity lane (interference/gravity.py) asks whether matter
-and metric propagate on one cone. It closes at the carrier level in the
-empty field (tests/probes/lump_in_empty_field.py). This probe computes
-the internal speeds of a uniform clock medium, the ones a clock filling
-space would carry. At Gaussian order about the uniform clock (the q=1
-condensate of z3_vacuum.py, phi_a = sqrt(rho) w^a) the three branches
-are closed form (tests/probes/gravity_tensor.py):
+Gate C of the gravity lane (interference/gravity.py) asks whether matter and metric propagate on one cone.
+It closes at the carrier level in the empty field (tests/probes/lump_in_empty_field.py). This
+probe computes the internal speeds of a uniform clock medium, the ones a clock filling space would carry.
+At Gaussian order about the uniform clock (the q=1 condensate of z3_vacuum.py, phi_a =
+sqrt(rho) w^a) the three branches are closed form (tests/probes/gravity_tensor.py):
 
     omega_0     = sqrt(epsilon (epsilon + 2 mu)),          epsilon = p^2/2
     omega_+/-   = sqrt((epsilon + 5r/4)^2 - r^2/4) +/- 3r/4,
-    r = g1 rho,  mu = (3 g0 - g1) rho,  hbar = bare mass = 1.
+    r = g1 rho,  mu = (3 g0 - g1) rho,  hbar = carrier mass = 1.
 
 THE TEST. A relativistic particle at low momentum reads
     omega = Delta + p^2/(2 m*) - p^4/(8 m*^3 c^2) + ...
 with the Einstein relation m* c^2 = Delta. A Galilean band
-omega = Delta + p^2/2m* is that expansion only if m* c^2 = Delta, with
-c the metric's speed. Were the phonon the metric, that speed would be
-c_ph^2 = mu. For the relative branches, expanding in epsilon,
+omega = Delta + p^2/2m* is that expansion only if m* c^2 = Delta, with c the metric's speed. Were
+the phonon the metric, that speed would be c_ph^2 = mu. For the relative branches, expanding in epsilon,
 
     Delta_+/- = sqrt(21) r/4 +/- 3r/4,
     1/m*      = (5r/4)/(sqrt(21) r/4) = 5/sqrt(21)   (both branches),
     p^4 term  = -(r^2/4)/(8 E0^3),  E0 = sqrt(21) r/4.
 
-WHAT IS MEASURED (no parameter is chosen here; g1/g0 = 1/sqrt(2) is
-the repo's standing value, nls_soliton.G1_OVER_G0):
+WHAT IS MEASURED (no parameter is chosen here; g1/g0 = 1/sqrt(2) is the repo's standing value, nls_soliton.G1_OVER_G0):
 
   1. Einstein ratio m* c_ph^2 / Delta for each relative branch.
-  2. The same quantity with the branch's own best speed: the shifted
-     frequency Omega = omega -/+ 3r/4 obeys
+  2. The same quantity with the branch's own best speed: the shifted frequency Omega = omega -/+
+     3r/4 obeys
          Omega^2 = E0^2 + (5r/4) p^2 + p^4/4
-     exactly, so the relative pair is a charged Klein-Gordon doublet
-     with speed c_rel^2 = 5r/4 seen at a charge chemical potential 3r/4,
-     plus the Bogoliubov p^4/4 term. m* c_rel^2 = E0 exactly, but
-     c_rel != c_ph, and the physical gaps are E0 -/+ 3r/4, not E0.
-  3. A c-free test: the p^4 coefficient of a relativistic particle is
-     fixed by Delta and m*. The branch misses it, because the gap lies
-     at the healing scale where the Bogoliubov term is order one.
-  4. Pair no go: m*_+ = m*_- while Delta_+ - Delta_- = 3r/2, so no
-     single c satisfies the Einstein relation for both members of the
-     doublet at any r > 0.
-  5. No limiting speed on any branch, the phonon included: the group
-     velocity grows as p at large p (Galilean free particle).
+     exactly, so the relative pair is a charged Klein-Gordon doublet with speed c_rel^2 = 5r/4 seen
+     at a charge chemical potential 3r/4, plus the Bogoliubov p^4/4 term. m* c_rel^2 = E0 exactly,
+     but c_rel != c_ph, and the physical gaps are E0 -/+ 3r/4, not E0.
+  3. A c-free test: the p^4 coefficient of a relativistic particle is fixed by Delta and m*. The
+     branch misses it, because the gap lies at the healing scale where the Bogoliubov term is order one.
+  4. Pair: m*_+ = m*_- while Delta_+ - Delta_- = 3r/2, so no single c satisfies the Einstein
+     relation for both members of the doublet at any r > 0.
+  5. No limiting speed on any branch, the phonon included: the group velocity grows as p at large p
+     (Galilean free particle).
 
-All analytic numbers are cross checked against eigenvalues of the
-six component Nambu matrix of gravity_tensor.py, fitted at small p.
-The symmetric background (1,1,1) is reported for completeness: it is
-not the vacuum (z3_vacuum.py) and its relative band curves downward.
+All analytic numbers are cross checked against eigenvalues of the six component Nambu matrix of gravity_tensor.py,
+fitted at small p. The symmetric background (1,1,1) is reported for completeness:
+it is not the vacuum (z3_vacuum.py) and its relative band curves downward.
 
-SCOPE. This is the uniform vacuum quasiparticle band. A bound knot's
-own dispersion E(P) is not measured anywhere in the repository
-(effective_action.py calls the in knot dispersion a registered
-target). This probe measures only the branch the knot is built from.
+SCOPE. This is the uniform vacuum quasiparticle band. The in knot dispersion E(P) is a registered
+target (effective_action.py). This probe measures the branch the knot is built from.
+
+RESULT. About the held uniform clock on the gas sign the two relative branches share the band mass
+m* = sqrt(21)/5, and their Einstein ratios against the phonon cone are 7.51 and 1.57, so the branch
+is Galilean there. Shifted by the charge term 3r/4 the pair is an exact Klein-Gordon doublet on its
+own speed c_rel = sqrt(5r/4). Every branch ends as a free particle at large p, so the medium carries
+two internal speeds and no limiting one.
 
 Usage: python3 tests/probes/one_cone.py     (under a second)
 """

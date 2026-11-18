@@ -18,12 +18,10 @@ def _silent(*args, **kwargs):
 # Skyrmion spectral flow and CP orientation propagation
 
 def test_skyrmion_dirac_spectral_flow():
-    """The repository's static hedgehog profile supports one localized
-    spectral crossing.
+    """The repository's static hedgehog profile supports one localized spectral crossing.
 
-    The scanned coupling labels the spectral family and is not a fitted
-    framework input. The crossing is composed with the closure and
-    representation branches under the stated fermion/knot identification.
+    The scanned coupling labels the spectral family and is not a fitted framework input. The
+    crossing is composed with the closure and representation branches under the stated fermion/knot identification.
     """
     from probes import zero_mode
     r = zero_mode.run(report=_silent)
@@ -39,12 +37,10 @@ def test_skyrmion_dirac_spectral_flow():
 
 
 def test_z3_symmetric_background_is_not_the_vacuum():
-    """The background every 3D Z3-NLS run is seeded on is a stationary
-    point with NEGATIVE directions, 93% above the true uniform ground
-    state, which is the clock (1,w,w^2).  The clock keeps the Z3 centre
-    unbroken.  Unlike the symmetric state it has rho_rel != 0, so the
-    director is a UNIT vector.  That is what makes a Hopf charge an
-    integer at all."""
+    """The background every 3D Z3-NLS run is seeded on is a stationary point with NEGATIVE directions,
+    93% above the true uniform ground state, which is the clock (1,w,w^2).  The clock keeps the Z3
+    centre unbroken.  Unlike the symmetric state it has rho_rel != 0, so the director is a UNIT vector.
+    That is what makes a Hopf charge an integer at all."""
     import substrate3d
     from probes import z3_vacuum
 
@@ -95,9 +91,8 @@ def test_winding_texture_unit_charge():
 
 
 def test_substrate_depth_measured():
-    """The substrate depth is a measured lower bound, not a premise:
-    c rho xi^3 > ~196 per proton (Super-K vs the Planckian attempt
-    clock), ~324 ensemble. The deep condensate reading has two
+    """The substrate depth is a measured lower bound, not a premise: c rho xi^3 > ~196 per proton
+    (Super-K vs the Planckian attempt clock), ~324 ensemble. The deep condensate reading has two
     decades of margin."""
     from probes import substrate_depth
     r = substrate_depth.run(report=_silent)
@@ -109,10 +104,9 @@ def test_substrate_depth_measured():
 
 @pytest.mark.slow
 def test_spectrum_runs():
-    """The spectroscopy probe evolves stably, and the prestated
-    outcome (a) is absent: classically no three lines sit in the
-    circulant fringe ratios 1 : 14.4 : 59 (mtc_spectrum.py reads the
-    fringe at the MTC layer)."""
+    """The spectroscopy probe evolves stably, and the prestated outcome (a) is absent: classically no
+    three lines sit in the circulant fringe ratios 1 : 14.4 : 59 (mtc_spectrum.py reads the fringe
+    at the MTC layer)."""
     from probes import spectrum
     r = spectrum.run(report=_silent)
     assert r["lines"]["a1"] and r["lines"]["a2"]
@@ -120,13 +114,11 @@ def test_spectrum_runs():
 
 
 def test_effective_action_stabilizer():
-    """Setting: the gas sign on a fixed uniform background, which the
-    knot_charge, knot_in_lump and substrate_depth probes build on.  The
-    exact CP^1 split and the Mermin-Ho relation hold on the repo's
-    texture (checked by resolution convergence).  The induced
-    Faddeev-Skyrme quartic (coefficient rho/8m^2, m the measured ring
-    down gap) gives a Derrick minimum a few healing lengths wide: 2.5 xi
-    at the measured gap, 1.0 xi under the nonvariational variant.  The
+    """Setting: the gas sign on a fixed uniform background, which the knot_charge, knot_in_lump and
+    substrate_depth probes build on.  The exact CP^1 split and the Mermin-Ho relation hold on the
+    repo's texture (checked by resolution convergence).  The induced Faddeev-Skyrme quartic
+    (coefficient rho/8m^2, m the measured ring down gap) gives a Derrick minimum 1.9 to 5.3 healing
+    lengths wide across the two conversions of the measured gap.  The
     local limit is self-consistent at its own minimum (R* m = 1.41)."""
     from probes import effective_action
     r = effective_action.run(report=_silent)
@@ -139,12 +131,11 @@ def test_effective_action_stabilizer():
 
 
 @pytest.mark.slow
-def test_knot_charge_not_protected():
-    """pi_3 winding is NOT a substrate level invariant.  The estimator
-    converges, the saturated knot unwinds through amplitude node
-    events, and no Noether charge protects internal rotation (the
-    Q-lump loophole is closed).  This freezes the result for the
-    topological protection derivation (effective_action.py,
+def test_knot_charge_unwinds_on_the_gas_sign():
+    """On the gas sign pi_3 winding is not a substrate invariant.  The estimator converges, the
+    saturated knot unwinds through amplitude node events, and no Noether charge protects internal
+    rotation (the Q-lump loophole is closed).  This freezes the result for the topological
+    protection derivation (effective_action.py,
     knot_charge.py, knot_spectrum.py)."""
     from probes import knot_charge
     knot_charge.main()  # four assertions live inside
@@ -152,12 +143,10 @@ def test_knot_charge_not_protected():
 
 @pytest.mark.slow
 def test_skyrmion_3d_formation():
-    """3D knot formation (the review's sim3d experiment, rebuilt as a
-    repo probe).  The seeded texture grows only under the true G2
-    coupling (the control disperses).  The growth rate matches the
-    computed BdG instability, and the common mode density dips at the
-    core.  Charge protection is NOT claimed: knot_charge.py measures
-    the unwinding, and protection belongs to the confined phase."""
+    """3D knot formation.  The seeded texture grows only under the true G2 coupling (the control disperses).
+    The growth rate matches the computed BdG instability, and the common mode density
+    dips at the core.  Protection belongs to the confined phase (knot_charge.py measures the
+    unwinding on the gas sign)."""
     from probes import skyrmion_3d
     r = skyrmion_3d.run(report=_silent)   # frozen assertions inside
     assert r["growth"] > 5.0 and r["decay"] < 0.05
@@ -172,9 +161,9 @@ def test_skyrmion_3d_formation():
 def test_confined_phase_entry():
     """Measure the vortex density part of the confined phase probe.
 
-    The imprinted ring is the positive control, the endpoint carries
-    proliferated defects, and the g1 = 0 control remains defect free.
-    test_confined_phase_area_law measures the separate loop area law.
+    The imprinted ring is the positive control, the endpoint carries proliferated defects, and the
+    g1 = 0 control remains defect free. test_confined_phase_area_law measures the separate loop area law.
+    The asserts live in the probe.
     """
     from probes import confined_phase
     confined_phase.run(report=_silent)
@@ -182,30 +171,36 @@ def test_confined_phase_entry():
 
 @pytest.mark.slow
 def test_knot_spectrum_tower():
-    """The saturated lump's ring down tower is gapped, with the first
-    internal excitation at the relative sector binding scale.  There
-    are no extra states below the lock in scale.  This result feeds the
-    D4 prediction channel."""
+    """The saturated lump's ring down tower is gapped, with the first internal excitation at the
+    relative sector binding scale.  There are no extra states below the lock in scale.  This result
+    feeds the surplus edge scan."""
     from probes import knot_spectrum
     r = knot_spectrum.run(report=_silent)
     assert len(r["pk_rel"]) >= 1
 
 
 @pytest.mark.slow
+def test_stationary_windings_mix():
+    """On the gas sign a seeded pure winding persists as a lump but mixes to equal q = 1 and q = 2
+    shares (the asserts live in the probe)."""
+    from probes import stationary
+    r = stationary.run(report=_silent)
+    assert r["persistent"] and r["omega_rel"] > 0.0
+
+
+@pytest.mark.slow
 def test_confined_phase_area_law():
-    """The second half of conjecture #1, measured.  The Z3 disorder
-    operator with fractional test charge 1/3 obeys an AREA law at the
-    saturated endpoint (c = 0.021, residual 8x better than a perimeter
-    law).  The values are frozen inside the probe."""
+    """The confined phase's area law, measured.  The Z3 disorder operator with fractional test charge
+    1/3 obeys an AREA law at the saturated endpoint (c = 0.021, residual 8x better than a perimeter law).
+    The values are frozen inside the probe."""
     from probes import confined_phase
     r = confined_phase.area_law(report=_silent)
     assert r["area_wins"] is True
 
 
 def test_substrate_coupling_is_the_inverse_depth_over_8pi():
-    """The medium mediated force between two quanta, in units of hbar c_s,
-    is 1/(8 pi rho xi^3) for any equation of state; alpha_G2 = 1/(24 pi)
-    then gives rho xi^3 = 3."""
+    """The medium mediated force between two quanta, in units of hbar c_s, is 1/(8 pi rho xi^3) for any
+    equation of state; alpha_G2 = 1/(24 pi) then gives rho xi^3 = 3."""
     from probes import substrate_coupling
 
     r = substrate_coupling.run(report=_silent)
@@ -215,14 +210,12 @@ def test_substrate_coupling_is_the_inverse_depth_over_8pi():
 
 
 def test_lump_in_empty_field_clock_inside_weight_is_energy():
-    """In the empty field the self-bound sign holds Z3 lumps with
-    the clock inside: N_min = 43.87, bound for N > 55.67, the clock rate
-    below m c^2, dQ/dOmega < 0 on the branch. The integrated stress
-    vanishes (von Laue), so weight = energy with binding included and
-    gamma = 1. The Eotvos parameter between the smallest and largest
-    lump is below 1e-10 against 0.29 for weightless binding. In 1+1
-    dimensions with the full three component force a boosted lump moves
-    at v with E = gamma E0, P = gamma E0 v, at 0.9 c above its interior
+    """In the empty field the self-bound sign holds Z3 lumps with the clock inside: N_min = 43.87,
+    bound for N > 55.67, the clock rate below m c^2, dQ/dOmega < 0 on the branch. The integrated
+    stress vanishes (von Laue), so weight = energy with binding included and gamma = 1. The Eotvos
+    parameter between the smallest and largest lump is below 1e-10 against 0.29 for weightless binding.
+    In 1+1 dimensions with the full three component force a boosted lump moves at v with E
+    = gamma E0, P = gamma E0 v, at 0.9 c above its interior
     sound speed, 0.757 c at the probe's unit choice m c^2 = 3.49 |mu0|,
     and noise leaves it a clock."""
     from probes import lump_in_empty_field
@@ -247,12 +240,10 @@ def test_lump_in_empty_field_clock_inside_weight_is_energy():
 
 
 def test_lump_stability_common_term_binds_g1_makes_the_clock():
-    """Second variation of E - mu N on the lump in all six real
-    components: one negative eigenvalue (l = 0), the phase zero at
-    l = 0, the translation zero at l = 1, every relative direction
-    positive. At g1 = 0 the lump still binds and its l = 0 kernel is
-    five dimensional (phase and four rotations). The quartic is lowest
-    on the clock. The carrier potential is nonnegative on every
+    """Second variation of E - mu N on the lump in all six real components: one negative eigenvalue (l
+    = 0), the phase zero at l = 0, the translation zero at l = 1, every relative direction positive.
+    At g1 = 0 the lump still binds and its l = 0 kernel is five dimensional (phase and four rotations).
+    The quartic is lowest on the clock. The carrier potential is nonnegative on every
     orientation iff m c^2 >= 2|mu0|. Gradient flow at fixed N from
     random data ends on the clock lump, q = 1 or its conjugate q = 2."""
     from probes import lump_stability
@@ -272,13 +263,11 @@ def test_lump_stability_common_term_binds_g1_makes_the_clock():
 
 
 def test_saturation_origin_is_the_depth_not_the_carrier():
-    """The carrier's dispersion adds an attractive R^2 term to mu.  The
-    static one loop sextic is attractive.  The zero point energy of the
-    relative pair would set an equilibrium five decades below the
-    measured depth floor. With the sextic the depth is
-    sqrt(kappa)/(2 sqrt 3 a^2). Any total density saturating term gives
-    the same stable count. The cubic norm sextic opens the relative
-    sector at every kappa."""
+    """The carrier's dispersion adds an attractive R^2 term to mu.  The static one loop sextic is attractive.
+    The zero point energy of the relative pair would set an equilibrium five decades
+    below the measured depth floor. With the sextic the depth is
+    sqrt(kappa)/(2 sqrt 3 a^2). Any total density saturating term gives the same stable count. The
+    cubic norm sextic opens the relative sector at every kappa."""
     from probes import saturation_origin as so
 
     r = so.run(report=_silent)
@@ -299,12 +288,10 @@ def test_saturation_origin_is_the_depth_not_the_carrier():
 
 @pytest.mark.slow
 def test_lump_internal_modes_soft_mode_does_not_radiate():
-    """The 1D clock lump sits far from the Manakov point. Its relative
-    internal modes lie below the continuum edge at 0.0393, 0.1726,
-    0.2376 with first harmonics in the continuum 7, 2, 2 and no growing
-    mode. Seeded small, the K = 2 mode loses a third of its lock deficit
-    by t = 4000 and the K = 7 mode keeps it; a large soft excess drains
-    and slows."""
+    """The 1D clock lump sits far from the Manakov point. Its relative internal modes lie below the
+    continuum edge at 0.0393, 0.1726, 0.2376 with first harmonics in the continuum 7, 2, 2 and no
+    growing mode. Seeded small, the K = 2 mode loses a third of its lock deficit by t = 4000 and the
+    K = 7 mode keeps it; a large soft excess drains and slows."""
     from probes import lump_internal_modes as im
 
     r = im.run(report=_silent)
@@ -323,11 +310,9 @@ def test_lump_internal_modes_soft_mode_does_not_radiate():
 
 
 def test_spinning_lump_exists_above_threshold():
-    """Stationary spinning clock lumps psi_a = F(rho, z) e^{i m phi}
-    w^a / sqrt 3: m = 1 is bound from N = 500, with mu/mu_co = 0.59,
-    0.70, 0.78 at N = 500, 1000, 2000, the second and third on the
-    stable side of the cubic quintic threshold 0.69; m = 2 is bound
-    from N = 500."""
+    """Stationary spinning clock lumps psi_a = F(rho, z) e^{i m phi} w^a / sqrt 3: m = 1 is bound from
+    N = 500, with mu/mu_co = 0.59, 0.70, 0.78 at N = 500, 1000, 2000, the second and third on the
+    stable side of the cubic quintic threshold 0.69; m = 2 is bound from N = 500."""
     from probes import spinning_lump as sl
 
     r = sl.run(report=_silent)
@@ -340,9 +325,8 @@ def test_spinning_lump_exists_above_threshold():
 
 @pytest.mark.slow
 def test_spinning_lump_persists_or_splits_in_three_components():
-    """Full three component real time at 48^3 with noise in every
-    component: the m = 1 ring at N = 500 splits by t = 130, at N = 2000
-    it holds its shape and angular momentum with the clock locked."""
+    """Full three component real time at 48^3 with noise in every component: the m = 1 ring at N = 500
+    splits by t = 130, at N = 2000 it holds its shape and angular momentum with the clock locked."""
     from probes import spinning_lump as sl
 
     r = sl.run(report=_silent, three_d=True)
@@ -354,11 +338,10 @@ def test_spinning_lump_persists_or_splits_in_three_components():
 
 
 @pytest.mark.slow
-def test_knot_in_lump_unwinds_and_drains():
-    """A unit hedgehog written into the relative spinor of the 3D clock
-    lump on the self-bound sign flows at fixed N to the plain clock lump:
-    the winding estimate goes to zero, the relative charge drains, and
-    the energy ends at the clock lump's."""
+def test_knot_in_lump_flows_to_the_clock_lump():
+    """A unit hedgehog written into the relative spinor of the 3D clock lump on the self-bound sign
+    flows at fixed N to the plain clock lump: the winding estimate goes to zero, the relative charge drains,
+    and the energy ends at the clock lump's."""
     from probes import knot_in_lump as kl
 
     r = kl.run(report=_silent)
@@ -372,12 +355,10 @@ def test_knot_in_lump_unwinds_and_drains():
 
 @pytest.mark.slow
 def test_lump_formation_on_the_self_bound_sign():
-    """Real time formation in the empty field, one dimension, full
-    three component dynamics on g0 < 0 < g1: a random cloud leaves a
-    bound lump at the centre. The G2 term raises the phase lock from the
-    cloud's value and it does not fall back, while at g1 = 0 the lump
-    binds with its internal state frozen. The lock stays below one and
-    the lump keeps a positive excess over the clock lump at its charge.
+    """Real time formation in the empty field, one dimension, full three component dynamics on g0 < 0 < g1:
+    a random cloud leaves a bound lump at the centre. The G2 term raises the phase lock from the
+    cloud's value and it does not fall back, while at g1 = 0 the lump binds with its internal state frozen.
+    The lock stays below one and the lump keeps a positive excess over the clock lump at its charge.
     On the gas sign the same cloud disperses."""
     from probes import lump_formation
 
@@ -395,12 +376,11 @@ def test_lump_formation_on_the_self_bound_sign():
 
 
 def test_self_bound_vacuum_gas_sign_holds_nothing_self_bound_sign_binds():
-    """On the gas sign (+,+) the clock has p = eps = a R^2 with
-    a = g0/2 - g1/6 > 0, so it binds nothing without external pressure. At
+    """On the gas sign (+,+) the clock has p = eps = a R^2 with a = g0/2 - g1/6 > 0, so it binds
+    nothing without external pressure. At
     |g1/g0| = 1/sqrt2 only g0 < 0 < g1 keeps the clock as the phase
-    ground state with a < 0. Adding a total density sextic gives a
-    zero pressure point with eps - mu n = 0, a real Bogoliubov
-    spectrum, the relative gaps unchanged, and c_rel/c_ph = 0.691."""
+    ground state with a < 0. Adding a total density sextic gives a zero pressure point with eps - mu
+    n = 0, a real Bogoliubov spectrum, the relative gaps unchanged, and c_rel/c_ph = 0.691."""
     from probes import self_bound_vacuum
 
     r = self_bound_vacuum.run(report=_silent)

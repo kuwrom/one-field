@@ -1,90 +1,68 @@
 """The anchor's G against the measurements of G, one by one, and the precision block's joint statistic.
 
-THE QUESTION.  The anchor inversion gives G = 6.673936e-11 when the
-common mode is taken as the count of the lepton circulant on the depth
-four web (root.py, THE COMMON MODE; common_mode_count.py).  This is 2.4
-standard deviations below the recommended value 6.674 30(15)e-11
-(root.py G_PRED).  That uncertainty is not the measurements' own: the
-sixteen inputs disagree, and the adjustment multiplies every one of
-their uncertainties by 3.9.  Where does the anchor's value sit in the
-set itself, and what is the joint statistic of the precision block?
+THE QUESTION.  The anchor inversion gives G = 6.673936e-11 when the common mode is taken as the
+count of the lepton circulant on the depth four web (root.py, THE COMMON MODE;
+common_mode_count.py).  This is 2.4 standard deviations below the recommended value 6.674 30(15)e-11
+(root.py G_PRED).  That uncertainty is not the measurements' own: the sixteen inputs disagree, and
+the adjustment multiplies every one of their uncertainties by 3.9.  Where does the anchor's value
+sit in the set itself, and what is the joint statistic of the precision block?
 
-PREMISES.  P1 the sixteen input data of the adjustment, as printed in
-Table XXX of Mohr, Newell, Taylor and Tiesinga, "CODATA recommended
-values of the fundamental physical constants: 2022" (arXiv:2409.03787),
-with its three correlation coefficients.  P2 its Sec. XV.A: "the same
-3.9 expansion factor is used in this adjustment", and "The factor 3.9
-reduces all normalized residuals to 2 or less". Before the expansion
-"the largest three normalized residuals were 7.7, 6.8, and 4.8 for
-BIPM-14, JILA-18, and BIPM-01, respectively".  P3 the precision block of
-root.py: G, m_mu, m_tau and v_EW against G_F.  The fine structure
-constant is not in the block. Its references disagree with each other
-and are stated on their own.  P4 two published combinations of the
-same kind of data that add an unknown spread to each input in place of
-multiplying its uncertainty: the consensus value 6.67408(24) of
-Merkatas, Toman, Possolo and Schlamminger (arXiv:1905.09551), and
-6.6740(15) of Rinaldi, Middleton, Del Pozzo and Gair
-(arXiv:2209.07416).  Bodnar and Eriksson (arXiv:2104.01977) compare
-the two models on these data and support the multiplicative one.  A
-third rule, a median weighted by the stated uncertainties, gives
-"G = 6.674486(48)" (Muravyov, Khudonogova and Shabramov 2025, as
-reported by the IUPAP working group on G in 2025).
+PREMISES.  P1 the sixteen input data of the adjustment, as printed in Table XXX (30) of Mohr, Newell,
+Taylor and Tiesinga, "CODATA recommended values of the fundamental physical constants: 2022" (arXiv:2409.03787),
+with its three correlation coefficients.  P2 its Sec. XV.A: "the same 3.9
+expansion factor is used in this adjustment", and "The factor 3.9 reduces all normalized residuals
+to 2 or less". Before the expansion "the largest three normalized residuals were 7.7, 6.8, and 4.8
+for BIPM-14, JILA-18, and BIPM-01, respectively".  P3 the precision block of root.py: G, m_mu, m_tau
+and v_EW against G_F.  The fine structure constant is not in the block. Its references disagree with
+each other and are stated on their own.  P4 two published combinations of the same kind of data that
+add an unknown spread to each input in place of multiplying its uncertainty: the consensus value
+6.67408(24) of Merkatas, Toman, Possolo and Schlamminger (arXiv:1905.09551), and 6.6740(15) of Rinaldi, Middleton,
+Del Pozzo and Gair
+(arXiv:2209.07416).  Bodnar and Eriksson (arXiv:2104.01977) compare the two models on these data and
+support the multiplicative one.  A third rule, a median weighted by the stated uncertainties, gives
+"G = 6.674486(48)" (Muravyov, Khudonogova and Shabramov 2025, as reported by the IUPAP working group
+on G in 2025).
 
 STATEMENTS (the numbers below check each one).
 
-  G1 (the set).  The sixteen values give the generalized least squares
-     mean 6.674300(38), chi-square 195.7 on 15 degrees of freedom: the
-     set is not one population.  Multiplied by 3.9 the mean's
+  G1 (the set).  The sixteen values give the generalized least squares mean 6.674300(38), chi-square
+     195.7 on 15 degrees of freedom: the set is not one population.  Multiplied by 3.9 the mean's
      uncertainty is 0.000148, the recommended 6.674 30(15).
-  G2 (the anchor against the mean).  The anchor's value lies 9.6 of
-     the mean's own standard deviations below it and 2.47 of the
-     expanded ones, 0.000148 before rounding. Against the recommended
-     value as printed, 6.67430(15), it lies 2.43 below.  The 2.43 is the
-     reading with the expansion.
+  G2 (the anchor against the mean).  The anchor's value lies 9.6 of the mean's own standard
+     deviations below it and 2.47 of the expanded ones, 0.000148 before rounding. Against the
+     recommended value as printed, 6.67430(15), it lies 2.43 below.  The 2.43 is the reading with
+     the expansion.
      Without it the distance is larger, not smaller.
-  G3 (the anchor in the set).  Seven values lie below the anchor's and
-     nine above: it sits between the seventh and eighth, MSL-03 and
-     LANL-97, inside the scatter.  The individual pulls run from -5.3
-     (JILA-18) to +10.0 (BIPM-14).  The anchor's value lies below the
-     five most precise inputs (relative uncertainty below 2e-5), by 2.6
-     to 7.1 of their own standard deviations.  The set neither singles the
-     anchor's value out nor excludes it. Its precise half prefers a
-     larger G.
-  G4 (the block).  The four pulls are G -2.43, m_mu +0.12, m_tau -0.23
-     and v_EW +0.08: chi-square 6.0 on 4, probability 0.20, and one
-     pull of four beyond 2.43 has probability 0.06.  The block's
+  G3 (the anchor in the set).  Seven values lie below the anchor's and nine above: it sits between
+     the seventh and eighth, MSL-03 and LANL-97, inside the scatter.  The individual pulls run from
+     -5.3 (JILA-18) to +10.0 (BIPM-14).  The anchor's value lies below the five most precise inputs
+     (relative uncertainty below 2e-5), by 2.6 to 7.1 of their own standard deviations.  The set
+     neither singles the anchor's value out nor excludes it. Its precise half prefers a larger G.
+  G4 (the block).  The four pulls are G -2.43, m_mu +0.12, m_tau -0.23 and v_EW +0.08: chi-square
+     6.0 on 4, probability 0.20, and one pull of four beyond 2.43 has probability 0.06.  The block's
      chi-square is G's: the other three carry 0.07 of it.
-  G5 (the fine structure constant, apart).  1/alpha sits +0.13
-     standard deviations from the caesium recoil value, -14 from the
-     rubidium one, -6.1 from the recommended blend and -7.8 from the
-     electron moment value.  It enters no joint statistic here: the
-     references differ by more than the pulls measure.
-  G6 (the 2.43 comes from the combination rule).  The same sixteen values
-     under other rules, each with the anchor's distance in that rule's
-     standard deviations: an added spread fitted to chi-square = 15
-     (Mandel and Paule), 6.67389(26), +0.2. The moment estimate of the
-     spread (DerSimonian and Laird), 6.67399(16), -0.4. The unweighted
-     mean, 6.67377(27), +0.6. The median, 6.67408(23), -0.6.  The
-     published values of P4 put it at -0.6, 0.0 and -11.5.  The
-     multiplicative rule keeps the stated weights and gives -2.43. Every
-     rule that lets the scatter set the weights gives less than one,
-     and the median weighted by the stated uncertainties gives eleven.
-     The distance is a statement about the weights, and the literature
-     has not settled them.
-  G7 (what fails).  The same comparison rejects the anchor read through
-     web depth one (G above every one of the sixteen, 103 expanded
-     standard deviations) and the boundary read as 1/(4 pi G), the one
+  G5 (the fine structure constant, apart).  1/alpha sits +0.13 standard deviations from the caesium
+     recoil value, -14 from the rubidium one, -6.1 from the recommended blend and -7.8 from the
+     electron moment value.  It enters no joint statistic here: the references differ by more than
+     the pulls measure.
+  G6 (the 2.43 comes from the combination rule).  The same sixteen values under other rules, each
+     with the anchor's distance in that rule's standard deviations: an added spread fitted to
+     chi-square = 15 (Mandel and Paule), 6.67389(26), +0.2. The moment estimate of the spread
+     (DerSimonian and Laird), 6.67399(16), -0.4. The unweighted mean, 6.67377(27), +0.6. The median, 6.67408(23), -0.6.
+     The published values of P4 put it at -0.6, 0.0 and -11.5.  The
+     multiplicative rule keeps the stated weights and gives -2.43. Every rule that lets the scatter
+     set the weights gives less than one, and the median weighted by the stated uncertainties gives eleven.
+     The distance is a statement about the weights, and the literature has not settled them.
+  G7 (what fails).  The same comparison rejects the anchor read on its base alone (G above every one
+     of the sixteen, 103 expanded standard deviations) and the boundary read as 1/(4 pi G), the one
      rival gate S leaves (tests/audit/g_path_trials.py G10).
 
-RESULT.  The 2.43 standard deviations are the anchor's distance from a
-mean whose inputs scatter by 3.9 times their stated uncertainties.  They
-belong to the rule that keeps the stated weights.  Under an added
-spread, the median, or the published consensus values the distance is
-below one.  In the set the anchor's value lies between the seventh and
-eighth of the sixteen, and below the precise half.  A measurement at
-1e-5 that the others confirm decides the question (root.py, THE
-PRECISION BLOCK AND WHAT ENDS IT).  Nothing in the ladder can move the
-value (gravity_resolution.py R2).
+RESULT.  The 2.43 standard deviations are the anchor's distance from a mean whose inputs scatter by
+3.9 times their stated uncertainties.  They belong to the rule that keeps the stated weights.  Under
+an added spread, the median, or the published consensus values the distance is below one.  In the
+set the anchor's value lies between the seventh and eighth of the sixteen, and below the precise half.
+A measurement at 1e-5 that the others confirm decides the question (root.py, THE PRECISION
+BLOCK AND WHAT ENDS IT).  Nothing in the ladder can move the value (gravity_resolution.py R2).
 
 Usage: python3 tests/probes/g_measurements.py     (about 20 s, runs the chain)
 """
@@ -106,7 +84,7 @@ from interference.reference import PDG_EW  # noqa: E402
 import gravity_resolution as gr  # noqa: E402
 import vertex_pinning as vp  # noqa: E402
 
-# Table XXX of arXiv:2409.03787, in 1e-11 m^3 kg^-1 s^-2: label, value, standard uncertainty.
+# Table XXX (30) of arXiv:2409.03787, in 1e-11 m^3 kg^-1 s^-2: label, value, standard uncertainty.
 TABLE = (
     ("NIST-82", 6.67248, 0.00043), ("TR&D-96", 6.6729, 0.0005), ("LANL-97", 6.67398, 0.00070),
     ("UWash-00", 6.674255, 0.000092), ("BIPM-01", 6.67559, 0.00027), ("UWup-02", 6.67422, 0.00098),
@@ -283,9 +261,9 @@ def run(report=print, build=True):
 
     # G7: readings the comparison rejects.
     depth_one = r.G_CODATA * 1e11 * (r.M_PL_CODATA_GEV / gr.m_pl(depth=1))**2
-    fails = {"web depth one": compare(depth_one), "boundary as 1/(4 pi G)": compare(G / (4 * math.pi))}
+    fails = {"base alone": compare(depth_one), "boundary as 1/(4 pi G)": compare(G / (4 * math.pi))}
     assert not any(f["passes"] for f in fails.values())
-    assert fails["web depth one"]["below"] == len(TABLE) and fails["web depth one"]["expanded"] > 100
+    assert fails["base alone"]["below"] == len(TABLE) and fails["base alone"]["expanded"] > 100
     out.update(fails={k: (f["expanded"], f["below"]) for k, f in fails.items()}, depth_one=depth_one)
     report("G7 rejected: " + "; ".join(
         f"{k} {f['expanded']:+.3g} expanded standard deviations, {f['below']} of {len(TABLE)} below"

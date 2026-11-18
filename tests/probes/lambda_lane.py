@@ -1,110 +1,84 @@
 """The vacuum term, derived: the traceless form is the only lane that closes.
 
-THE AXIOM. "What is said to exist is what carries non-zero interference
-weight" (README, first paragraph).  A constant c added to the potential
-changes no relative phase between configurations of the field.  If it
-is to carry no interference weight, its contribution to the phase must
-be the same for every history.  The README's last section says the same
-of the empty field: "precisely because it is nothing the self-touching
-generates no amplitude".  A constant in the potential is the empty
-field's energy. It may not weigh one history against another.
+THE AXIOM. To be something is to carry non zero interference weight. A constant c added to the potential,
+the vacuum term, changes no relative phase between configurations of the field.
+Interference is only about relative phase, so the constant carries no interference weight.  By the
+axiom it must then make no difference at all.  In particular it may not weigh one history against another,
+so its contribution to the phase must be the same for every history.  This is the condition
+of history independence.
 
-THE CLASSIFICATION. Let U enter a local action, algebraic in U and
-first order in the fields' derivatives, through L(h, U).  The shift
-U -> U + c adds c dL/dU + O(c^2).  History independence for every c
-needs d^2L/dU^2 = 0 and dL/dU = -mu with c int mu the same for every
-history.  Exactly three densities do that:
+THE CLASSIFICATION. Let U enter a local action, algebraic in U and first order in the fields' derivatives,
+through L(h, U).  The shift U -> U + c adds c dL/dU + O(c^2).  History independence for
+every c needs d^2L/dU^2 = 0 and dL/dU = -mu with c int mu the same for every history.  Exactly three
+densities do that:
   (i)   mu = 0: the action carries no potential;
-  (ii)  mu a closed four form built from the fields, the pullback of a
-        closed form Omega on field space: then c int mu is a boundary
-        term (the two measure and Pontryagin constructions);
-  (iii) mu a fixed density: then c int mu = c Vol, the same for every
-        history.
+  (ii)  mu a closed four form built from the fields, the pullback of a closed form Omega on field space:
+        then c int mu is a boundary term (the two measure and Pontryagin constructions);
+  (iii) mu a fixed density: then c int mu = c Vol, the same for every history.
 The full form sqrt|det h| / U has d^2L/dU^2 = 2 sqrt|det h| / U^3 != 0.
-There the constant weighs each history by its own measure. That is how
-Lambda gravitates, and it means the full form fails the axiom before
-any data are compared.
+There the constant weighs each history by its own measure. That is how Lambda gravitates, and it
+means the full form fails the axiom before any data are compared.
 
 STATEMENTS (the numbers below check each one).
 
-  L1 (the forms against the axiom). Across random configurations,
-     d^2L/dU^2 is nonzero for the full form. For the traceless form
-     dL/dU = -1 identically, and for the two measure form dL/dU = -Phi.
-  L2 (case (ii) closes, for every Omega). Take a random constant closed
-     4-form Omega on the six real components. Wherever the pullback is
-     nonzero, the gradients span all four directions, so h is positive
-     definite (Euclidean).  Take a Gaussian state with a Lorentz
-     invariant correlator, <d_mu phi^i d_nu phi^j> = S^ij eta_mu nu
-     (the only invariant two index tensor is eta). Wick's theorem then
-     contracts the antisymmetric Omega with the symmetric S, so
-     <mu> = 0.  A nonzero value needs an antisymmetric spacetime part
-     B_mu nu, which fixes a frame.  The Euclidean statement holds for
-     every pullback, for any coefficients of Omega. The expectation
-     value is checked for constant coefficients.  The rank argument does
-     not cover the same case built from an independent gauge field, the
-     Pontryagin density (arXiv:2301.01662 Eqs. 50-58). That case needs
-     <F F~> != 0, a CP-odd condensate that a vacuum with theta bar = 0
-     does not carry (interference/couplings.py).  So that closure is
-     conditional on the strong CP reading, and the uniqueness below is
-     conditional on it too.
-  L3 (case (i) closes). With no potential the carrier has no mass term
-     and no self-bound sign: no lump, no clock (lump_in_empty_field.py,
-     self_bound_vacuum.py).  Stated.
-  L4 (case (iii) is one form). With a fixed density the remaining
-     freedom is f(det h). A kinetic term quadratic in the gradients
-     needs f homogeneous of degree two in them. det h has degree eight,
+  L1 (the forms against the axiom). Across random configurations, d^2L/dU^2 is nonzero for the full form.
+     For the traceless form dL/dU = -1 identically, and for the two measure form dL/dU = -Phi.
+  L2 (case (ii) closes, for every Omega). Take a random constant closed 4-form Omega on the six real components.
+     Wherever the pullback is nonzero, the gradients span all four directions, so h is
+     positive definite (Euclidean).  Take a Gaussian state with a Lorentz invariant correlator,
+     <d_mu phi^i d_nu phi^j> = S^ij eta_mu nu (the only invariant two index tensor is eta). Wick's
+     theorem then contracts the antisymmetric Omega with the symmetric S, so <mu> = 0.  A nonzero
+     value needs an antisymmetric spacetime part B_mu nu, which fixes a frame.  The Euclidean
+     statement holds for every pullback, for any coefficients of Omega. The expectation value is
+     checked for constant coefficients.  The rank argument does not cover the same case built from
+     an independent gauge field, the Pontryagin density (arXiv:2301.01662 Eqs. 50-58). That case
+     needs <F F~> != 0, a CP-odd condensate that a vacuum with theta bar = 0 does not carry (interference/couplings.py).
+     So that closure is conditional on the strong CP reading, and the
+     uniqueness below is conditional on it too.
+  L3 (case (i) closes). With no potential the carrier has no mass term and no self-bound sign: no lump,
+     no clock (lump_in_empty_field.py, self_bound_vacuum.py).  Stated.
+  L4 (case (iii) is one form). With a fixed density the remaining freedom is f(det h). A kinetic
+     term quadratic in the gradients needs f homogeneous of degree two in them. det h has degree eight,
      so f = c |det h|^(1/4). This is the traceless form
      2 |det h|^(1/4) - U, with the auxiliary unimodular metric
      eliminated (composite_metric.py C2).
-  L2b (field dependent coefficients). For Omega(phi) the Wick pairings
-     also join a field inside the coefficient to a derivative.  In a
-     Lorentz invariant state that correlator is a vector with nothing to
-     point along, so <phi^m d_mu phi^i> = 0. The derivative pairs are
-     S eta again. So <mu> = 0 for every coefficient function.  Checked
-     by the exact Isserlis sum over all 15 pairings, for coefficients
-     quadratic in the fields. A state with a vector v_mu and an
-     antisymmetric part gives a nonzero value.  Beyond Gaussian order:
-     the action is built from h and U, both parity even, so in a parity
-     symmetric vacuum the pseudoscalar <mu> vanishes at every order.
-     Stated.
+  L2b (field dependent coefficients). For Omega(phi) the Wick pairings also join a field inside the
+     coefficient to a derivative.  In a Lorentz invariant state that correlator is a vector with
+     nothing to point along, so <phi^m d_mu phi^i> = 0. The derivative pairs are S eta again. So
+     <mu> = 0 for every coefficient function.  Checked by the exact Isserlis sum over all 15 pairings,
+     for coefficients quadratic in the fields. A state with a vector v_mu and an
+     antisymmetric part gives a nonzero value.  Beyond Gaussian order: the action is built from h
+     and U, both parity even, so in a parity symmetric vacuum the pseudoscalar <mu> vanishes at
+     every order. Stated.
   L5 (the lane closes). About a constant saddle h_vac, the first order
      term of the traceless form is (1/2)|det h_vac|^(1/4) sum_mu
      (1/sigma_mu) |d_mu phi|^2 - dU. This is checked by finite
-     differences on all 16 sign patterns. It has a positive common
-     factor and the potential with a minus sign. That is the structure
-     of signature_of_the_saddle.py S1, so S2 selects the same four
-     Lorentzian cases.  The q = 0 tensor term vanishes identically with
-     no tuning (composite_metric.py C4). The pole and G are those of the
-     full form (composite_pole.py K8). The traceless part of the energy
-     momentum tensor vanishes, and its trace is the constant Lambda. A
-     c-number has no matrix element between one particle states, so
-     Weinberg-Witten does not apply.
+     differences on all 16 sign patterns. It has a positive common factor and the potential with a
+     minus sign. That is the structure of signature_of_the_saddle.py S1, so S2 selects the same four
+     Lorentzian cases.  The q = 0 tensor term vanishes identically with no tuning
+     (composite_metric.py C4). The pole and G are those of the full form (composite_pole.py K8). The
+     traceless part of the energy momentum tensor vanishes, and its trace is the constant Lambda. A
+     c-number has no matrix element between one particle states, so Weinberg-Witten does not apply.
 
   L6 (the stress tensor is pure trace). For L = 2|det h|^(1/4) - U the
      canonical tensor is T^mu_nu = (U - |det h|^(1/4)) delta^mu_nu, from
      dL/dh = (1/2)|det h|^(1/4) h^-1. Its traceless part vanishes
      identically. Conservation makes U - |det h|^(1/4) a constant on
-     shell, the integration constant Lambda.  A c-number has no matrix
-     element between one particle states, so Weinberg-Witten does not
-     apply.  The full form gives T = 0 identically (composite_metric.py
-     C1).  Checked by finite differences.
+     shell, the integration constant Lambda.  A c-number has no matrix element between one particle states,
+     so Weinberg-Witten does not apply.  The full form gives T = 0 identically
+     (composite_metric.py C1).  Checked by finite differences.
 
-RESULT. Given the axiom, the lane's three statements and locality, the
-vacuum term has one closing form: the traceless form, with Lambda an
-integration constant.  Its fixed density is case (iii) of the
-classification. It is forced, not chosen. The axiom and "nothing holds
-the field" cannot both hold strictly, and the one density that remains
-is what the axiom requires.  The scope stated here (algebraic in U,
-first order fields, D = 4, the gauge case by theta bar = 0) is reduced
-in lambda_scope.py to premises the lane already holds:
+RESULT. Given the axiom, the lane's three statements and locality, the vacuum term has one closing form:
+the traceless form, with Lambda an integration constant.  Its fixed density is case (iii) of
+the classification, forced by the axiom.  A fixed density is held structure, so the axiom and
+"nothing holds the field" cannot both hold strictly, and the one density the axiom admits is this one.
+The scope stated here (algebraic in U, first order fields, D = 4, the gauge case by theta bar
+= 0) is reduced in lambda_scope.py to premises the lane already holds:
   - the null Lagrangian theorem covers every local order;
-  - translation invariance of the empty field vacuum removes every
-    divergence built from the fields;
-  - the gauge case is closed by the unnamed common mode, with
-    theta bar = 0 as an independent backup;
+  - translation invariance of the empty field vacuum removes every divergence built from the fields;
+  - the gauge case is closed by the unnamed common mode, with theta bar = 0 as an independent backup;
   - global normalizations are fixed by the anchor;
-  - every other nonlocal term is excluded by self-presence, the
-    axiom's own locality.
+  - every other nonlocal term is excluded by self-presence, the axiom's own locality.
 
 Usage: python3 tests/probes/lambda_lane.py     (a second)
 """

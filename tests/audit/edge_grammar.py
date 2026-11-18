@@ -1,19 +1,16 @@
 """
 edge_grammar.py: the structured admissible edge specification.
 
-WHY THIS FILE EXISTS (derivation program D1).  The framework's
-central negative claim is "zero dimensionless free parameters".  That
-claim can only be checked if "admissible edge" has a formal, finite,
-structured definition, not an impression left by the code.  This
-module IS that definition.  It generalises the depth registration
-rule: the complete menus below are committed here, in code,
+WHY THIS FILE EXISTS.  The framework's
+central negative claim is "zero dimensionless free parameters".  That claim can only be checked if
+"admissible edge" has a formal, finite, structured definition, not an impression left by the code.
+This module IS that definition.  It generalises the depth registration rule: the complete menus
+below are committed here, in code,
 independent of any evaluation against data.  The null model test
-(test_coverage.py::test_grammar_null_model_scorecard_not_cheap) runs
-a Monte Carlo over exactly these menus.  The surplus edge probe
-(tests/probes/surplus_edges.py) enumerates them in the forward
-direction.  Neither can widen the grammar without editing this file.
-Editing this file is a committed act, because tests freeze the
-menus.
+(test_coverage.py::test_grammar_null_model_scorecard_not_cheap) runs a Monte Carlo over exactly
+these menus.  The surplus edge probe (tests/probes/surplus_edges.py) enumerates them in the forward direction.
+Neither can widen the grammar without editing this file. Editing this file is a
+committed act, because tests freeze the menus.
 
 THE SPEC (data first, helpers below):
 
@@ -24,9 +21,8 @@ THE SPEC (data first, helpers below):
   GRAMMAR["registration"]  the depth registration rule, verbatim
   GRAMMAR["operations"]    the admissible edge factor constructors
 
-Every constructor draws from FINITE menus computed from the four
-integers (weights of the ten SU(3)_3 primaries, boundary walk counts
-of channel words on the D6 nimrep, Koide structures Q0 + h/K^p,
+Every constructor draws from FINITE menus computed from the four integers (weights of the ten
+SU(3)_3 primaries, boundary walk counts of channel words on the D6 nimrep, Koide structures Q0 + h/K^p,
 small dictionary rationals).  Nothing here reads a measured value.
 """
 
@@ -74,15 +70,15 @@ GRAMMAR = dict(
                   "B/A = sqrt(d10) (channel map, fixed). theta from "
                   "theta_menu() (weights of the ten primaries and "
                   "their standard multiples), one theta per closure",
-        word_multiplier="m_q(n) = [count(w) + corr] * m_lep(n). w a "
+        word_multiplier="m_q(n) = [count(w) + echo] * m_lep(n). w a "
                         "channel word over {f, a} with the length rule "
                         "|w_n| = n + 1. count(w) = boundary walk count "
                         "on the D6 nimrep (word_menu)",
         koide_structure="Q = Q0 + h/K^p, h in {h(fund), h(adj)} = "
                         "{2/9, 1/2}, p in 1..4 (koide_menu). Inverted "
                         "for the held out mass at fixed partners",
-        correction="one multiplicative vent (1 + c), c from "
-                   "correction_menu() (small dictionary rationals), "
+        echo="one multiplicative vent (1 + c), c from "
+                   "echo_menu() (small dictionary rationals), "
                    "or none",
     ),
 )
@@ -100,19 +96,14 @@ def primary_weights():
 
 
 def theta_menu():
-    """The natural angle menu of the MTC: every nonzero primary weight
-    h and its standard multiples (h, pi*h, 2*pi*h).  Mirrors
-    tests/probes/theta_menu.py: five distinct weights times three
-    multiples, minus the duplicate at pi, gives 14 candidates before
-    the positive nondegenerate branch cut.
+    """The natural angle menu of the MTC: every nonzero primary weight h and its standard multiples (h, pi*h, 2*pi*h).
+    Mirrors tests/probes/theta_menu.py: five distinct weights times three multiples,
+    minus the duplicate at pi, gives 14 candidates before the positive nondegenerate branch cut.
 
-    MENU CONVENTION, stated.  The {h, pi*h, 2*pi*h} multiples are a
-    committed convention of this grammar.  They are not natural CFT
-    quantities in themselves.  h is natural. The pi multiples treat
-    the weight as a radian phase in two normalisations.  Several of
-    them fall far outside the positivity window by construction.  So
-    the '1 survivor of 14' statistic should be read against this menu
-    as committed, not as 14 equally plausible angles."""
+    THE MENU, stated.  A weight h becomes an angle in three ways. It is read bare as h, as the half
+    twist phase pi*h, and as the twist phase 2*pi*h.  These are the
+    normalisations of the one map from weight to angle, and the menu reads every nonzero weight all
+    three ways.  The '1 survivor of 14' statistic is read against this committed menu."""
     menu = set()
     for h in primary_weights().values():
         if h == 0.0:
@@ -122,19 +113,15 @@ def theta_menu():
 
 
 def word_menu(length):
-    """ALL channel words over {f, a} of the given length, with their
-    boundary walk counts on the D6 nimrep.  Returns {word: count}.
-    The grammar's closure rules (neutral steps, purity at the
-    terminus) act downstream.  The menu itself is the full cartesian
-    set, so the null model cannot be accused of narrowing the menu in
-    advance.
+    """ALL channel words over {f, a} of the given length, with their boundary walk counts on the D6 nimrep.
+    Returns {word: count}. The grammar's closure rules (neutral steps, purity at the terminus)
+    act downstream.  The menu itself is the full cartesian set, so the null model cannot
+    be accused of narrowing the menu in advance.
 
-    MENU CONVENTION, stated.  The count contracts row 0 of the walk
-    matrix (M.sum(axis=1)[0]), the boundary state the walk starts
-    from.  Row 0 is the identity boundary condition of the D6 nimrep.
-    The choice is a committed convention of this grammar.  words.py
-    carries the lemma.  Changing the row changes the integers and
-    fails every frozen count."""
+    MENU CONVENTION, stated.  The count contracts row 0 of the walk matrix (M.sum(axis=1)[0]), the
+    boundary state the walk starts from.  Row 0 is the identity boundary condition of the D6 nimrep.
+    The choice is a committed convention of this grammar.  words.py carries the lemma.  Changing the
+    row changes the integers and fails every frozen count."""
     N = N_FUND
     A = N @ N.T - np.eye(6)
     mat = {"f": N, "a": A}
@@ -148,8 +135,8 @@ def word_menu(length):
 
 
 def terminus_menu():
-    """Length-4 Z2-symmetric terminus candidates (the committed menu
-    of words.py part 3): pure orbit sum, and the two mixed classes."""
+    """Length-4 Z2-symmetric terminus candidates (the committed menu of words.py part 3): pure orbit sum,
+    and the two mixed classes."""
     w = word_menu(4)
     return {
         "f4+a4": w["ffff"] + w["aaaa"],           # 97 (selected)
@@ -159,8 +146,7 @@ def terminus_menu():
 
 
 def koide_menu():
-    """The eight Koide structures Q0 + h/K^p (test_coverage._koide_menu
-    in Q-space)."""
+    """The eight Koide structures Q0 + h/K^p (test_coverage._koide_menu in Q-space)."""
     out = {}
     for hname, h in (("fund", h10), ("adj", h11)):
         for p in range(1, 5):
@@ -168,21 +154,18 @@ def koide_menu():
     return out
 
 
-def correction_menu():
-    """The committed corr ladder of the mass sector (masses.py:
-    h10 -> delta -> 1/2K) plus the altitude family 1/K^p, p in 1..3.
-    Exactly these. A wider menu would have to be committed HERE
-    first (the registration rule).
+def echo_menu():
+    """The committed echo ladder of the mass sector (masses.py: h10 -> delta -> 1/2K) plus the altitude
+    family 1/K^p, p in 1..3. Exactly these. A wider menu would have to be committed HERE first (the
+    registration rule).  Each generation's closure step fixes its echo, h10 -> delta -> 1/2K, with
+    no measured mass (tests/probes/echo_ladder.py).  The menu verifies that ladder.
 
-    TWO FAMILIES, one menu, stated.  The corr ladder and the altitude
-    family are distinct constructions that share this menu.  At the
-    terminus count 97 all six entries are below a percent, so they
-    cannot be told apart at the scorecard's 1% band.  At lower counts
-    they separate (1.8% at count 12).  This is why the closure
-    search's U2/U3 stages carry many 1% hits: the data resolve the
-    word count, not the correction.  It is also why only the tight
-    tier, where the reference permits, resolves choices within this
-    menu."""
+    TWO FAMILIES, one menu, stated.  The echo ladder and the altitude family are distinct
+    constructions that share this menu.  At the terminus count 97 all six entries are below a percent,
+    so they cannot be told apart at the scorecard's 1% band.  At lower counts they separate
+    (1.8% at count 12).  This is why the closure search's U2/U3 stages carry many 1% hits: the data
+    resolve the word count, not the echo.  It is also why only the tight tier, where the reference permits,
+    resolves choices within this menu."""
     return {
         "h10": float(h10), "delta": float(delta),
         "1/2K": 1.0 / (2 * K),
@@ -205,5 +188,5 @@ if __name__ == "__main__":
         print(f"  word menu |w| = {L}: {word_menu(L)}")
     print(f"  terminus menu: {terminus_menu()}")
     print(f"  koide menu: { {k: round(v, 6) for k, v in koide_menu().items()} }")
-    print(f"  correction menu: "
-          f"{ {k: round(v, 6) for k, v in correction_menu().items()} }")
+    print(f"  echo menu: "
+          f"{ {k: round(v, 6) for k, v in echo_menu().items()} }")

@@ -8,11 +8,10 @@ def _silent(*args, **kwargs):
 
 
 def test_weyl_and_vector_rows_induce_the_einstein_density_beyond_quadratic_order():
-    """On backgrounds that are not small the squared Dirac operator and
-    the vector's Hodge operator, with their spin connection and
-    curvature terms, have c1 = (4/6 - 1) int sqrt g R to 1e-6 at both
-    signs of the amplitude: the Dirac field weighs 1/3, four states at
-    1/12, and the gauge field less its ghosts -2/3, two states at
+    """On backgrounds that are not small the squared Dirac operator and the vector's Hodge operator,
+    with their spin connection and curvature terms, have c1 = (4/6 - 1) int sqrt g R to 1e-6 at both
+    signs of the amplitude: the Dirac field weighs 1/3, four states at 1/12, and the gauge field
+    less its ghosts -2/3, two states at
     1/6 - 1/2."""
     from probes import induced_cubic_rows as icr
 

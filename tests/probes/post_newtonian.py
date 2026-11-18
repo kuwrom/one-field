@@ -1,45 +1,38 @@
 """The post-Newtonian gamma and beta, and one G for static and radiated fields.
 
-THE QUESTION. The induced kernel gives Newton's law, and its spin
-content gives gamma (composite_pole.py K5). The two derivative term of
-the induced action is the Einstein-Hilbert density beyond quadratic
-order, for every row (induced_cubic.py, induced_cubic_rows.py). What
-are gamma and beta for that action, as numbers, and does a radiated
-field couple with the G of the static one?
+THE QUESTION. The induced kernel gives Newton's law, and its spin content gives gamma
+(composite_pole.py K5). The two derivative term of the induced action is the Einstein-Hilbert
+density beyond quadratic order, for every row (induced_cubic.py, induced_cubic_rows.py). What are
+gamma and beta for that action, as numbers, and does a radiated field couple with the G of the
+static one?
 
-PREMISES. P1 the action int sqrt g R through cubic order, in vacuum
-outside a static spherical source. P2 the isotropic post-Newtonian
-form, U = G M / r:
+PREMISES. P1 the action int sqrt g R through cubic order, in vacuum outside a static spherical source.
+P2 the isotropic post-Newtonian form, U = G M / r:
     g_tt = -(1 - 2 U + 2 beta U^2),
     g_ij = (1 + 2 gamma U + (3/2) delta U^2) delta_ij.
-P3 the kernel of composite_pole.py under the proper time cutoff, at
-spacelike and at timelike momenta.
+P3 the kernel of composite_pole.py under the proper time cutoff, at spacelike and at timelike momenta.
 
 STATEMENTS (the numbers below check each one).
 
-  N1 (first order). The vacuum equations at first order in M hold for
-     gamma = 1 alone: the kernel's F0/F2 = -2 is the same statement,
-     gamma = (1 - F2/F0)/(2 + F2/F0). F0/F2 = -2.2 would give
-     gamma = 0.941, a sensitivity check and not a rival reading: the
-     kernel's q^2 term is local only at -2 (composite_pole.py K9).
-  N2 (second order). At second order in M, with gamma = 1, the
-     equations hold for beta = 1 and delta = 1 alone, the expansion of
-     the Schwarzschild metric. beta depends on the cubic term of the
-     action. With the Einstein cubic term the induced action gives
-     beta = 1.
-  N3 (radiation). The kernel depends on the momentum through q^2
-     alone (saddle_stabilizer.py Z1). It is one analytic function on
+  N1 (first order). The vacuum equations at first order in M hold for gamma = 1 alone: the kernel's
+     F0/F2 = -2 is the same statement, gamma = (1 - F2/F0)/(2 + F2/F0). F0/F2 = -2.2 would give
+     gamma = 0.941, a sensitivity check and not a rival reading: the kernel's q^2 term is local only
+     at -2 (composite_pole.py K9).
+  N2 (second order). At second order in M, with gamma = 1, the equations hold for beta = 1 and delta
+     = 1 alone, the expansion of the Schwarzschild metric. beta depends on the cubic term of the action.
+     With the Einstein cubic term the induced action gives beta = 1.
+  N3 (radiation). The kernel depends on the momentum through q^2 alone (saddle_stabilizer.py Z1). It
+     is one analytic function on
      both sides of the light cone. At |q^2| = 1e-4 m^2, 4 F2/q^2 over the
-     stiffness is 1 - 1.5e-5 at spacelike and 1 + 1.5e-5 at timelike
-     momentum, the same slope with the sign of q^2, and their mean is
-     the stiffness to 1e-8. The pole's residue is a single number, so
-     a radiated wave couples with the G of Newton's law.
+     stiffness is 1 - 1.5e-5 at spacelike and 1 + 1.5e-5 at timelike momentum, the same slope with
+     the sign of q^2, and their mean is the stiffness to 1e-8. The pole's residue is a single number,
+     so a radiated wave couples with the G of Newton's law.
 
-RESULT. For the induced action gamma = beta = 1, and the spin-2 pole
-that carries Newton's law carries radiation with the same G.
+RESULT. For the induced action gamma = beta = 1, and the spin-2 pole that carries Newton's law
+carries radiation with the same G.
 
-Scope: vacuum outside a static spherical source to second order.
-Radiation at the level of the pole's residue.
+Scope: vacuum outside a static spherical source to second order. Radiation at the level of the
+pole's residue.
 
 Usage: python3 tests/probes/post_newtonian.py     (a few seconds)
 """

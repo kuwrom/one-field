@@ -2,61 +2,58 @@
 
 THE QUESTION. composite_metric.py writes the carrier as the determinant
 of its gradient bilinear, sqrt|det h| / U, with the metric g = h / U
-eliminated. A gauge field needs the inverse metric to contract its field
-strength, so the question is whether a closed form exists with F inside
-the same determinant, and whether that form is the Maxwell theory on the
-composite metric at quadratic order.
+eliminated. A gauge field needs the inverse metric to contract its field strength, so the question
+is whether a closed form exists with F inside the same determinant, and whether that form is the
+Maxwell theory on the composite metric at quadratic order.
 
 PREMISES. P1 the conventions of composite_metric.py C1: the auxiliary
 form L = sqrt|g| (g^{mu nu} h_mu nu / 2 - U - F_mu nu F^mu nu / 4), with
-F the field strength of an elementary vector and U > 0. P2 D = 4. P3 for
-V3 only, F small against U, the expansion the whole construction uses
-(arXiv:1610.08521 Sec. III).
+F the field strength of an elementary vector and U > 0. P2 D = 4. P3 for V3 only, F small against U,
+the expansion the whole construction uses (arXiv:1610.08521 Sec. III).
 
 THE FORM. For a symmetric h and an antisymmetric F in four dimensions
-    det(h + beta F) = det h [1 + (beta^2/2) F_h^2] + beta^4 Pf(F)^2,
-    F_h^2 = h^{mu rho} h^{nu sigma} F_mu nu F_rho sigma,
+    det(h + beta F) = det h [1 + (beta^2/2) F_h^2] + beta^4 Pf(F)^2, F_h^2 = h^{mu rho} h^{nu sigma}
+    F_mu nu F_rho sigma,
 Pf is the Pfaffian, with Pf(F)^2 = (1/16) (F Ftilde)^2 |det h| and the
 Lorentzian sign of arXiv:hep-th/9908105 Eq. 1.3 when Ftilde carries
 1/sqrt|h|. Expanding the square root, a real beta gives the F^2 term the
-sign of the 1/U term, which is the opposite of Maxwell's. Setting
-beta^2 = -U fixes the sign, so the closed form is the determinant of a
-Hermitian matrix,
+sign of the 1/U term, which is the opposite of Maxwell's. Setting beta^2 = -U fixes the sign, so the
+closed form is the determinant of a Hermitian matrix,
     S = int sqrt|det(h_mu nu + i sqrt(U) F_mu nu)| / U.
-It is real because the determinant of a Hermitian matrix is real. It
-has the Dirac-Born-Infeld structure of the string action
-(hep-th/9908105 Eq. 1.1, where the overall minus sign does the same
-work). No overall sign
+It is real because the determinant of a Hermitian matrix is real. It has the Dirac-Born-Infeld
+structure of the string action
+(hep-th/9908105 Eq. 1.1, where the overall minus sign does the same work). No overall sign
 and no |U| is needed for U > 0. For several vectors or a nonabelian
-field the determinant needs a trace prescription (the symmetrised trace,
-hep-th/9908105 Sec. 5). Every prescription gives Yang-Mills at quadratic
-order, so nothing below depends on it.
+field the determinant needs a trace prescription (the symmetrised trace, hep-th/9908105 Sec. 5).
+Every prescription gives Yang-Mills at quadratic order, so nothing below depends on it.
 
 STATEMENTS (the numbers below check each one).
 
-  V1 (identity). The four dimensional determinant identity above holds
-     to machine precision for Euclidean and Lorentzian h, for real and
-     imaginary beta, Pfaffian term included.
+  V1 (identity). The four dimensional determinant identity above holds to machine precision for
+     Euclidean and Lorentzian h, for real and imaginary beta, Pfaffian term included.
   V2 (Maxwell). To second order in F the Hermitian form is
      sqrt|det h| / U - (1/4) sqrt|det h| F_h^2: the Maxwell density on
-     the composite metric, and U cancels from the F^2 term. The vector
-     couples only to the conformal class of h (Weyl invariance of
-     Maxwell in D = 4).
-  V3 (elimination). Solving the algebraic metric equation of P1 exactly
-     and evaluating the action on shell agrees with the Hermitian form at
-     order F^2 and differs at order F^4 by
+     the composite metric, and U cancels from the F^2 term. The vector couples only to the conformal
+     class of h (Weyl invariance of Maxwell in D = 4).
+  V3 (elimination). Solving the algebraic metric equation of P1 exactly and evaluating the action on
+     shell agrees with the Hermitian form at order F^2 and differs at order F^4 by
          sqrt|det h| U [-(1/32) (F_h^2)^2 + (1/2) Pf(F)^2 / det h],
-     a contact term of the vector. At quadratic order both are metric
-     free forms of one theory. The determinant form is closed. The
-     eliminated form is a series in F^2 / U.
+     a contact term of the vector. At quadratic order both are metric free forms of one theory. The
+     determinant form is closed. The eliminated form is a series in F^2 / U.
   V4 (invariances). The density is unchanged under A -> A + d chi and
      scales by |det M| under a general linear change of coordinates,
      h -> M^T h M, F -> M^T F M, U a scalar.
-  V5 (the row). On a background h = c eta the quadratic form in A is the
-     flat Maxwell form, independent of c and of U. The vector's one loop
-     stiffness on the composite background is therefore the row already
-     computed on a background metric in ledger_kernel.py (the VECTOR row,
+  V5 (the row). On a background h = c eta the quadratic form in A is the flat Maxwell form,
+     independent of c and of U. The vector's one loop stiffness on the composite background is
+     therefore the row already computed on a background metric in ledger_kernel.py (the VECTOR row,
      with its ghosts, F0/F2 -> -2). Nothing is recomputed here.
+
+RESULT. Computed: a gauge field has the closed metric free form S = int
+sqrt|det(h + i sqrt(U) F)| / U, and the determinant identity holds to
+1e-12. At second order in F it is the Maxwell density on the composite metric with U cancelling, and
+exact elimination of the auxiliary metric agrees at that order and differs at order F^4 by a contact term.
+On h = c eta the quadratic form is the flat Maxwell form, so the vector row of
+ledger_kernel.py carries over unchanged.
 
 Usage: python3 tests/probes/determinant_vectors.py     (a few seconds)
 """
@@ -162,8 +159,8 @@ def contact_fit(rng, U, eps=0.05, samples=12):
 
 
 def quadratic_in_f(h, F, U, eps=1e-3):
-    """Second order coefficient of the Hermitian form in F by central
-    differences, with the fourth order removed by Richardson."""
+    """Second order coefficient of the Hermitian form in F by central differences, with the fourth
+    order removed by Richardson."""
     def d2(e):
         return (hermitian_form(h, e * F, U) - 2 * hermitian_form(h, 0 * F, U)
                 + hermitian_form(h, -e * F, U)) / e**2

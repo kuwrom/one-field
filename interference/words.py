@@ -3,150 +3,116 @@ The generation word lemma, executable form.
 
 (This file is the canonical home of the generation word lemma.)
 
-CLAIM.  The up-type quark bases (4, 12, 97) are boundary walk counts of
-CHANNEL WORDS on the D⁽⁶⁾ nimrep graph of SU(3)₃.  Writing f for one
-application of the fundamental nimrep n_(1,0) and a for one application
-of the adjoint nimrep n_(1,1):
+CLAIM.  The up-type quark bases (4, 12, 97) are boundary walk counts of CHANNEL WORDS on the D⁽⁶⁾
+nimrep graph of SU(3)₃.  Writing f for one application of the fundamental nimrep n_(1,0) and a for
+one application of the adjoint nimrep n_(1,1):
 
     base(1) = #(ff)            = 4     -> m_u = (4 + h₁₀)  m_e
     base(2) = #(ffa)           = 12    -> m_c = (12 + δ)   m_μ
     base(3) = #(ffff) + #(aaaa) = 97   -> m_t = (97 + 1/2K) m_τ
 
-and the Z₂ triality swap splits the quadratic seed at generation one:
-u = ff (4), d = aa (9).
+and the Z₂ triality swap splits the quadratic seed at generation one: u = ff (4), d = aa (9).
 
 DERIVATION (three parts, all derived):
 
 1. LENGTH RULE  |w_n| = n + 1.
-   Protected forgetting erases single insertions (PvP = 0) and retains
-   second moments (Pv²P = B²/2 · P ≠ 0; per mode E[v²] = ½), verified
-   below on the canonical harmonic.  A length one closure word is
-   therefore invisible, and the shortest visible closure is quadratic,
+   Protected forgetting erases single insertions (PvP = 0) and retains second moments (Pv²P = B²/2 ·
+   P ≠ 0; per mode E[v²] = ½), verified below on the canonical harmonic.  A length one closure word
+   is therefore invisible, and the shortest visible closure is quadratic,
    |w₁| = 2.  Each generation is one further step of the minimal closed
-   loop a→b→c→a (the Z₃ boundary cycle), so the word grows by one
-   letter per generation.
+   loop a→b→c→a (the Z₃ boundary cycle), so the word grows by one letter per generation.
 
-   CLOSED.  A natural guess is that the cycle's 1-, 2-, 3-step paths
-   "also build the CKM hierarchy λ, Aλ², Aλ³".  Three independent facts
-   rule it out:
+   CLOSED.  A natural guess is that the cycle's 1-, 2-, 3-step paths "also build the CKM hierarchy λ, Aλ², Aλ³".
+   Three independent facts rule it out:
    (a) the grading runs the wrong way: |w_n| = n + 1 gives generation
        charge differences (1, 1, 2), where FN needs (1, 2, 3);
-   (b) the walk algebra has no 3D generation frame: the three
-       generation walk states have rank 2, gen-1 and gen-2 exactly
-       parallel (asserted in derive() below for every start vertex).
+   (b) the walk algebra has no 3D generation frame: the three generation walk states have rank 2,
+       gen-1 and gen-2 exactly parallel (asserted in derive() below for every start vertex).
    (c) every walk operator commutes, so any V built from them is 1.
-   The Froggatt-Nielsen (FN) style route is closed for this grading.
-   Nothing in the derivation below depends on it.
+   The Froggatt-Nielsen (FN) style route is closed for this grading. Nothing in the derivation below
+   depends on it.
 
-2. STEP LETTER = adjoint (forced by the neutral lane, DERIVED).
-   N-ALITY SUPERSELECTION THEOREM:
-   confinement IS unbroken centre symmetry (⟨Polyakov⟩ = 0 is the
-   order parameter, 't Hooft / Svetitsky-Yaffe).  An unbroken centre
-   interface transmits only zero N-ality excitations, because charged
-   ones are confined (area law, infinite isolation energy).  The zero
-   triality subsector of SU(3)₃ is EXACTLY
-   C₀ = {(0,0), (3,0), (0,3), (1,1)} = {1, J, J², 8}, FPdim = 12
-   (verified in code below).  Confinement is the input assumption of
-   the whole branch.  GIVEN confinement, the interface selects C₀ with
-   no further choice.  Within C₀, the identity gives trivial walks, and
-   the simple current acts as the identity on boundary states
-   (n_(3,0) = I₆).  The only neutral channel with a nontrivial nimrep
-   is the adjoint.  Hence w₂ = ffa.  (The seed pair ff carries triality
-   −1.  The observable M = Δ†Δ is neutral, so the seed charge cancels
-   between Δ and Δ†, while each step must be neutral on its own.)
+2. STEP LETTER = adjoint (forced by the neutral lane, DERIVED). N-ALITY SUPERSELECTION THEOREM:
+   confinement IS unbroken centre symmetry (⟨Polyakov⟩ = 0 is the order parameter, 't Hooft / Svetitsky-Yaffe).
+   An unbroken centre interface transmits only zero N-ality excitations, because
+   charged ones are confined (area law, infinite isolation energy).  The zero triality subsector of
+   SU(3)₃ is EXACTLY
+   C₀ = {(0,0), (3,0), (0,3), (1,1)} = {1, J, J², 8}, FPdim = 12 (verified in code below).
+   Confinement is the input assumption of the whole branch.  GIVEN confinement, the interface
+   selects C₀ with no further choice.  Within C₀, the identity gives trivial walks, and the simple
+   current acts as the identity on boundary states (n_(3,0) = I₆).  The only neutral channel with a
+   nontrivial nimrep is the adjoint.  Hence w₂ = ffa.  (The seed pair ff carries triality −1.  The
+   observable M = Δ†Δ is neutral, so the seed charge cancels between Δ and Δ†, while each step must
+   be neutral on its own.)
 
-3. TERMINUS  w₃ = f⁴ ⊕ a⁴ (DERIVED: definition + grammar lemma).
-   At n = 3 the simple current orbit completes (J³ = 1, and the D⁽⁶⁾ vacuum
-   row is {1, J, J²}, with witness M₁,J = 1).  Three independent facts
-   in the project say the terminal closure is VACUUM ANCHORED.  The
-   orbit lands in the vacuum row.  The paper assigns the top to the
-   identity channel.  And y_t ≈ 1 (the usual route m_t = v/√2) is
-   exactly a vacuum normalised interference strength.  Standard QFT
-   calls it the "Yukawa coupling".  Here it is a derived closure output,
-   not a free parameter.
+3. TERMINUS  w₃ = f⁴ ⊕ a⁴ (DERIVED: definition + grammar lemma). At n = 3 the simple current orbit
+   completes (J³ = 1, and the D⁽⁶⁾ vacuum row is {1, J, J²}, with witness M₁,J = 1).  Three
+   independent facts in the project say the terminal closure is VACUUM ANCHORED.  The orbit lands in
+   the vacuum row.  The paper assigns the top to the identity channel.  And y_t ≈ 1 (the usual route
+   m_t = v/√2) is exactly a vacuum normalised interference strength.  Standard QFT calls it the
+   "Yukawa coupling".  Here it is a derived closure output, not a free parameter.
 
-   DEFINITION (knot): a closure is a single knot circulating in ONE
-   channel.  Its terminal zero mode space is that channel's fusion
-   tower x^⊗(n+1), of dimension d_x^(n+1) (the pure word walk count).
-   This is not a premise.  It is what "knot" means in the framework:
-   a circulation has a channel, and that channel is its identity.
+   DEFINITION (knot): a closure is a single knot circulating in ONE channel.  Its terminal zero mode
+   space is that channel's fusion tower x^⊗(n+1), of dimension d_x^(n+1) (the pure word walk count).
+   This is not a premise.  It is what "knot" means in the framework: a circulation has a channel,
+   and that channel is its identity.
 
-   CONVERSION LEMMA (channel switch = interaction).  Switching channel
-   midway through a circulation requires an intertwiner insertion
-   Hom(x⊗x, a), which is an OPE vertex.  A base is a scheme independent
-   INTEGER state count.  An intertwiner insertion carries the OPE
-   normalisation, which depends on conformal weight and is not an
-   integer.  If a mixed word contributed to a base, it would bring
-   weight dependent factors into a pure count, a contradiction.  Mixed
-   words (f²a², f³a⊕fa³) are interaction histories.  The framework's
-   base/vent grammar puts them on the vent side, never in bases.
-   (Gen-2's ffa is NOT a counterexample.  Its a is a ladder STEP
-   between boundary pairs, in the seed+step grammar, not a conversion
-   inside a tower.)
+   CONVERSION LEMMA (channel switch = interaction).  Switching channel midway through a circulation
+   requires an intertwiner insertion Hom(x⊗x, a), which is an OPE vertex.  A base is a scheme
+   independent INTEGER state count.  An intertwiner insertion carries the OPE normalisation, which
+   depends on conformal weight and is not an integer.  If a mixed word contributed to a base, it
+   would bring weight dependent factors into a pure count, a contradiction.  Mixed words (f²a², f³a⊕fa³)
+   are interaction histories.  The framework's base/vent grammar puts them on the vent side,
+   never in bases. (Gen-2's ffa is NOT a counterexample.  Its a is a ladder STEP between
+   boundary pairs, in the seed+step grammar, not a conversion inside a tower.)
 
    Then the word grammar decides everything:
 
-   • At the terminus there is no next rung (the Z₃ orbit is complete),
-     so there are no step letters.  The word must be a pure knot tower
-     x⁴: length 4 by the length rule, a tower by the knot definition,
+   • At the terminus there is no next rung (the Z₃ orbit is complete), so there are no step letters.
+     The word must be a pure knot tower x⁴: length 4 by the length rule, a tower by the knot definition,
      and pure by the conversion lemma.
-   • The residual symmetry at orbit completion is Z₂ = S₃/Z₃.  The
-     terminal object carries it as the orbit sum over the available
-     knot towers.  The identity tower gives trivial walks.  The J-tower
-     is invisible on the boundary (n_(3,0) = I₆).  What remains is
-     f⁴ ⊕ a⁴ = 16 + 81 = 97.
+   • The residual symmetry at orbit completion is Z₂ = S₃/Z₃.  The terminal object carries it as the
+     orbit sum over the available knot towers.  The identity tower gives trivial walks.  The J-tower
+     is invisible on the boundary (n_(3,0) = I₆).  What remains is f⁴ ⊕ a⁴ = 16 + 81 = 97.
 
-   Independent check: the excluded words predict m_t = 64 GeV (f²a²,
-   374σ) and 139 GeV (f³a⊕fa³, 117σ).  The tower sum gives 172.5 GeV
-   (−0.03%).  Status: DERIVED (knot definition + conversion lemma +
-   Z₂ orbit sum).
+   Independent check: the excluded words predict m_t = 64 GeV (f²a², 374σ) and 139 GeV (f³a⊕fa³, 117σ).
+   The tower sum gives 172.5 GeV (−0.03%).  Status: DERIVED (knot definition + conversion
+   lemma + Z₂ orbit sum).
 
 MODULE CATEGORY FORM (the same lemma in standard vocabulary).
-   Let C = Rep(SU(3)₃) (a modular fusion category) and let M be the
-   regular D⁽⁶⁾* graph module for the D⁽⁶⁾ invariant.  Boundary states
-   are simple objects of M, and each primary x acts on K₀(M) by its
-   nimrep matrix n_x.  The framework's objects are then textbook
-   structures:
+   Let C = Rep(SU(3)₃) (a modular fusion category) and let M be the regular D⁽⁶⁾* graph module for
+   the D⁽⁶⁾ invariant.  Boundary states are simple objects of M, and each primary x acts on K₀(M) by
+   its nimrep matrix n_x.  The framework's objects are then textbook structures:
 
-   • N-ALITY = THE UNIVERSAL GRADING.  C is faithfully graded by
-     U(C) = Z₃ (Gelaki-Nikshych), with the triality t(λ) = λ₁+2λ₂
-     mod 3 as the grading homomorphism: N_ab^c ≠ 0 ⟹ t(c) =
-     t(a)+t(b).  [Verified below over all 10³ fusion triples.]
+   • N-ALITY = THE UNIVERSAL GRADING.  C is faithfully graded by U(C) = Z₃ (Gelaki-Nikshych), with
+     the triality t(λ) = λ₁+2λ₂ mod 3 as the grading homomorphism: N_ab^c ≠ 0 ⟹ t(c) = t(a)+t(b).
+     [Verified below over all 10³ fusion triples.]
 
-   • C₀ = THE ADJOINT SUBCATEGORY C_ad.  The trivial component of
-     the grading is exactly {1, J, J², 8}: it is fusion closed and
-     GENERATED by the adjoint.  [Both verified below.]  The N-ality
-     superselection theorem then says that a confining interface
-     transmits only the trivial grade, i.e. only C_ad steps.
-     Within C_ad the invertibles {1, J, J²} (the simple currents)
-     act trivially on K₀(M) (n_J = I₆, verified), so the adjoint is
-     the unique nontrivial stepper: w₂ = ffa.
+   • C₀ = THE ADJOINT SUBCATEGORY C_ad.  The trivial component of the grading is exactly {1, J, J², 8}:
+     it is fusion closed and GENERATED by the adjoint.  [Both verified below.]  The N-ality
+     superselection theorem then says that a confining interface transmits only the trivial grade, i.e.
+     only C_ad steps. Within C_ad the invertibles {1, J, J²} (the simple currents) act
+     trivially on K₀(M) (n_J = I₆, verified), so the adjoint is the unique nontrivial stepper: w₂ = ffa.
 
-   • BASES = RANKS.  base(n) = Σ_m dim Hom_M(w ⊗ m₀, m), the rank
-     of the word's nimrep action on the seed boundary object.  Ranks
-     of Hom spaces are integers BY CONSTRUCTION.
+   • BASES = RANKS.  base(n) = Σ_m dim Hom_M(w ⊗ m₀, m), the rank of the word's nimrep action on the
+     seed boundary object.  Ranks of Hom spaces are integers BY CONSTRUCTION.
 
-   • CONVERSION LEMMA = RANK vs AMPLITUDE.  A channel conversion
-     midway through a circulation inserts an intertwiner from
-     Hom_C(f ⊗ f̄, a) (one dimensional, verified below, with triality
-     1+2 ≡ 0 ✓).  Its CONTRIBUTION carries the associator/6j
-     normalisation of that vertex, which is an amplitude, not a rank.
-     A mixed word therefore cannot contribute to a base (an integer
-     rank) without bringing in noninteger normalisations.  So bases
-     must be pure towers.
+   • CONVERSION LEMMA = RANK vs AMPLITUDE.  A channel conversion midway through a circulation
+     inserts an intertwiner from Hom_C(f ⊗ f̄, a) (one dimensional, verified below, with triality
+     1+2 ≡ 0 ✓).  Its CONTRIBUTION carries the associator/6j normalisation of that vertex, which is
+     an amplitude, not a rank. A mixed word therefore cannot contribute to a base (an integer rank)
+     without bringing in noninteger normalisations.  So bases must be pure towers.
 
-   Beyond this translation, only the deterministic bookkeeping in the
-   code below remains.  No further categorical content is needed.
+   Beyond this translation, only the deterministic bookkeeping in the code below remains.  No
+   further categorical content is needed.
 
-Observations (not used in canonical values): the identity channel's
-role at the terminus appears independently as the top's interference
-anchor (y_t ≈ 1), and the candidate recursion b_{n+1} = b_n(b_n − b_{n−1})
-with seeds (1, 4) gives 1 → 4 → 12 → 96 (+1 identity at the terminus).
+Observations (not used in canonical values): the identity channel's role at the terminus appears
+independently as the top's interference anchor (y_t ≈ 1), and the candidate recursion b_{n+1} =
+b_n(b_n − b_{n−1}) with seeds (1, 4) gives 1 → 4 → 12 → 96 (+1 identity at the terminus).
 
 Reference:
-    Kahsay, Kibrom Kidane (2026). The Octavian Coherence Gate: The Four
-    Irreducible Integers of the E₈(1) ⊃ G₂(1) × F₄(1) Conformal Embedding.
-    Zenodo. https://doi.org/10.5281/zenodo.20493955
+    Kahsay, Kibrom Kidane (2026). The Octavian Coherence Gate: The Four Irreducible Integers of the
+    E₈(1) ⊃ G₂(1) × F₄(1) Conformal Embedding. Zenodo. https://doi.org/10.5281/zenodo.20493955
 """
 
 import math
@@ -168,9 +134,8 @@ N_FUND = np.array([
 
 
 def walk_count(word):
-    """Row-0 boundary walk count of a word over {f: N_FUND, a: adjoint}.
-    Quiet (no prints): the lemma's integers, computable before any
-    derive() runs.  Same contraction as edge_grammar.word_menu."""
+    """Row-0 boundary walk count of a word over {f: N_FUND, a: adjoint}. Quiet (no prints): the lemma's integers,
+    computable before any derive() runs.  Same contraction as edge_grammar.word_menu."""
     N = N_FUND
     A = N @ N.T - np.eye(6)
     M = np.eye(6)
@@ -181,9 +146,8 @@ def walk_count(word):
 
 def walk_bases():
     """The word lemma integers as walk counts, quietly:
-    (base₁, base₂, base₃, down_seed) = (#ff, #ffa, #f⁴+#a⁴, #aa)
-    = (4, 12, 97, 9).  masses.py imports these and asserts them equal
-    to its polynomial forms.  The lemma feeds the spectrum by import,
+    (base₁, base₂, base₃, down_seed) = (#ff, #ffa, #f⁴+#a⁴, #aa) = (4, 12, 97, 9).  masses.py
+    imports these and asserts them equal to its polynomial forms.  The lemma feeds the spectrum by import,
     not through a separate copy."""
     return (walk_count("ff"), walk_count("ffa"),
             walk_count("ffff") + walk_count("aaaa"), walk_count("aa"))

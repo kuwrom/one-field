@@ -1,8 +1,8 @@
 """
 Z₃-symmetric coupled NLS: substrate dynamics + BdG linearization.
 
-THE SUBSTRATE.  The framework starts from one field: a Z₃-symmetric
-coupled nonlinear Schrödinger (NLS) system,
+THE SUBSTRATE.  The framework starts from one field: a Z₃-symmetric coupled nonlinear Schrödinger
+(NLS) system,
 
     E[ψ] = ∫ { ½Σ_k|∇ψ_k|² + (g₀/2)ρ_tot²
                + g₁ Σ_k ρ_k Re(e^{iα} ψ̄_{k+1}ψ_{k+2}) } dx
@@ -12,44 +12,37 @@ coupled nonlinear Schrödinger (NLS) system,
                 + (g₁/2)[ρ_{m+2}e^{iα}ψ_{m+1} + ρ_{m+1}e^{−iα}ψ_{m+2}]
 
 with the G₂ IDENTIFICATION |g₁/g₀| = 1/√d₁₀ = 1/√2 and α = 0 by
-default (see `interaction_matrix`).  The octonionic CG structure derives
-B/A = √d₁₀ in AMPLITUDE space.  Using the same number as the coupling
-ratio is an identification (stated below).
+default (see `interaction_matrix`).  The octonionic CG structure derives B/A = √d₁₀ in AMPLITUDE space.
+Using the same number as the coupling ratio is an identification (stated below).
 
-THE SIGN.  The committed sign is g₀ < 0 < g₁, with the total density
-sextic (κ/3)ρ_tot³.  The common term binds, the g₁ term locks the three
-phases to the clock, and the lump traps itself in the empty field
-(tests/probes/self_bound_vacuum.py, lump_in_empty_field.py,
-lump_stability.py).  This module and the dynamics probes built on it
-use the gas sign g₀ > 0 on a fixed uniform background.  That is the
-setting of the BdG analysis below.
+THE SIGN.  The committed sign is g₀ < 0 < g₁, with the total density sextic (κ/3)ρ_tot³.  The common
+term binds, the g₁ term locks the three phases to the clock, and the lump traps itself in the empty
+field (tests/probes/self_bound_vacuum.py, lump_in_empty_field.py,
+lump_stability.py).  This module and the dynamics probes built on it use the gas sign g₀ > 0 on a
+fixed uniform background.  That is the setting of the BdG analysis below.
 
 ═══════════════════════════════════════════════════════════════════════
 WHY THE EXCHANGE TERMS ARE REQUIRED (the nonvariational variant)
 ═══════════════════════════════════════════════════════════════════════
 
-Integrating the last line WITHOUT the two exchange terms, i.e. with
-the interaction reduced to a real diagonal potential
+Integrating the last line WITHOUT the two exchange terms, i.e. with the interaction reduced to a
+real diagonal potential
 V_k = g₀ρ_tot + g₁Re(ψ̄_{k+1}ψ_{k+2}), is not
 the gradient of any functional:
 
   • It is not invariant under independent phase rotations
-    ψ_k → e^{iχ_k}ψ_k (Re(ψ̄ψ) is not), yet it conserves every ∫ρ_k
-    separately.  A Hamiltonian flow cannot do both: {N_k,H}=0 would
-    force the U(1)³ invariance the equation lacks.
-  • In Madelung variables it keeps θ̇_k = −δH/δρ_k exactly and drops
-    ρ̇_k = +δH/δθ_k entirely.  That is one half of Hamilton's equations.
-  • Measured: under that variant the energy drifts at a rate that does
-    NOT depend on dt (identical to 8 digits at dt = 1e-2 … 1e-4), while
-    the norm holds to 1e-14.
+    ψ_k → e^{iχ_k}ψ_k (Re(ψ̄ψ) is not), yet it conserves every ∫ρ_k separately.  A Hamiltonian flow
+    cannot do both: {N_k,H}=0 would force the U(1)³ invariance the equation lacks.
+  • In Madelung variables it keeps θ̇_k = −δH/δρ_k exactly and drops ρ̇_k = +δH/δθ_k entirely.  That
+    is one half of Hamilton's equations.
+  • Measured: under that variant the energy drifts at a rate that does NOT depend on dt (identical
+    to 8 digits at dt = 1e-2 … 1e-4), while the norm holds to 1e-14.
 
-The dropped current sums to zero across components, so the total norm
-is conserved even when the flow is wrong.  Norm conservation alone
-therefore cannot certify the equation.  This module integrates the full
-hermitian interaction (both exchange terms) with the half step kinetic
-factor exp(−0.25j k²dt).  Using the full step factor exp(−0.5j k²dt)
-twice per step runs at m = ½ (every wavenumber and healing length off
-by √2).  See `_split_step` and its note on hermiticity.
+The dropped current sums to zero across components, so the total norm is conserved even when the
+flow is wrong.  Norm conservation alone therefore cannot certify the equation.  This module
+integrates the full hermitian interaction (both exchange terms) with the half step kinetic factor
+exp(−0.25j k²dt).  Using the full step factor exp(−0.5j k²dt) twice per step runs at m = ½ (every
+wavenumber and healing length off by √2).  See `_split_step` and its note on hermiticity.
 
 ═══════════════════════════════════════════════════════════════════════
 BdG LINEARIZATION → CIRCULANT MASS MATRIX
@@ -61,51 +54,44 @@ Linearising the equation around ψ_k = √ρ₀:
   Normal:    A_kk = (g₀ − g₁)ρ₀     A_{k,k±1} = (g₀ + 3g₁/2)ρ₀
   Anomalous: B_kk = g₀ρ₀            B_{k,k±1} = (g₀ + g₁)ρ₀
 
-Both are Z₃ circulants (forced by the substrate symmetry), and
-A ≠ B ("Hartree = Exchange" holds only with the exchange terms
-deleted).  Z₃ Fourier:
+Both are Z₃ circulants (forced by the substrate symmetry), and A ≠ B ("Hartree = Exchange" holds
+only with the exchange terms deleted).  Z₃ Fourier:
 
   a₀ = b₀ = μ                [common mode, q=0]  → phonon
   a₁ = −5g₁ρ₀/2,  b₁ = −g₁ρ₀ [relative, q=1,2]   → instability
 
-with ω²_q(p) = (ε_p + a_q)² − b_q², ε_p = p²/2.  The relative sector
-is unstable for p² ∈ (3g₁ρ₀, 7g₁ρ₀), a FINITE BAND.  Long wavelengths
+with ω²_q(p) = (ε_p + a_q)² − b_q², ε_p = p²/2.  The relative sector is unstable for p² ∈ (3g₁ρ₀, 7g₁ρ₀),
+a FINITE BAND.  Long wavelengths
 are STABLE, and the maximum growth rate is |b₁| = g₁ρ₀.  Verified
 against direct nonlinear runs.
 
-Matter formation therefore SELECTS A SCALE: the substrate picks a
-length and does not amplify every wavelength.  The instability
-saturates through nonlinear feedback.  By the closure theorem, any Z₃
-invariant spectrum it leaves is a circulant Δₖ = A + B cos(θ + 2πk/3).
-LAYER SCOPING (tests/probes/circulant_normalization.py): the classical
-field supplies the slots (a stable loop, three bound modes, channel
-lifting).  The amplitude √2 and phase 2/9 of the Koide circulant belong
-to the quantized bookkeeping.  The classical BdG at g₁ = g₀/√2 does not
-reproduce them (B/A = 14.07, θ = 0).  A classical measurement of
-Q = 2/3 would falsify that scoping.
+Matter formation therefore SELECTS A SCALE: the substrate picks a length and does not amplify every wavelength.
+The instability saturates through nonlinear feedback.  By the closure theorem, any Z₃
+invariant spectrum it leaves is a circulant Δₖ = A + B cos(θ + 2πk/3). LAYER SCOPING (tests/probes/circulant_normalization.py):
+the classical field supplies the slots (a stable loop,
+three bound modes, channel lifting).  The amplitude √2 and phase 2/9 of the Koide circulant belong
+to the quantized bookkeeping.  The classical BdG at g₁ = g₀/√2 does not reproduce them (B/A = 14.07,
+θ = 0).  A classical measurement of Q = 2/3 would falsify that scoping.
 
 ═══════════════════════════════════════════════════════════════════════
 MADELUNG DECOMPOSITION
 ═══════════════════════════════════════════════════════════════════════
 
-In Madelung variables ψ_k = √ρ_k · exp(iS_k/ħ), the Z₃ Fourier
-transform separates the system into:
+In Madelung variables ψ_k = √ρ_k · exp(iS_k/ħ), the Z₃ Fourier transform separates the system into:
     q = 0  COMMON mode: the sound mode of a uniform medium
     q = 1,2  RELATIVE modes: matter content (standing waves)
 
 The Bogoliubov phonon in the common mode has dispersion ω₀ = c_s|p|
 at low momentum, with c_s² = a₀ = μ = (3g₀+2g₁)ρ₀ about the
-symmetric (1,1,1) background (_bdg_analysis). About the clock vacuum
-ψ_k ∝ ω^k, the ground state, the same phonon has c_ph² = (3g₀−g₁)ρ₀
-(tests/probes/gravity_tensor.py).  This module computes the
-dispersion, the sound speed and the screened common mode response.  The geometry channel is the q = 0
-part of the gradient bilinear (tests/probes/composite_metric.py). The
-phonon computed here is an internal mode of a uniform medium.
+symmetric (1,1,1) background (_bdg_analysis). About the clock vacuum ψ_k ∝ ω^k, the ground state,
+the same phonon has c_ph² = (3g₀−g₁)ρ₀ (tests/probes/gravity_tensor.py).  This module computes the dispersion,
+the sound speed and the screened common mode response.  The geometry channel is the q =
+0 part of the gradient bilinear (tests/probes/composite_metric.py). The phonon computed here is an
+internal mode of a uniform medium.
 
 Reference:
-    Kahsay, Kibrom Kidane (2026). The Octavian Coherence Gate: The Four
-    Irreducible Integers of the E₈(1) ⊃ G₂(1) × F₄(1) Conformal Embedding.
-    Zenodo. https://doi.org/10.5281/zenodo.20493955
+    Kahsay, Kibrom Kidane (2026). The Octavian Coherence Gate: The Four Irreducible Integers of the
+    E₈(1) ⊃ G₂(1) × F₄(1) Conformal Embedding. Zenodo. https://doi.org/10.5281/zenodo.20493955
 """
 
 import math
@@ -148,8 +134,8 @@ G1_OVER_G0 = 1.0 / math.sqrt(D10)  # = 1/√2 ≈ 0.7071
 def _bdg_analysis(g0, g1, rho0=1.0):
     """BdG linearization of the Z₃-NLS around the uniform condensate.
 
-    Returns the self-energy matrix A (3×3 circulant), its eigenvalues,
-    the Bogoliubov dispersions, and the modulational instability analysis.
+    Returns the self-energy matrix A (3×3 circulant), its eigenvalues, the Bogoliubov dispersions,
+    and the modulational instability analysis.
     """
     # # Normal (A) and anomalous (B) self-energies #
     #
@@ -237,8 +223,8 @@ def bogoliubov_omega_sq(p, g0, g1, rho0=1.0, q=1):
 def interaction_matrix(psi, g0, g1, alpha=0.0):
     """The 3×3 hermitian interaction matrix M[ψ] at every grid point.
 
-    The nonlinear part of the equation of motion is  i ∂ψ/∂t = M[ψ] ψ,
-    with M the Wirtinger gradient of the interaction energy density
+    The nonlinear part of the equation of motion is  i ∂ψ/∂t = M[ψ] ψ, with M the Wirtinger gradient
+    of the interaction energy density
 
         w = (g₀/2) ρ_tot²  +  g₁ Σ_k ρ_k Re(e^{iα} ψ̄_{k+1} ψ_{k+2})
 
@@ -248,20 +234,17 @@ def interaction_matrix(psi, g0, g1, alpha=0.0):
         M_{m,m+1} = (g₁/2) e^{ iα} ρ_{m+2}
         M_{m,m+2} = (g₁/2) e^{−iα} ρ_{m+1}
 
-    The two off diagonal (EXCHANGE) entries make M hermitian
-    and the flow variational.  Dropping them leaves a diagonal, real
-    potential that is convenient in a split step (the substep is a
-    pure phase) but is NOT the gradient of any functional: it
-    integrates θ̇ = −δH/δρ while discarding ρ̇ = +δH/δθ, so it
+    The two off diagonal (EXCHANGE) entries make M hermitian and the flow variational.  Dropping
+    them leaves a diagonal, real potential that is convenient in a split step (the substep is a pure phase)
+    but is NOT the gradient of any functional: it integrates θ̇ = −δH/δρ while discarding ρ̇
+    = +δH/δθ, so it
     conserves each |ψ_k|² separately and conserves no energy at all.
     See the module docstring.
 
     psi   : (3, ...) complex array
-    alpha : Z₃ phase (synthetic flux through the Z₃ triangle).
-            alpha = 0 is the time reversal symmetric case and is the
-            framework's standing identification.  M is hermitian for
-            every alpha, so a complex Z₃ coupling is admissible. Alpha
-            is gauge invariant modulo 2π/3.
+    alpha : Z₃ phase (synthetic flux through the Z₃ triangle). alpha = 0 is the time reversal
+            symmetric case and is the framework's standing identification.  M is hermitian for every alpha,
+            so a complex Z₃ coupling is admissible. Alpha is gauge invariant modulo 2π/3.
 
     Returns (..., 3, 3) complex array.
     """
@@ -286,8 +269,7 @@ def _apply_unitary(M, psi, dt):
 
     M   : (..., 3, 3) hermitian
     psi : (3, ...) complex
-    Exact unitary (batched eigendecomposition), so ‖ψ‖ is preserved to
-    machine precision for any dt.
+    Exact unitary (batched eigendecomposition), so ‖ψ‖ is preserved to machine precision for any dt.
     """
     w, V = np.linalg.eigh(M)                       # M = V diag(w) V†
     comp = np.moveaxis(psi, 0, -1)                 # (..., 3)
@@ -301,10 +283,9 @@ def energy(psi, dx, g0, g1, alpha=0.0):
     """Total energy E = ∫ {½Σ|∇ψ_k|² + (g₀/2)ρ_tot²
                           + g₁ Σ_k ρ_k Re(e^{iα} ψ̄_{k+1}ψ_{k+2})} dx.
 
-    This is the functional whose Wirtinger gradient is the equation of
-    motion integrated by `_split_step`.  Conserved up to the splitting
-    error O(dt²). The nonvariational variant drifts at a dt INDEPENDENT
-    rate, which is how the missing exchange terms were found.
+    This is the functional whose Wirtinger gradient is the equation of motion integrated by `_split_step`.
+    Conserved up to the splitting error O(dt²). The nonvariational variant drifts at
+    a dt INDEPENDENT rate, which is how the missing exchange terms were found.
     """
     psi = np.asarray(psi)
     N = psi.shape[1]
@@ -336,20 +317,15 @@ def _split_step(psi, dx, dt, g0, g1, n_steps=1, alpha=0.0):
 
     Two properties, both verified against a converged RK4 reference:
 
-      (1) KINETIC FACTOR.  For −½∇² the HALF step propagator is
-          exp(−0.25j k² dt).  The full step factor exp(−0.5j k² dt)
-          applied twice per step runs at twice the intended kinetic
-          rate (equivalently m = ½), shifting every wavenumber and
-          healing length by √2.
+      (1) KINETIC FACTOR.  For −½∇² the HALF step propagator is exp(−0.25j k² dt).  The full step
+          factor exp(−0.5j k² dt) applied twice per step runs at twice the intended kinetic rate
+          (equivalently m = ½), shifting every wavenumber and healing length by √2.
 
-      (2) EXCHANGE TERMS.  The nonlinear substep is the unitary
-          exp(−i M[ψ] dt) with M the hermitian 3×3 interaction matrix
-          (see `interaction_matrix`), evaluated by batched eigen-
-          decomposition.  A scalar phase using only diag(M) is not
-          the gradient of any functional.  Total norm is conserved
-          exactly. Per component norms are correctly NOT conserved
-          (the exchange terms are the intercomponent population
-          current).
+      (2) EXCHANGE TERMS.  The nonlinear substep is the unitary exp(−i M[ψ] dt) with M the hermitian
+          3×3 interaction matrix (see `interaction_matrix`), evaluated by batched eigen- decomposition.
+          A scalar phase using only diag(M) is not the gradient of any functional.
+          Total norm is conserved exactly. Per component norms are correctly NOT conserved (the
+          exchange terms are the intercomponent population current).
 
     Returns evolved psi after n_steps.
     """
@@ -405,12 +381,10 @@ def _z3_fourier(rho):
 
 
 def bdg_operator(psi, g0, g1, alpha, k_grid, mu):
-    """Full 6N x 6N Bogoliubov de Gennes operator about an arbitrary
-    state psi (3, N): A and B blocks by Wirtinger finite differences
-    of the live interaction_matrix, kinetic term as the spectral
-    circulant Laplacian, chemical potential mu.  Returns (w, V) of
-    the eigenproblem L = [[A, B], [-B*, -A*]].  One copy. Consumed by
-    tests/probes/knot_circulant.py."""
+    """Full 6N x 6N Bogoliubov de Gennes operator about an arbitrary state psi (3, N): A and B blocks
+    by Wirtinger finite differences of the live interaction_matrix, kinetic term as the spectral
+    circulant Laplacian, chemical potential mu.  Returns (w, V) of the eigenproblem L = [[A, B], [-B*, -A*]].
+    One copy. Consumed by tests/probes/knot_circulant.py."""
     n = psi.shape[1]
     h = 1e-7
     A_loc = np.zeros((3, 3, n), complex)
@@ -560,17 +534,15 @@ def derive(verbose=True):
     print(f"\n  KOIDE CONNECTION (labelled):")
     print(f"    g₁/g₀ = 1/√d₁₀ = {g1/g0:.6f}")
     print(f"    B/A  = √d₁₀  = {BA_ratio:.6f}   [algebra layer]")
-    print(f"    (B/A)²·(g₁/g₀)² = 1  [TAUTOLOGY: g₁/g₀ ≡ 1/(B/A)]")
     print(f"    Q₀ = 1/3 + (B/A)²/6 = {Q0:.6f} = d₁₀/d₁₁ = 2/3")
     print(f"    substrate BdG circulant: B/A = 2(1+3r/2)/(1−r) = "
           f"{B_mass/A_mass:.6f}, θ = 0")
     print(f"    B/A = √2 would need r = {r_koide:.6f} < 0 → no "
           f"instability, no knots")
-    print(f"    → OFF the positive gap branch and degenerate. The "
-          f"algebra→dynamics")
-    print(f"      lock is OPEN.  A complex Z₃ phase α is hermitian-")
-    print(f"      admissible and lifts both obstructions "
-          f"(interaction_matrix)")
+    print(f"    → the knot forming and the Koide carrying branches are "
+          f"disjoint.")
+    print(f"      Q₀ is read at the algebra layer "
+          f"(tests/probes/circulant_normalization.py)")
 
     # ══════════════════════════════════════════════════════════════════
     #  Z₃ COUPLING EIGENVALUE STRUCTURE

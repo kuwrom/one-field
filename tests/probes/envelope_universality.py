@@ -1,44 +1,36 @@
 """
-envelope_universality.py: the NLS form derived as the universal
+The NLS form derived as the universal
 envelope normal form of weak local self-interference, up to
 locality.
 
-THE ARGUMENT.  Taking the substrate to be an NLS medium looks like
-an assumption.  This probe rests on the multiple scales theorem. For
-ANY local, dispersive, weakly nonlinear wave field, the slow
-modulation of a carrier obeys the nonlinear Schrodinger equation at
-leading order. Its coefficients come from the microdynamics
-(kinetic = half the dispersion curvature, cubic = the leading
-nonlinear response).  The
-NLS form is therefore not a modeling choice about the substrate. It
-is the normal form of self-interference at lowest order, whatever the
-microdynamics.  The Z3 coupling structure passes to the envelope
-linearly (the cubic coefficient matrix projects channel by channel).
-So a Z3-coupled local medium whose cubic response has the two
-invariant (g0, g1) structure has the Z3-NLS of tests/substrate/ as its
-normal form. A generic Z3-symmetric cubic carries further invariants,
-which this probe does not compute.  The theorem below is run on a
-single component field.  What is assumed beyond that is locality.
+THE ARGUMENT.  Taking the substrate to be an NLS medium looks like an assumption.  This probe rests
+on the multiple scales theorem. For ANY local, dispersive, weakly nonlinear wave field, the slow
+modulation of a carrier obeys the nonlinear Schrodinger equation at leading order. Its coefficients
+come from the microdynamics
+(kinetic = half the dispersion curvature, cubic = the leading nonlinear response).  The
+NLS form is therefore not a modeling choice about the substrate. It is the normal form of
+self-interference at lowest order, whatever the microdynamics.  The Z3 coupling structure passes to
+the envelope linearly (the cubic coefficient matrix projects channel by channel). So a Z3-coupled
+local medium whose cubic response has the two invariant (g0, g1) structure has the Z3-NLS of
+tests/substrate/ as its normal form. A generic Z3-symmetric cubic carries further invariants, which
+this probe does not compute.  The theorem below is run on a single component field.  What is assumed
+beyond that is locality.
 
-THE COMPUTATION.  The theorem is run on a microdynamics that is NOT
-NLS: the phi^4 Klein-Gordon field
-u_tt = u_xx - u - beta u^3 (second order in time, relativistic
-dispersion).  A modulated carrier is evolved under the full KG
-dynamics. Its envelope is extracted by exact demodulation
-(A = (u + i u_t/w0) e^{-i theta} / 2, low passed). The extracted
-envelope is then compared with the NLS evolution of the initial
-envelope, using coefficients DERIVED from the KG data with no fitting:
+THE COMPUTATION.  The theorem is run on a microdynamics that is NOT NLS: the phi^4 Klein-Gordon field
+u_tt = u_xx - u - beta u^3 (second order in time, relativistic dispersion).  A modulated carrier is
+evolved under the full KG dynamics. Its envelope is extracted by exact demodulation
+(A = (u + i u_t/w0) e^{-i theta} / 2, low passed). The extracted envelope is then compared with the
+NLS evolution of the initial envelope, using coefficients DERIVED from the KG data with no fitting:
 group velocity vg = k0/w0, kinetic w'' = 1/w0^3, cubic
 lambda = 3 beta / (2 w0).
 
 MEASURED (deterministic, frozen):
-  eps = 0.12: NLS envelope error 0.040. Linear envelope error 0.66
-  eps = 0.06: NLS envelope error 0.010. Linear envelope error 0.17
-  convergence: the NLS error scales as eps^2 (ratio 0.24 at eps
-  halving), the signature of a normal form. The cubic term is
-  essential (NLS beats the linear envelope by a factor > 15).
+  eps = 0.12: NLS envelope error 0.040. Linear envelope error 0.66 eps = 0.06: NLS envelope error 0.010.
+  Linear envelope error 0.17 convergence: the NLS error scales as eps^2 (ratio 0.24 at eps halving),
+  the signature of a normal form. The cubic term is essential (NLS beats the linear
+  envelope by a factor > 15).
 
-Usage: python3 envelope_universality.py     (~20 s)
+Usage: python3 tests/probes/envelope_universality.py     (~20 s)
 """
 import os
 import sys
@@ -79,8 +71,7 @@ def _kg_run(eps, t_end, dt=0.01):
 
 
 def _extract(u, ut, t):
-    """Exact demodulation: A = (u + i u_t / w0) e^{-i theta} / 2,
-    low passed to the envelope band."""
+    """Exact demodulation: A = (u + i u_t / w0) e^{-i theta} / 2, low passed to the envelope band."""
     th = K0 * X - W0 * t
     a = 0.5 * (u + 1j * ut / W0) * np.exp(-1j * th)
     ak = np.fft.fft(a)

@@ -1,32 +1,27 @@
 """
 gate_set.py: the closure gates themselves, each with its premise and the rival it removes.
 
-THE QUESTION. The wiring scan (interference/wiring.py) and the coherence
-scan (interference/searchlight/embedding_uniqueness.py) each close on one
-survivor under a set of gates.  This module asks the next question: does
-each gate earn its place?  A gate is not a free choice when it states a
-premise of the chain and does work, meaning that removing it lets a rival
-through.
+THE QUESTION. The wiring scan (interference/wiring.py) and the coherence scan
+(interference/searchlight/embedding_uniqueness.py) each close on one survivor under a set of gates.
+This module asks the next question: does each gate earn its place?  A gate is not a free choice when
+it states a premise of the chain and does work, meaning that removing it lets a rival through.
 
 THE STATEMENTS (computed below, over the same complete menus the scans use).
 
-  G1 (what each gate removes).  For each gate the scan is run with that
-     gate removed and the rivals that pass are printed.  A gate SELECTS
-     when its removal lets a rival through.  It SHARES the work with
-     another gate when removing the two together lets a rival through, so
-     either one is enough.  It is a CONSEQUENCE when the survivor of the
-     others satisfies it on this menu and it removes no rival.
-  G2 (every gate names its premise).  Each gate carries its premise: R1,
-     "the definition of what 'zero free parameters' means for a lattice
-     vertex operator algebra" (the Octavian Coherence Gate paper, R1, whose
-     wording the lattice premises quote), self-presence, or quantum numbers
+  G1 (what each gate removes).  For each gate the scan is run with that gate removed and the rivals
+     that pass are printed.  A gate SELECTS when its removal lets a rival through.  It SHARES the
+     work with another gate when removing the two together lets a rival through, so either one is enough.
+     It is a CONSEQUENCE when the survivor of the others satisfies it on this menu and it
+     removes no rival.
+  G2 (every gate names its premise).  Each gate carries its premise: R1, "the definition of what
+     'zero free parameters' means for a lattice vertex operator algebra" (the Octavian Coherence
+     Gate paper, R1, whose wording the lattice premises quote), self-presence, or quantum numbers
      crystallising on breaking rather than being written on the vacuum.
 
-The menus are the scans' own: the lattices of rank 8 and the even
-unimodular lattices of rank 16 (Witt, Milnor), the classified conformal
-pairs of E8(1), the levels k = 1..12, and the coherence table of every
-rank-8 parent with every pair of distinct table algebras of total rank at
-most 8.  No measured value enters.
+The menus are the scans' own: the lattices of rank 8 and the even unimodular lattices of rank 16 (Witt, Milnor),
+the classified conformal pairs of E8(1), the levels k = 1..12, and the coherence
+table of every rank-8 parent with every pair of distinct table algebras of total rank at most 8.  No
+measured value enters.
 
 Usage: python3 tests/audit/gate_set.py     (instant)
 """
@@ -87,7 +82,7 @@ def _coherence_rows():
                 "(b) h_bridge = 1": EU.h_fund(g) + EU.h_fund(f) == 1,
                 "(c) every mode assigned": gd["dim"] + fd["dim"] + bridge == pd["dim"],
                 "(d) bridge > 0": bridge > 0,
-                "(e) self-adjoint parent": pd["fund_dim"] == pd["dim"],
+                "(e) self adjoint parent": pd["fund_dim"] == pd["dim"],
                 "(f) trivial centres": gd["centre_order"] == 1 and fd["centre_order"] == 1,
             }))
     return rows
@@ -114,7 +109,7 @@ def menus():
         "(b) h_bridge = 1": "R1: the bridge is a current, not a W generator",
         "(c) every mode assigned": "every mode is assigned: gauge + matter + bridge",
         "(d) bridge > 0": "the closure carries matter",
-        "(e) self-adjoint parent": "self-presence: the parent is its own deepest representation",
+        "(e) self adjoint parent": "self-presence: the parent is its own deepest representation",
         "(f) trivial centres": "quantum numbers crystallise on breaking, not written on the vacuum",
     }
     return {"lattice": lat, "pair": pairs, "level": levels, "coherence": _coherence_rows()}, premises

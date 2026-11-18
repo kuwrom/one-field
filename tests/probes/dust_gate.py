@@ -1,80 +1,60 @@
-"""dust_gate.py: can the carrier itself supply the amount's dust?
+"""Can the carrier itself supply the amount's dust?
 
-THE QUESTION. dark_sector.py compares Omega_DM/Omega_b = 2 pi - 1 with
-omega_c/omega_b, the amplitude of a component pressureless at
-recombination (THE DUST GATE).  Dust is a conserved density carried
-along a congruence with no pressure.  Its classical form in a field
-theory is an identically conserved current built from gradients, the
-comoving label current eps d phi^1 d phi^2 d phi^3 of the fluid
-effective theory (Endlich et al. arXiv:1011.6396) and of mimetic
-matter.  The stress of the traceless form itself is pure trace
-(lambda_lane.py L6), so dust would have to come from such a current.
-This probe asks whether the carrier, three complex components with
-no names, can carry one.
+THE QUESTION. dark_sector.py compares Omega_DM/Omega_b = 2 pi - 1 with omega_c/omega_b, the
+amplitude of a component pressureless at recombination (THE DUST GATE).  Dust is a conserved density
+carried along a congruence with no pressure.  Its classical form in a field theory is an identically
+conserved current built from gradients, the comoving label current eps d phi^1 d phi^2 d phi^3 of
+the fluid effective theory (Endlich et al. arXiv:1011.6396) and of mimetic matter.  The stress of
+the traceless form itself is pure trace (lambda_lane.py L6), so dust would have to come from such a current.
+This probe asks whether the carrier, three complex components with no names, can carry one.
 
-PREMISES.  Field space C^3 = R^6 with its complex structure. The
-amount carries no names, so a current that reads it is invariant under
-relabelling the components (U(3) on the gradient bilinear's
-components, all permutations included). The vacuum is the empty field,
-translation invariant and isotropic, with no ruler profile (gate C,
-lambda_scope.py S3).
+PREMISES.  Field space C^3 = R^6 with its complex structure. The amount carries no names, so a
+current that reads it is invariant under relabelling the components (U(3) on the gradient bilinear's components,
+all permutations included). The vacuum is the empty field, translation invariant and isotropic,
+with no ruler profile (gate C, lambda_scope.py S3).
 
 STATEMENTS (the numbers below check each one).
 
-  D1 (no name free constant 3-form).  The 3-forms on R^6 invariant
-     under o(6) and under u(3) are zero. Under su(3) they are the two
-     real parts of the holomorphic volume form, which carry charge 3
-     under the overall phase and change sign under an odd relabelling
-     of the components.
+  D1 (no name free constant 3-form).  The 3-forms on R^6 invariant under o(6) and under u(3) are zero.
+     Under su(3) they are the two real parts of the holomorphic volume form, which carry
+     charge 3 under the overall phase and change sign under an odd relabelling of the components.
 
-  D2 (every identically conserved current is a superpotential).  A
-     current conserved without the field equations is the pullback of
-     a closed 3-form on field space, J = *phi^*omega.  Field space is
-     contractible, so omega = d beta and J^mu = d_nu S^{mu nu} with S
-     antisymmetric and local (a trivial conservation law of the second
-     kind: Olver, Applications of Lie Groups to Differential Equations,
-     pp. 264-265).  Name free examples exist, e.g. from
+  D2 (every identically conserved current is a superpotential).  A current conserved without the
+     field equations is the pullback of a closed 3-form on field space, J = *phi^*omega.  Field
+     space is contractible, so omega = d beta and J^mu = d_nu S^{mu nu} with S antisymmetric and
+     local (a trivial conservation law of the second kind: Olver, Applications of Lie Groups to
+     Differential Equations, pp. 264-265).  Name free examples exist, e.g. from
      omega = d|phi|^2 ^ omega_K: J^mu = eps^{mu nu rho sigma}
      d_nu |phi|^2 d_rho J_sigma with J the common phase current, and
      S^{mu nu} = eps^{mu nu rho sigma} |phi|^2 d_rho J_sigma.  The
-     superpotential of this example is checked by finite differences.
-     That is a consistency check only, since d(rho dJ) is exact for any
-     rho and J. The general statement is the cited theorem (Olver).
+     superpotential of this example is checked by finite differences. That is a consistency check only,
+     since d(rho dJ) is exact for any rho and J. The general statement is the cited theorem (Olver).
 
-  D3 (no mean density).  J^0 = d_i S^{0i} is a spatial divergence, so
-     its mean vanishes in every translation invariant state, at every
-     order (lambda_scope.py S3). Its total charge is a boundary flux.
-     A mean density needs a nonexact form. Such a form exists only on
-     a noncontractible vacuum manifold, such as three locked phases
-     (T^3, omega = d theta_1 ^ d theta_2 ^ d theta_3).  That current
-     has density det(k) for windings theta_a = k_a . x. It therefore
-     needs two things. The first is a winding profile, a ruler, which
-     the empty field does not carry and which gives the graviton a mass
-     (Carone arXiv:1911.13166). The second is an oriented triple of
-     named components, a name (tests/probes/unnamed_metric.py).
-     Computed: the density formula det(k). The ruler and name
-     requirements are stated.
+  D3 (no mean density).  J^0 = d_i S^{0i} is a spatial divergence, so its mean vanishes in every
+     translation invariant state, at every order (lambda_scope.py S3). Its total charge is a
+     boundary flux. A mean density needs a nonexact form. Such a form exists only on a
+     noncontractible vacuum manifold, such as three locked phases (T^3, omega = d theta_1 ^ d
+     theta_2 ^ d theta_3).  That current has density det(k) for windings theta_a = k_a . x. It
+     therefore needs two things. The first is a winding profile, a ruler, which the empty field does
+     not carry and which gives the graviton a mass (Carone arXiv:1911.13166). The second is an
+     oriented triple of named components, a name (tests/probes/unnamed_metric.py). Computed: the
+     density formula det(k). The ruler and name requirements are stated.
 
-  D4 (the carrier's own charge is not the amount's dust).  The one
-     current conserved on shell is the common phase charge.  On the gas
-     sign its uniform state has p = epsilon, w = 1.  On the committed
-     self-bound sign a uniform state at the zero pressure point has
-     w = 0. But its sound speed is the phonon speed, c_s^2 = -a R0
-     (0.757 c in the relativistic completion), five orders above the
-     CMB bound. A space filling liquid is also not the empty field
-     vacuum (tests/probes/self_bound_vacuum.py).  A dilute population of
-     lumps is pressureless, but a lump is a closure with its clock. It
-     belongs to the nameable side, not to the amount.  Stated.
+  D4 (the carrier's own charge is not the amount's dust).  The one current conserved on shell is the
+     common phase charge.  On the gas sign its uniform state has p = epsilon, w = 1.  On the
+     committed self-bound sign a uniform state at the zero pressure point has w = 0. But its sound
+     speed is the phonon speed, c_s^2 = -a R0 (0.757 c in the relativistic completion), five orders
+     above the CMB bound. A space filling liquid is also not the empty field vacuum (tests/probes/self_bound_vacuum.py).
+     A dilute population of lumps is pressureless, but a lump
+     is a closure with its clock. It belongs to the nameable side, not to the amount.  Stated.
 
-RESULT.  The carrier supplies no dust for the amount. No name free
-constant form exists. Every identically conserved current has zero
-mean density in the empty field state. The only nonexact current needs
-a ruler and a name. The conserved charge is either stiff (gas sign) or
-a liquid whose sound speed is the phonon speed (committed sign).  The
-dust gate cannot be passed at the classical level. Two routes remain.
-One is the amount's induced stress, which needs its state. The other
-is to read the amount as a conserved count that does no work, which
-gives w = 0 and c_s = 0 as a declared premise.
+RESULT.  The carrier supplies no dust for the amount. No name free constant form exists. Every
+identically conserved current has zero mean density in the empty field state. The only nonexact
+current needs a ruler and a name. The conserved charge is either stiff (gas sign) or a liquid whose
+sound speed is the phonon speed (committed sign).  The carrier's classical currents do not supply
+the dust, so the dust is the amount's: either its induced stress, which needs its state, or the
+amount read as a conserved count that does no work, which gives w = 0 and c_s = 0 (dark_sector.py,
+THE DUST READING).
 
 Usage: python3 tests/probes/dust_gate.py     (a few seconds)
 """
@@ -208,9 +188,9 @@ def run(report=print, seed=11):
     report("D4 the common phase charge: w = 1 on the gas sign. On the committed sign w = 0 at the "
            "zero pressure point but c_s^2 = -a R0 (0.757 c relativistic) against c_s^2 < 3.2e-6, and it "
            "fills space. Lumps are pressureless but are closures, not the amount")
-    report("RESULT: the carrier supplies no dust for the amount. The dust gate is not passed at the "
-           "classical level. What remains is the amount's induced stress, or its reading as a "
-           "conserved count that does no work (w = 0, c_s = 0) as a declared premise.")
+    report("RESULT: the carrier supplies no dust for the amount, so the dust is the amount's: its "
+           "induced stress, or its reading as a conserved count that does no work (w = 0, c_s = 0, "
+           "dark_sector.py).")
     return dict(d1=r1, d2=r2, d3=r3)
 
 

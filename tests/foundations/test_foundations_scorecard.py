@@ -59,11 +59,10 @@ def test_four_irreducible_integers(res):
 def test_sugawara_consistency_d11sq_minus_1_eq_4_d10(res):
     """The integer identity d_11^2 - 1 = 4 d_10 forces (d_10, d_11) = (2, 3).
 
-    Among positive integers, this Diophantine constraint together with
-    d_10 < d_11 and d_10, d_11 >= 2 (both quantum dimensions of nontrivial
-    primaries) has the unique solution (d_10, d_11) = (2, 3).
-    Equivalently: d_11^2 = 4 d_10 + 1.  The enumeration below runs the
-    uniqueness claim over 2 <= d_10 < d_11 <= 200.
+    Among positive integers, this Diophantine constraint together with d_10 < d_11 and d_10, d_11 >=
+    2 (both quantum dimensions of nontrivial primaries) has the unique solution (d_10, d_11) = (2, 3).
+    Equivalently: d_11^2 = 4 d_10 + 1.  The enumeration below runs the uniqueness claim over 2
+    <= d_10 < d_11 <= 200.
     """
     N = 200
     solutions = [(a, b) for b in range(3, N + 1) for a in range(2, b)
@@ -121,9 +120,8 @@ def test_linearity_from_closure():
 
 
 def test_sedenion_zero_divisor_census():
-    """The '168 pairs' remark is computed, not quoted: full enumeration
-    of (e_i ± e_j)(e_k ± e_l) = 0 on the unit coefficient sedenion
-    lattice gives 336 ordered = 168 unordered zero divisor pairs."""
+    """The '168 pairs' remark is computed, not quoted: full enumeration of (e_i ± e_j)(e_k ± e_l) = 0
+    on the unit coefficient sedenion lattice gives 336 ordered = 168 unordered zero divisor pairs."""
     import octonions as oc
     assert oc._check_hurwitz_gate(census=True)
 
@@ -133,12 +131,10 @@ def test_sedenion_zero_divisor_census():
 # ═══════════════════════════════════════════════════════════════════════
 
 def test_embedding_uniqueness():
-    """E₈(1) ⊃ G₂(1) × F₄(1) is the unique pair among the rank-8
-    candidates that passes all six coherence gates. The result is
-    computed from the scan, not asserted as literals. The E₇ × A₁
-    contender passes (a)-(e) and fails only (f), trivial centres. It is
-    frozen alongside. Gates (e) and (f) are framework closure
-    requirements, and the scan shows that they decide the result."""
+    """E₈(1) ⊃ G₂(1) × F₄(1) is the unique pair among the rank-8 candidates that passes all six
+    coherence gates. The result is computed from the scan, not asserted as literals. The E₇ × A₁
+    contender passes (a)-(e) and fails only (f), trivial centres. It is frozen alongside. Gates (e)
+    and (f) are framework closure requirements, and the scan shows that they decide the result."""
     import embedding_uniqueness as eu
     import io, contextlib
     with contextlib.redirect_stdout(io.StringIO()):
@@ -155,12 +151,11 @@ def test_embedding_uniqueness():
 # ═══════════════════════════════════════════════════════════════════════
 
 def test_protected_forgetting():
-    """The canonical Z₃ harmonic (B, θ) = (√2, 2/9): PvP = 0, total
-    second moment Pv²P = 1, per mode power E[v²] = 1/2, Koide Q = 2/3.
+    """The canonical Z₃ harmonic (B, θ) = (√2, 2/9): PvP = 0, total second moment Pv²P = 1, per mode
+    power E[v²] = 1/2, Koide Q = 2/3.
 
-    The excluded harmonic (1, -1/2, -1/2) is (B, θ) = (1, 0). It gives
-    Q = 1/2 with two masses degenerate. θ = 0 is degenerate for every
-    amplitude. Both facts are computed, not asserted.
+    The excluded harmonic (1, -1/2, -1/2) is (B, θ) = (1, 0). It gives Q = 1/2 with two masses degenerate.
+    θ = 0 is degenerate for every amplitude. Both facts are computed, not asserted.
     """
     import protected_forgetting as pf
     import io, contextlib
@@ -175,7 +170,7 @@ def test_protected_forgetting():
     assert abs(result['Q'] - 2.0 / 3.0) < 1e-12
     assert result['amplitude_pinned_by_koide'] is True
     # the excluded harmonic is degenerate at Q = 1/2
-    assert abs(result['retired_Q'] - 0.5) < 1e-12
+    assert abs(result['excluded_Q'] - 0.5) < 1e-12
     assert result['theta0_degenerate'] is True
     # the short root direction gives three distinct masses
     assert result['short_root_three_distinct'] is True
@@ -184,9 +179,8 @@ def test_protected_forgetting():
 
 
 def test_bell_fork():
-    """The local realist reading (outcomes as assigned +/-1 facts) is
-    capped at 2. The framework's local nonrealist reading (the
-    ledger) sits exactly at the Tsirelson bound."""
+    """The local realist reading (outcomes as assigned +/-1 facts) is capped at 2. The framework's
+    local nonrealist reading (the ledger) sits exactly at the Tsirelson bound."""
     from probes import bell
     local = bell.chsh_local_bound(n_strategies=2000, n_lambda=200)
     assert local["achieved"] == 2.0
@@ -198,7 +192,7 @@ def test_bell_fork():
 #  The derivation chain, asserted against the engine
 #
 #  These are the identities the chain stands on: the dimensional
-#  transmutation actions and their two face readings, the depth-4
+#  transmutation actions and their two face readings, the depth 4
 #  response weights, the per mode condensate reading behind the
 #  alpha_s threshold, and the CKM lambda form.  Each is computed in
 #  the module that owns it. Each is read back here so a refactor
@@ -206,10 +200,9 @@ def test_bell_fork():
 # ═══════════════════════════════════════════════════════════════════════
 
 def test_transmutation_actions_and_their_two_faces():
-    """S_lepton = 2pi/(b0 alpha) on the F4 face. The h-dual metric
-    transports it to the G2 face: b_face = b0 h(F4)/h(G2) = 24, which is
-    also the embedding invariant h(E8) - C2(26). Hence S_baryo =
-    (4/9) S_lepton = 2 pi^2, read at web depth 4."""
+    """S_lepton = 2pi/(b0 alpha) on the F4 face. The h-dual metric transports it to the G2 face: b_face
+    = b0 h(F4)/h(G2) = 24, which is also the embedding invariant h(E8) - C2(26). Hence S_G2 = (4/9)
+    S_lepton = 2 pi^2, read at web depth 4."""
     import root
 
     assert root.b0_G2 == Fraction(32, 3)
@@ -217,11 +210,11 @@ def test_transmutation_actions_and_their_two_faces():
         2.0 * math.pi / (float(root.b0_G2) * root.alpha_G2_Pl), abs=1e-12)
     assert root.S_lepton == pytest.approx(
         9.0 * math.pi**2 / 2.0, abs=1e-12)
-    assert root.b_baryo_face == root.hv_E8 - root.C2_26 == 24
-    assert root.S_baryo == pytest.approx(
+    assert root.b_G2_face == root.hv_E8 - root.C2_26 == 24
+    assert root.S_G2 == pytest.approx(
         (root.hv_G2 / root.hv_F4) * root.S_lepton, abs=1e-12)
-    assert root.S_baryo == pytest.approx(2 * math.pi**2, abs=1e-12)
-    assert root.WEB["S_baryo"].web_depth == 4
+    assert root.S_G2 == pytest.approx(2 * math.pi**2, abs=1e-12)
+    assert root.WEB["S_G2"].web_depth == 4
     assert root.alpha_G2_Pl == pytest.approx(1.0 / (24.0 * math.pi),
                                              abs=1e-15)
     assert root.delta_S == pytest.approx(15.0 / 512.0, abs=1e-15)

@@ -11,14 +11,13 @@ def ledger():
 
 
 def test_six_read_ten_follow_eleven_read_none(ledger):
-    """The readers are the coupling, the quark action, the three lepton
-    rates and the common mode.  The followers reach a reader through
-    the web's own reads.  The anchor holds m_e fixed, and with it the
-    two quarks read from m_e."""
+    """The readers are the coupling, the quark action, the three lepton rates and the common mode.  The
+    followers reach a reader through the web's own reads.  The anchor holds m_e fixed, and with it
+    the two quarks read from m_e."""
     assert set(ledger["readers"]) == {"inv_alpha", "S_quark", "m_e", "m_mu", "m_tau", "common_mode"}
     assert ledger["followers"] == ["M_Pl_MeV", "lepton_EM", "m_b", "m_c", "m_d", "m_s", "m_t", "m_u",
                                    "sin2W", "v_EW_GeV"]
-    assert ledger["still"] == ["G_ratio", "Q_cbt", "Q_scb", "S_baryo", "S_lepton", "Sigma_vent(UV)",
+    assert ledger["still"] == ["G_ratio", "Q_cbt", "Q_scb", "S_G2", "S_lepton", "Sigma_vent(UV)",
                                "Sigma_vent(broken)", "a1_bridge", "bridge_sq", "dark_ratio", "lambda_MPl"]
     assert set(ledger["moved"]) == (set(ledger["readers"]) | set(ledger["followers"])) - {"m_e", "m_u", "m_d"}
     assert ledger["response"]["common_mode"] == pytest.approx(-7.502, abs=2e-3)
@@ -28,11 +27,10 @@ def test_six_read_ten_follow_eleven_read_none(ledger):
 
 
 def test_the_signs_and_the_weight_is_the_nodes_own(ledger):
-    """On the ledgers of the coupling, the action and the rates, the term
-    is negative in all five.  The common mode carries no weight: its two
-    edges sum to one on the searchlight's circulant, and the carrier
-    moves its count by -7.50 L through the three lepton terms.  A
-    lepton's weight is half of the whole traversal 27, times its gap."""
+    """On the ledgers of the coupling, the action and the rates, the term is negative in all five.  The
+    common mode carries no weight: its two edges sum to one on the searchlight's circulant, and the
+    carrier moves its count by -7.50 L through the three lepton terms.  A lepton's weight is half of
+    the whole traversal 27, times its gap."""
     assert len(ledger["signs"]) == 5 and all(v < 0 for v in ledger["signs"].values())
     assert ledger["own"] == pytest.approx(1.0, abs=1e-14) and ledger["traversal"] == 27
     assert ledger["readers"]["common_mode"] == pytest.approx(-7.502, abs=1e-3)
@@ -40,13 +38,11 @@ def test_the_signs_and_the_weight_is_the_nodes_own(ledger):
 
 
 def test_what_the_data_allow(ledger):
-    """The allowed weights: 2.0000 +- 0.0001 by Cs recoil (1.9993 by Rb,
-    1.9995 by the electron moment), 16.0 +- 0.2 by G_F, 13.50 +- 0.03
-    by m_mu/m_e, and 33 +- 17 for the common mode's slope by G.  The
-    count's -7.50 sits 2.43 standard deviations below the last.  A unit
-    weight on the lepton action moves 1/alpha by over a thousand
-    standard deviations.  On sin2W or the dark ratio it moves them by
-    under a tenth of one."""
+    """The allowed weights: 2.0000 +- 0.0001 by Cs recoil (1.9993 by Rb, 1.9995 by the electron moment),
+    16.0 +- 0.2 by G_F, 13.50 +- 0.03 by m_mu/m_e, and 33 +- 17 for the common mode's slope
+    by G.  The count's -7.50 sits 2.43 standard deviations below the last.  A unit weight on the
+    lepton action moves 1/alpha by over a thousand standard deviations.  On sin2W or the dark ratio
+    it moves them by under a tenth of one."""
     a = ledger["allow"]
     assert a["1/alpha, Cs recoil"] == pytest.approx((2.0, 1.2e-4), abs=2e-5)
     assert a["1/alpha, Rb recoil"][0] == pytest.approx(1.9993, abs=1e-4)

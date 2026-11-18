@@ -6,13 +6,11 @@ def _silent(*args, **kwargs):
 
 
 def test_saddle_stabilizer_every_row_reads_one_cone():
-    """The stabilizer of the (1,3) saddle has dimension 6 and leaves no
-    vector, one rank-2 tensor (the saddle), no rank-3 tensor and four of
-    rank 4.  A scalar row's symbol is a multiple of the inverse saddle.
-    A vector row's determinant vanishes on its cone and not off it.  A
-    Weyl row has one invariant first order symbol, whose determinant is
-    a multiple of the same quadratic form (asserted inside the probe).
-    Waves of the scalar, Weyl and vector rows weigh their energy and
+    """The stabilizer of the (1,3) saddle has dimension 6 and leaves no vector, one rank-2 tensor (the saddle),
+    no rank-3 tensor and four of rank 4.  A scalar row's symbol is a multiple of the
+    inverse saddle. A vector row's determinant vanishes on its cone and not off it.  A Weyl row has
+    one invariant first order symbol, whose determinant is a multiple of the same quadratic form
+    (asserted inside the probe). Waves of the scalar, Weyl and vector rows weigh their energy and
     run at the saddle's speed."""
     from probes import saddle_stabilizer as ss
 
@@ -25,12 +23,10 @@ def test_saddle_stabilizer_every_row_reads_one_cone():
 
 
 def test_saddle_stabilizer_a_frame_gives_each_row_its_own_speed():
-    """The statement can fail.  With one vector in the vacuum the
-    stabilizer falls to dimension 3, and a second symmetric rank-2
-    tensor and a second Weyl symbol appear.  Scalar rows built from the
-    two tensors run at speeds that differ from each other and from the
-    saddle's.  Their weight falls below their energy by a different
-    factor for each."""
+    """The statement can fail.  With one vector in the vacuum the stabilizer falls to dimension 3, and
+    a second symmetric rank-2 tensor and a second Weyl symbol appear.  Scalar rows built from the
+    two tensors run at speeds that differ from each other and from the saddle's.  Their weight falls
+    below their energy by a different factor for each."""
     from probes import saddle_stabilizer as ss
 
     r = ss.run(report=_silent)

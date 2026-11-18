@@ -1,67 +1,53 @@
 """Linear growth on the expansion's form: what the count reading gives for structure.
 
-THE QUESTION.  The traceless equations with a conserved count give
-the rate equation with Lambda its integration constant
-(expansion_form.py), and the amount is read as a count with "p = 0"
-and "c_s^2 = 0" (dark_sector.py, THE DUST READING).  How does a small
-excess of the count grow on that background, on which scales, and what
-does the ratio 2 pi - 1 of the amount to the baryons fix?
+THE QUESTION.  The traceless equations with a conserved count give the rate equation with Lambda its
+integration constant
+(expansion_form.py), and the amount is read as a count with "p = 0" and "c_s^2 = 0" (dark_sector.py,
+THE DUST READING).  How does a small excess of the count grow on that background, on which scales,
+and what does the ratio 2 pi - 1 of the amount to the baryons fix?
 
-PREMISES.  P1 expansion_form.py E1 and E2: for pressureless matter the
-acceleration is (d^2a/dt^2)/a = -(4 pi G/3) rho + Lambda/3, with Lambda
-one constant of the whole solution, R + 8 pi G T = 4 Lambda at every
-point.  P2 a spherical region of the count evolves as its own solution
-of the same equations: outside a spherical source the static vacuum
-solution is unique (strong_field.py F2), so the region does not feel
-what lies around it.  P3 the count is conserved, rho a^3 constant in
-each region, and has no pressure and no sound speed.  P4 the amount is
-2 pi - 1 times the baryons, a fraction f = 1 - 1/(2 pi) of the matter
-(dark_sector.py).  P5 for the numbers: a spatially flat background
-with matter fraction 0.315 today, a datum of the state.
+PREMISES.  P1 expansion_form.py E1 and E2: for pressureless matter the acceleration is (d^2a/dt^2)/a
+= -(4 pi G/3) rho + Lambda/3, with Lambda one constant of the whole solution, R + 8 pi G T = 4
+Lambda at every point.  P2 a spherical region of the count evolves as its own solution of the same equations:
+outside a spherical source the static vacuum solution is unique (strong_field.py F2), so
+the region does not feel what lies around it.  P3 the count is conserved, rho a^3 constant in each region,
+and has no pressure and no sound speed.  P4 the amount is 2 pi - 1 times the baryons, a
+fraction f = 1 - 1/(2 pi) of the matter (dark_sector.py).  P5 for the numbers: a spatially flat
+background with matter fraction 0.315 today, a datum of the state.
 
 STATEMENTS (the numbers below check each one).
 
-  D1 (the growth equation).  A region with scale factor a (1 - s) holds
-     the density rho (1 + 3 s).  P1 for the region minus P1 for the
-     background, to first order in s, is
+  D1 (the growth equation).  A region with scale factor a (1 - s) holds the density rho (1 + 3 s).
+     P1 for the region minus P1 for the background, to first order in s, is
          d^2 delta/dt^2 + 2 H d delta/dt = 4 pi G rho delta,
-     delta = 3 s.  Lambda has dropped out.  A single constant, the
-     same in the region and around it, carries no perturbation.  It
-     enters only through H.
-  D2 (no scale).  The equation contains no wavenumber: with c_s = 0 every
-     scale grows by the same factor D(a).  A sound speed adds
-     c_s^2 k^2/a^2 to the restoring side and stops growth below the
-     Jeans length 2 pi c_s/sqrt(4 pi G rho): at the CMB's bound
-     c_s^2 = 3.2e-6 (arXiv:1601.05097) that is 73 Mpc today.
-  D3 (the growth factor).  In the matter era D is proportional to a.
-     On the form of expansion_form.py E4 the rate f = d ln D/d ln a
-     today is the matter fraction to the power 0.55, between 0.553 and
-     0.557 for fractions from 0.25 to 0.35: the growth index of a
-     constant vacuum term.
-  D4 (what 2 pi - 1 fixes).  While the baryons are held smooth the
-     amount alone sources its growth, and D goes as a^p with
-     p = (sqrt(1 + 24 f) - 1)/4 = 0.9006 for f = 1 - 1/(2 pi).  The
-     other two readings of boundary_whole.py B4 give a dark ratio R
-     infinite (the remainder alone) or zero (the local share alone),
-     so f = R/(1 + R) is 1 or 0 and the exponent 1 or 0.  Released at
-     a = 1/1100 with no excess of their own, the baryons reach 0.97 of
-     the amount's excess by a = 1/10 and 0.996 today.  There is one
-     growing mode, and the ratio 2 pi - 1 holds in the structures as in
-     the mean.
-  D5 (what fails).  A count that is not conserved has no growth
-     equation of this form (expansion_form.py E5).  The vacuum term is
-     the traceless form's, the one lane that closes (lambda_lane.py),
-     and its Lambda is one constant of the whole solution, so it has
-     no excess of its own (D1).
+     delta = 3 s.  Lambda has dropped out.  A single constant, the same in the region and around it,
+     carries no perturbation.  It enters only through H.
+  D2 (no scale).  The equation contains no wavenumber: with c_s = 0 every scale grows by the same
+     factor D(a).  A sound speed adds c_s^2 k^2/a^2 to the restoring side and stops growth below the
+     Jeans length 2 pi c_s/sqrt(4 pi G rho): at the CMB's bound c_s^2 = 3.2e-6 (arXiv:1601.05097)
+     that is 73 Mpc today.
+  D3 (the growth factor).  In the matter era D is proportional to a. On the form of
+     expansion_form.py E4 the rate f = d ln D/d ln a today is the matter fraction to the power 0.55,
+     between 0.553 and 0.557 for fractions from 0.25 to 0.35: the growth index of a constant vacuum term.
+  D4 (what 2 pi - 1 fixes).  While the baryons are held smooth the amount alone sources its growth,
+     and D goes as a^p with p = (sqrt(1 + 24 f) - 1)/4 = 0.9006 for f = 1 - 1/(2 pi).  The other two
+     readings of boundary_whole.py B4 give a dark ratio R infinite (the remainder alone) or zero
+     (the local share alone), so f = R/(1 + R) is 1 or 0 and the exponent 1 or 0.  Released at a =
+     1/1100 with no excess of their own, the baryons reach 0.97 of the amount's excess by a = 1/10
+     and 0.996 today.  There is one growing mode, and the ratio 2 pi - 1 holds in the structures as
+     in the mean.
+  D5 (what fails).  A count that is not conserved has no growth equation of this form
+     (expansion_form.py E5).  The vacuum term is the traceless form's, the one lane that closes (lambda_lane.py),
+     and its Lambda is one constant of the whole solution, so it has no excess of
+     its own (D1).
 
-RESULT.  The count grows by one scale free factor, proportional to a
-in the matter era and with growth index 0.55 under the constant vacuum
-term.  Lambda carries no perturbation. The amount's share 1 - 1/(2 pi)
-sets the exponent 0.9006 while the baryons are held, and the baryons
-then join the same mode.
+RESULT.  The count grows by one scale free factor, proportional to a in the matter era and with
+growth index 0.55 under the constant vacuum term.  Lambda carries no perturbation. The amount's
+share 1 - 1/(2 pi) sets the exponent 0.9006 while the baryons are held, and the baryons then join
+the same mode.
 
-Scope: linear order, pressureless matter, the separate universe
-construction, the growth of a given initial perturbation.
+Scope: linear order, pressureless matter, the separate universe construction, the growth of a given
+initial perturbation.
 
 Usage: python3 tests/probes/growth_form.py     (a few seconds)
 """

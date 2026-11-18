@@ -1,6 +1,5 @@
-"""Freezes tests/probes/g_measurements.py: the anchor's G against the
-sixteen measurements behind the recommended value, and the precision
-block's joint statistic."""
+"""Freezes tests/probes/g_measurements.py: the anchor's G against the sixteen measurements behind the
+recommended value, and the precision block's joint statistic."""
 
 import pytest
 
@@ -10,19 +9,15 @@ def _silent(*args, **kwargs):
 
 
 def test_g_measurements_anchor_sits_in_the_scatter_below_its_precise_half(res):
-    """The sixteen inputs of Table XXX (arXiv:2409.03787) give the mean
-    6.674300(38) with chi-square 195.7 on 15, and 3.9 times that
-    uncertainty is the recommended 6.674 30(15).  The anchor's 6.673936
-    lies 9.6 unexpanded and 2.47 expanded standard deviations below the
-    recomputed mean, and 2.43 below the recommended value.  Seven values
-    lie below it and nine above.  It lies below each of the five most
-    precise inputs by 2.6 to 7.1 of their own standard deviations.  The
-    block G, m_mu, m_tau, v_EW has chi-square 6.0 on 4, of which G
-    carries 0.99.  Under an added spread, the unweighted mean, the
-    median and each of the two published consensus values, the anchor
-    lies within one standard deviation.  The 2.43 belongs to the
-    multiplicative rule.  The anchor read through web depth one and the
-    boundary read as 1/(4 pi G) fail the comparison."""
+    """The sixteen inputs of Table XXX (arXiv:2409.03787) give the mean 6.674300(38) with chi-square
+    195.7 on 15, and 3.9 times that uncertainty is the recommended 6.674 30(15).  The anchor's
+    6.673936 lies 9.6 unexpanded and 2.47 expanded standard deviations below the recomputed mean,
+    and 2.43 below the recommended value.  Seven values lie below it and nine above.  It lies below
+    each of the five most precise inputs by 2.6 to 7.1 of their own standard deviations.  The block G, m_mu, m_tau,
+    v_EW has chi-square 6.0 on 4, of which G carries 0.99.  Under an added spread,
+    the unweighted mean, the median and each of the two published consensus values, the anchor lies
+    within one standard deviation.  The 2.43 belongs to the multiplicative rule.  The anchor read on
+    its base alone and the boundary read as 1/(4 pi G) fail the comparison."""
     from probes import g_measurements as gm
 
     out = gm.run(report=_silent, build=False)
@@ -52,10 +47,9 @@ def test_g_measurements_anchor_sits_in_the_scatter_below_its_precise_half(res):
 
 
 def test_g_measurements_comparison_rejects_other_readings():
-    """A value passes when it lies within three expanded standard
-    deviations of the mean and inside the set's scatter.  The recommended
-    value passes; a G 2280 ppm high (the anchor at web depth one) and a
-    G smaller by 4 pi do not."""
+    """A value passes when it lies within three expanded standard deviations of the mean and inside the
+    set's scatter.  The recommended value passes; a G 2280 ppm high (the anchor on its base alone)
+    and a G smaller by 4 pi do not."""
     from probes import g_measurements as gm
 
     assert gm.compare(6.673936)["passes"] and gm.compare(gm.RECOMMENDED[0])["passes"]

@@ -1,9 +1,8 @@
-"""Freezes tests/probes/gravity_resolution.py: gravity's two readings and
-their resolutions.  The anchor is a reading at 22 ppm.  No input and
-no deeper echo of its ladder can supply its residual.  The ledger's G
-at the anchored regulator is an identity.  The ledger alone gives only
-a sign and a size range of about two decades.  The stiffness nodes
-are read at depth one and the common mode at depth four."""
+"""Freezes tests/probes/gravity_resolution.py: gravity's two readings and their resolutions.  The
+anchor is a reading at 22 ppm.  No input and no deeper echo of its ladder can supply its residual.
+The ledger's G at the anchored regulator is an identity.  The ledger alone gives only a sign and a
+size range of about two decades.  The stiffness nodes are read at depth one and the common mode at
+depth four."""
 
 import pytest
 
@@ -28,7 +27,7 @@ def test_gravity_resolution_anchor_reads_ledger_silhouettes(res):
     assert rd["ledger_placed_response"] == pytest.approx(-0.5, abs=1e-12)
     sh = out["silhouette"]
     assert sh["all_attractive"]
-    assert (sh["sigma_min"], sh["sigma_max"]) == pytest.approx((109 / 6, 371 / 6), abs=1e-9)
-    assert sh["decades"] == pytest.approx(1.93, abs=0.01)
+    assert (sh["sigma_min"], sh["sigma_max"]) == pytest.approx((111 / 6, 373 / 6), abs=1e-9)
+    assert sh["decades"] == pytest.approx(1.92, abs=0.01)
     assert out["echoes"]["anchor_web_depth"] == 4 and out["echoes"]["common_mode_web_depth"] == 4
     assert all(n["max_term_depth"] <= 1 for n in out["echoes"]["nodes"].values())

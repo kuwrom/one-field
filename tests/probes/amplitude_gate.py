@@ -1,37 +1,32 @@
 """The circulant amplitude B/A against the angle menu: a failing case that uses no measured value.
 
-THE QUESTION. The lepton circulant is Delta_k = 1 + B cos(theta + 2 pi k/3)
-with B = B/A = sqrt(d10) and theta = h10 = 2/9 (interference/masses.py).
-B/A is the channel map's identification: the Fano CG ratio, the
-orientation pair and the quantum Schur weight 1/d(fund) (the selection
-table, interference/__init__.py). The angle has a finite menu with one
-survivor (tests/audit/edge_grammar.py theta_menu). Does that survivor
-depend on B, and does the classical value of the map fail the test?
+THE QUESTION. The lepton circulant is Delta_k = 1 + B cos(theta + 2 pi k/3) with B = B/A = sqrt(d10)
+and theta = h10 = 2/9 (interference/masses.py). B/A is the channel map's identification: the Fano CG ratio,
+the orientation pair and the quantum Schur weight 1/d(fund) (the selection table, interference/__init__.py).
+The angle has a finite menu with one survivor
+(tests/audit/edge_grammar.py theta_menu). Does that survivor depend on B, and does the classical
+value of the map fail the test?
 
-PREMISES. P1 the committed angle menu: every nonzero primary weight of
-SU(3)_3 and its multiples pi h and 2 pi h, 14 angles. P2 the blind
-gates: every gap positive (sqrt m real) and three distinct masses.
-P3 the two traces of the channel map: the quantum spherical trace gives
-1/d(fund) = 1/2 and B = sqrt 2. The classical trace gives
+PREMISES. P1 the committed angle menu: every nonzero primary weight of SU(3)_3 and its multiples pi
+h and 2 pi h, 14 angles. P2 the blind gates: every gap positive (sqrt m real) and three distinct masses.
+P3 the two traces of the channel map: the quantum spherical trace gives 1/d(fund) = 1/2 and
+B = sqrt 2. The classical trace gives
 B = 1/sqrt 2, Q = 5/12 (searchlight/octonions.py).
 
 STATEMENTS (the numbers below check each one).
 
-  A1 (the window). The menu has exactly one survivor of P2, and that
-     survivor is h10 = 2/9, for B between 1.30541 and 1.47367 (Q between
-     0.6173 and 0.6953). Below the window a second angle survives,
+  A1 (the window). The menu has exactly one survivor of P2, and that survivor is h10 = 2/9, for B
+     between 1.30541 and 1.47367 (Q between 0.6173 and 0.6953). Below the window a second angle survives,
      above it none.
-  A2 (the two traces). The quantum trace, B = sqrt 2, lies inside. The
-     classical trace, B = 1/sqrt 2, leaves 12 of the 14 angles on the
-     branch, and the angle is not selected.
-  A3 (what the window does not do). It fixes B only to within six
-     percent. Inside the window, the lepton mass ratios fix B to 5e-10.
+  A2 (the two traces). The quantum trace, B = sqrt 2, lies inside. The classical trace, B = 1/sqrt 2,
+     leaves 12 of the 14 angles on the branch, and the angle is not selected.
+  A3 (what the window does not do). It fixes B only to within six percent. Inside the window, the
+     lepton mass ratios fix B to 5e-10.
 
-RESULT. The angle menu's unique survivor constrains the amplitude. It
-exists only on a window of B, and that window contains the quantum
-trace and excludes the classical one. No measured value enters. B/A
-stays one identification, the triality amplitude rule of the channel
-map, and this probe is its failing case that does not use G.
+RESULT. The angle menu's unique survivor constrains the amplitude. It exists only on a window of B,
+and that window contains the quantum trace and excludes the classical one. No measured value enters.
+B/A stays one identification, the triality amplitude rule of the channel map, and this probe is its
+failing case that does not use G.
 
 Usage: python3 tests/probes/amplitude_gate.py
 """

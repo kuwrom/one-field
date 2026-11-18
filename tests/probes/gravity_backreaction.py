@@ -1,84 +1,64 @@
 """Gravity's backreaction: on the masses, on the running of the boundary datum, and on itself.
 
-THE QUESTION. Every closure vents into the common mode. Does the
-common mode act back: on the quark and lepton rates, on the running
-that carries the boundary datum alpha_G2 = 1/(24 pi) down the lever
-arm, and on its own strength? Where the engine contains such a term,
-the probe reports it.  Where it contains none, the probe computes what
-the term would do and which reading excludes it.
+THE QUESTION. Every closure vents into the common mode. Does the common mode act back: on the quark
+and lepton rates, on the running that carries the boundary datum alpha_G2 = 1/(24 pi) down the lever arm,
+and on its own strength? Where the engine contains such a term, the probe reports it.  Where it
+contains none, the probe computes what the term would do and which reading excludes it.
 
-PREMISES. P1 the engine's web after the full chain. P2 the exchange
-coefficient of a closure of rate Omega through the common mode,
-(Omega / M_b)^2 (common_mode_web.py K2). P3 a gravitational term in
-the running of a gauge coupling, d ln g / d ln E = a0 G E^2 beside the
-gauge term. Robinson and Wilczek (arXiv:hep-th/0509050 Eqs. 1, 19)
-find "a0 = -3/pi" with M_P the full Planck mass, so a0 = -3/pi in
-units of Newton's G. Pietrykowski (arXiv:hep-th/0606208) finds zero in
-the harmonic gauge: the correction is "specific to this gauge, and
-[is] devoid of any physical meaning". Ebert, Plefka and Rodigast
-(arXiv:0710.1002): "all gravitational quadratic divergencies cancel in
-cut off regularization and are trivially absent in dimensional
-regularization". Toms (arXiv:1010.0793 Eq. 24) finds -1/pi with a
-proper time cutoff, the lane's own regulator. Anber, Donoghue and
-El-Houssieny (arXiv:1011.3229): "the quadratic cutoff dependence in
-gravitational corrections does not signal the appearance of a running
-coupling in physical processes but totally drops out as an unphysical
-artifact". P4 the lever
-arm: 1/alpha_G2(mu*) = 24 pi - (b0/2 pi)(S0 - C2(26)) = 32/pi, the
-base of 1/alpha(0) (root.py). P5 the composite metric's own loop on
-the one list (horizon_amount.py, ledger_kernel.py R5).
+PREMISES. P1 the engine's web after the full chain. P2 the exchange coefficient of a closure of rate
+Omega through the common mode, (Omega / M_b)^2 (common_mode_web.py K2). P3 a gravitational term in
+the running of a gauge coupling, d ln g / d ln E = a0 G E^2 beside the gauge term. Robinson and
+Wilczek (arXiv:hep-th/0509050 Eqs. 1, 19) find "a0 = -3/pi" with M_P the full Planck mass, so a0 =
+-3/pi in units of Newton's G. Pietrykowski (arXiv:hep-th/0606208) finds zero in the harmonic gauge:
+the correction is "specific to this gauge, and [is] devoid of any physical meaning". Ebert, Plefka
+and Rodigast (arXiv:0710.1002): "all gravitational quadratic divergencies cancel in cut off
+regularization and are trivially absent in dimensional regularization". Toms (arXiv:1010.0793 Eq.
+24) finds -1/pi with a proper time cutoff, the lane's own regulator. Anber, Donoghue and
+El-Houssieny (arXiv:1011.3229): "the quadratic cutoff dependence in gravitational corrections does
+not signal the appearance of a running coupling in physical processes but totally drops out as an
+unphysical artifact". P4 the lever
+arm: 1/alpha_G2(mu*) = 24 pi - (b0/2 pi)(S0 - C2(26)) = 32/pi, the base of 1/alpha(0) (root.py). P5
+the composite metric's own loop on the one list (horizon_amount.py, ledger_kernel.py R5).
 
 STATEMENTS (the numbers below check each one).
 
-  R1 (the web has no path back). No node of the web reads a gravity
-     node.  Only its own diagnostic ratio reads the venting sum. The ruler M_Pl_MeV is read by the three leptons and
-     v_EW, and through them by every quark.
-  R2 (on the masses). A closure's exchange coefficient is its rate
-     over the boundary's, squared: 1.75e-45 for the electron, 2.0e-34
-     for the top, the largest of the nine. The finest mass comparison
-     the engine makes is 2.2e-8, twenty five orders above. A bias
-     common to every clock is a factor on the ruler and not a record
-     (gates_as_records.py U).
-  R3 (on the running: what a gravitational term would do). With the
-     term of P3 the datum the logarithmic running starts from is
-     1/alpha_eff = 24 pi e^(a0) - (b0/2 pi) I(a0),
-     I = int_0^1 (e^(a0 x) - 1)/(2 x) dx, in place of 24 pi. At
-     a0 = -3/pi the exponent S0 falls from 44.41 to 17.48 and M_Pl by
-     twelve orders. At the proper time cutoff's -1/pi, to 32.45 and by
-     five orders. At zero nothing moves.
-  R4 (two readers exclude the term). The lever arm's endpoint moves
-     with the datum, so 1/alpha(0) depends on a0 without any measured
+  R1 (the web has no path back). No node of the web reads a gravity node.  Only its own diagnostic
+     ratio reads the venting sum. The ruler M_Pl_MeV is read by the three leptons and v_EW, and
+     through them by every quark.
+  R2 (on the masses). A closure's exchange coefficient is its rate over the boundary's, squared:
+     1.75e-45 for the electron, 2.0e-34 for the top, the largest of the nine. The finest mass
+     comparison the engine makes is 2.2e-8, twenty five orders above. A bias common to every clock
+     is a factor on the ruler and not a record (gates_as_records.py U).
+  R3 (on the running: what a gravitational term would do). With the term of P3 the datum the
+     logarithmic running starts from is 1/alpha_eff = 24 pi e^(a0) - (b0/2 pi) I(a0),
+     I = int_0^1 (e^(a0 x) - 1)/(2 x) dx, in place of 24 pi. At a0 = -3/pi the exponent S0 falls
+     from 44.41 to 17.48 and M_Pl by twelve orders. At the proper time cutoff's -1/pi, to 32.45 and
+     by five orders. At zero nothing moves.
+  R4 (two readers exclude the term). The lever arm's endpoint moves with the datum, so 1/alpha(0)
+     depends on a0 without any measured
      G.  It bounds |a0| below 5e-11 at two standard deviations. G bounds
-     it below 1e-6. In the engine's reading the datum is the value the
-     logarithmic running starts from, read whole at the boundary.  Both
-     readers agree with a0 = 0 to those parts.
-  R5 (on itself, in the ledger). The metric's own loop adds -8/3 to
-     the one list's stiffness on shell, 25.83 to 23.17 at the
-     covariant contact, and -23/3 in the de Donder gauge. Gates S and
-     M pass at every contact with either. The anchored G does not move
-     with it: an identity (gravity_resolution.py R3).
-  R6 (on itself, in the strength). The common mode reads the closed
-     charged carrier at depth four (root.py, THE COMMON MODE) and
-     contains no self-echo. A self-echo with the common mode's own loop factor,
-     its coefficient over 2 pi, would move G by 16 percent per unit
-     weight at first order and 2.5 percent at second. The recommended
-     G bounds those weights below 6e-4 and 3e-3.
+     it below 1e-6. In the engine's reading the datum is the value the logarithmic running starts from,
+     read whole at the boundary.  Both readers agree with a0 = 0 to those parts.
+  R5 (on itself, in the ledger). The metric's own loop adds -8/3 to the one list's stiffness on shell,
+     26.17 to 23.50 at the covariant contact, and -23/3 in the de Donder gauge. Gates S and M
+     pass at every contact with either. The anchored G does not move with it: an identity
+     (gravity_resolution.py R3).
+  R6 (on itself, in the strength). The common mode reads the closed charged carrier at depth four (root.py,
+     THE COMMON MODE) and contains no self-echo. A self-echo with the common mode's own
+     loop factor, its coefficient over 2 pi, would move G by 16 percent per unit weight at first
+     order and 2.5 percent at second. The recommended G bounds those weights below 6e-4 and 3e-3.
 
-RESULT. The web has no path from the common mode back to a rate, and
-none is needed to twenty five orders. A gravitational term in the
-running at the size first proposed would move the ruler by twelve
-orders, and at the proper time cutoff's size by five.  1/alpha(0)
-excludes it to 5e-11 without G.  That bound agrees with the zero that
-dimensional regularization and the momentum cutoff give.
-Gravity's own loop is counted in the ledger, and the gates pass with
-it.  G alone bounds its self-echo in the strength below a part in a
-thousand of its natural size.
+RESULT. The web has no path from the common mode back to a rate, and none is needed to twenty five orders.
+A gravitational term in the running at the size first proposed would move the ruler by
+twelve orders, and at the proper time cutoff's size by five.  1/alpha(0) excludes it to 5e-11
+without G.  That bound agrees with the zero that dimensional regularization and the momentum cutoff give.
+Gravity's own loop is counted in the ledger, and the gates pass with it.  G alone bounds its
+self-echo in the strength below a part in a thousand of its natural size.
 
-Scope: one loop running with a power law term of the stated form. The
-self-echo is bounded by G alone, below a part in a thousand of its
-natural size.
+Scope: one loop running with a power law term of the stated form. The self-echo is bounded by G alone,
+below a part in a thousand of its natural size.
 
-Usage: python3 tests/probes/gravity_back_reaction.py     (about 30 s, runs the chain)
+Usage: python3 tests/probes/gravity_backreaction.py     (about 30 s, runs the chain)
 """
 
 import math
@@ -129,8 +109,8 @@ def readers(web):
 def datum(a0, x_b=1.0):
     """1/alpha_eff: the value the logarithmic running starts from when d ln g/d ln E carries a0 G E^2.
 
-    y = 1/alpha obeys dy/dt = b0/2pi - 2 a0 x y with x = G mu^2 and dx/dt = 2x, so
-    d(y e^(a0 x))/dt = (b0/2pi) e^(a0 x). Below the boundary y = y_eff - (b0/2pi) ln(M_b/mu).
+    y = 1/alpha obeys dy/dt = b0/2pi - 2 a0 x y with x = G mu^2 and dx/dt = 2x, so d(y e^(a0 x))/dt
+    = (b0/2pi) e^(a0 x). Below the boundary y = y_eff - (b0/2pi) ln(M_b/mu).
     """
     b = float(r.b0_G2) / (2 * math.pi)
     tail = quad(lambda x: math.expm1(a0 * x) / (2 * x) if x > 0 else a0 / 2, 0.0, x_b)[0]
@@ -212,7 +192,7 @@ def run(report=print, build=True):
         S = all(B.sigma(one, 1.0, c, xi) + loop >= 2 * math.pi for c in B.CONTACTS)
         t0 = [B.anchored(one, c, xi, extra=loop)[0] / (2 * math.pi) for c in B.CONTACTS]
         gates[loop] = (S, all(BAND[0] < t < BAND[1] for t in t0))
-    assert abs(sig[0.0][0] - 155 / 6) < 1e-9 and all(all(g) for g in gates.values())
+    assert abs(sig[0.0][0] - 157 / 6) < 1e-9 and all(all(g) for g in gates.values())
     out.update(sigma_with_loop={k: v[0] for k, v in sig.items()}, gates_with_loop=gates)
     report(f"R5 the metric's own loop: stiffness {sig[0.0][0]:.2f} to {sig[METRIC_LOOP[0]][0]:.2f} on shell and "
            f"{sig[METRIC_LOOP[1]][0]:.2f} in the de Donder gauge at the covariant contact; S and M pass with each")

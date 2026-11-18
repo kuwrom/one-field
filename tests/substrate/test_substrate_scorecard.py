@@ -27,8 +27,8 @@ def err_pct(predicted: float, expected: float) -> float:
 def test_nls_soliton_stability():
     """The Z₃-NLS integrator is variational (second order energy drift).
 
-    Number conservation alone cannot certify the equation. The energy
-    drift stays below 1e-4 and halving dt quarters it.
+    Number conservation alone cannot certify the equation. The energy drift stays below 1e-4 and
+    halving dt quarters it.
     """
     import nls_soliton
     import io, contextlib

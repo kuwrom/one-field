@@ -1,16 +1,14 @@
 """
-test_closure_search.py: freeze the forward search (D1 run as a
-generator, blind gates first, data contact once).
+test_closure_search.py: freeze the forward search (D1 run as a generator, blind gates first, data
+contact once).
 
 What is frozen:
-  1. the stage table (candidates → blind survivors → hits @1% → @0.1%),
-     so the look elsewhere denominator cannot drift silently;
+  1. the stage table (candidates → blind survivors → hits @1% → @0.1%), so the look elsewhere
+     denominator cannot drift silently;
   2. canon's membership in the hit set at every stage;
-  3. the two derived edges (m_s norm conversion, m_d on menu
-     identity) with their derivations, and the down-gen-1 stage's
-     unique conditioned hit.  If the committed menus are ever
-     widened, this test fails and the freeze is recommitted:
-     widening the grammar is a committed act, exactly as
+  3. the two derived edges (m_s norm conversion, m_d on menu identity) with their derivations, and
+     the down-gen-1 stage's unique conditioned hit.  If the committed menus are ever widened, this
+     test fails and the freeze is recommitted: widening the grammar is a committed act, exactly as
      edge_grammar.py stipulates.
 """
 
@@ -61,9 +59,8 @@ def test_canon_is_a_hit_at_every_stage(search):
 
 
 def test_theta_is_unique_blind_survivor(search):
-    """The strongest single result of the forward search. Of the 14
-    committed angles, exactly ONE survives the blind positivity gate.
-    It is h₁₀ = 2/9, and it hits both lepton ratios."""
+    """The strongest single result of the forward search. Of the 14 committed angles, exactly ONE
+    survives the blind positivity gate. It is h₁₀ = 2/9, and it hits both lepton ratios."""
     out, text = search
     # the stage table is frozen in test_stage_table_frozen. This
     # asserts the unique survivor's identity
@@ -73,10 +70,9 @@ def test_theta_is_unique_blind_survivor(search):
 
 
 def test_cross_derived_edges(search):
-    """The two edges beyond the word/correction menus are derivations
-    with stated witnesses (m_s: Schur unique norm conversion; m_d:
-    the exact on menu identity). The report only down-gen-1 stage
-    shows canon (aa + h10) as the unique ladder conditioned hit."""
+    """The two edges beyond the word/echo menus are derivations with stated witnesses (m_s: Schur
+    unique norm conversion; m_d: the exact on menu identity). The report only down-gen-1 stage shows
+    canon (aa + h10) as the unique ladder conditioned hit."""
     out, _ = search
     assert tuple(name for name, _, _ in out["derived"]) == (
         "m_s bridge", "m_d vent")
@@ -87,8 +83,8 @@ def test_cross_derived_edges(search):
 
 def test_word_counts_unique_at_1pct(search):
     """At the 1% band the data selects the word
-    COUNT uniquely at each up-type stage. The subpercent corrections
-    are what the hits differ in.  U2: all 18 hits carry count 12.
+    COUNT uniquely at each up-type stage. The subpercent echoes are what the hits differ in.  U2:
+    all 18 hits carry count 12.
     U3: all 7 hits carry count 97."""
     import edge_grammar as eg
     out, _ = search
@@ -100,8 +96,8 @@ def test_word_counts_unique_at_1pct(search):
 
 
 def test_strange_branch_is_gate_output(search):
-    """The +branch has no positive, correctly ordered strange root.
-    Its negative root maps to canon's −branch reading."""
+    """The +branch has no positive, correctly ordered strange root. Its negative root maps to canon's
+    −branch reading."""
     out, text = search
     sb = out["strange_branch"]
     assert sb["plus_survivors"] == []

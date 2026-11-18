@@ -1,79 +1,63 @@
 """The six gates as statements about records.
 
-THE QUESTION. The gates of the gravity lane are written in the words
-of the theory they recover: energy, weight, cone, tensor. A closure
-holds none of these. It holds a clock, the rate at which its phase
-turns, and a count, the quanta it keeps. A record is a number two
-closures can share: a ratio of two rates, a count, a coincidence of
-two arrivals. What does each gate say as a record, and in which case
-does the record fail?
+THE QUESTION. The gates of the gravity lane are written in the words of the theory they recover:
+energy, weight, cone, tensor. A closure holds none of these. It holds a clock, the rate at which its
+phase turns, and a count, the quanta it keeps. A record is a number two closures can share: a ratio
+of two rates, a count, a coincidence of two arrivals. What does each gate say as a record, and in
+which case does the record fail?
 
-PREMISES. P1 the lump of lump_in_empty_field.py, a clock of rate Omega
-holding the count Q, in two kinds whose binding differs by a quarter
-(two_lumps.py). P2 the exchange of the one list's induced kernel
-between two lumps (two_lumps.py W2), V = Phi w, with Phi = -G E_S / r
-the bias a source S sets up at the separation r and w the weight the
-kernel couples to. P3 the saddle's symmetry (saddle_stabilizer.py), the one
-list and the bridge's readings (interference/boundary.py,
-horizon_amount.py), the pole's polarizations (quadrupole_radiation.py),
-the labelled list's kernel (one_list_kernel.py) and the first
-post-Newtonian order (post_newtonian.py).
+PREMISES. P1 the lump of lump_in_empty_field.py, a clock of rate Omega holding the count Q, in two
+kinds whose binding differs by a quarter (two_lumps.py). P2 the exchange of the one list's induced
+kernel between two lumps (two_lumps.py W2), V = Phi w, with Phi = -G E_S / r the bias a source S
+sets up at the separation r and w the weight the kernel couples to. P3 the saddle's symmetry (saddle_stabilizer.py),
+the one list and the bridge's readings (interference/boundary.py,
+horizon_amount.py), the pole's polarizations (quadrupole_radiation.py), the labelled list's kernel
+(one_list_kernel.py) and the first post-Newtonian order (post_newtonian.py).
 
 STATEMENTS (the numbers below check each one).
 
-  U (two clocks keep their ratio). A lump's rate is its weight per
-     added quantum, Omega = dE/dQ, so the weight is the rate summed
-     over the count. The exchange couples to that weight at every count.
-     A bias Phi therefore moves the rate by the fraction Phi in both
-     kinds: d ln Omega / d Phi = 1, and the ratio of the two clocks
-     records no bias. FAILS for a bias that couples to the count instead
-     of the weight (the count is the other amount a lump carries). Each
-     rate then moves by Phi m, the fractions are m / Omega, 1.099 and
-     1.396, and the ratio of the two clocks moves by 0.297 Phi. It fails between rows when the
-     vacuum holds a frame vector (saddle_stabilizer.py Z8).
-  C (two signals sent together arrive together). On the saddle every
-     row has one symbol, so a scalar, a Weyl and a vector signal cover
-     one path in one count of ticks. FAILS with a frame vector in the
-     vacuum: four scalar rows then arrive apart by a fraction of the
-     travel time of order one.
-  S (clocks slow in each other's presence). Phi is negative: the rate
-     of a clock falls as a second closure approaches, so closures that
-     slow together stay together. On the one list the stiffness is
-     positive at every contact. FAILS on the list without the amount:
-     the stiffness is -4.5 at the covariant contact, the rate rises,
-     and nothing gathers.
-  M (the grain is a count of the boundary). The regulator in units of
-     the boundary, t0 M_b^2 = Sigma / 2 pi, is a pure number, 4.11,
-     6.98 and 9.84 at the three contacts, inside 0.6 to 15. FAILS on
-     the list without the amount, where no regulator solves the list
-     at the covariant contact, and on the labelled bridge at the
-     boundary's mass (horizon_amount.py A5), which keeps b0 and fails
-     S and M.
-  T (a ring of clocks records two patterns). A bias passing through a
-     ring of clocks is recorded in two transverse patterns that keep
-     the ring's area.  A sphere of clocks that expands and contracts
-     (a breathing mode) sends none. F0/F2 = -2 is not a choice: the kernel's q^2 term is local
-     only there (composite_pole.py K9). FAILS for the labelled list,
-     the bridge read with its searchlight label at the boundary's mass:
-     solved freely, its kernel has a zero at 0.624 M_b, inside the
-     boundary (one_list_kernel.py K3).
-  P (a local ratio does not record the place). The bias moves rulers
-     and clocks by one fraction, gamma = 1, so no ratio taken inside a
-     laboratory records where the laboratory is.  A lump's stress
-     moves the exchange by less than 1e-6.  The stiffness depends on the
-     rows' counts, not their masses (horizon_amount.py A7).  FAILS for
-     the amount read as massive below the boundary.  It passes S and M,
-     but its stiffness depends on that mass at order one.  Whatever sets
-     the mass then sets G, and a local ratio records the place.
+  U (two clocks keep their ratio). A lump's rate is its weight per added quantum, Omega = dE/dQ, so
+     the weight is the rate summed over the count. The exchange couples to that weight at every count.
+     A bias Phi therefore moves the rate by the fraction Phi in both kinds: d ln Omega / d
+     Phi = 1, and the ratio of the two clocks records no bias. FAILS for a bias that couples to the
+     count instead of the weight (the count is the other amount a lump carries). Each rate then
+     moves by Phi m, the fractions are m / Omega, 1.099 and 1.396, and the ratio of the two clocks
+     moves by 0.297 Phi. It fails between rows when the vacuum holds a frame vector
+     (saddle_stabilizer.py Z8).
+  C (two signals sent together arrive together). On the saddle every row has one symbol, so a scalar,
+     a Weyl and a vector signal cover one path in one count of ticks. FAILS with a frame
+     vector in the vacuum: four scalar rows then arrive apart by a fraction of the travel time of
+     order one.
+  S (clocks slow in each other's presence). Phi is negative: the rate of a clock falls as a second
+     closure approaches, so closures that slow together stay together. On the one list the stiffness
+     is positive at every contact. FAILS on the list without the amount: the stiffness is -4.17 at
+     the covariant contact, the rate rises, and nothing gathers.
+  M (the grain is a count of the boundary). The regulator in units of the boundary, t0 M_b^2 = Sigma
+     / 2 pi, is a pure number, 4.16, 7.03 and 9.89 at the three contacts, inside 0.6 to 15. FAILS on
+     the list without the amount, where no regulator solves the list at the covariant contact. The
+     labelled bridge at the
+     boundary's mass (horizon_amount.py A5) keeps b0, fails
+     S and passes M.
+  T (a ring of clocks records two patterns). A bias passing through a ring of clocks is recorded in
+     two transverse patterns that keep the ring's area.  A sphere of clocks that expands and
+     contracts (a breathing mode) sends none. F0/F2 = -2 is not a choice: the kernel's q^2 term is
+     local only there (composite_pole.py K9). FAILS for the labelled list, the bridge read with its
+     searchlight label at the boundary's mass: solved freely, its kernel has a zero at 0.621 M_b,
+     inside the boundary (one_list_kernel.py K3).
+  P (a local ratio does not record the place). The bias moves rulers and clocks by one fraction,
+     gamma = 1, so no ratio taken inside a laboratory records where the laboratory is.  A lump's
+     stress moves the exchange by less than 1e-6.  The stiffness depends on the rows' counts, not
+     their masses (horizon_amount.py A7).  FAILS for the amount read as massive below the boundary.
+     It passes S and M, but its stiffness depends on that mass at order one.  Whatever sets the mass
+     then sets G, and a local ratio records the place.
 
-RESULT. Each gate is a statement about ratios of rates, counts and
-coincidences, with a computed case in which the record fails.
-Universality is the statement that a closure's weight is its own rate
-summed over its count.  The bias is then a common factor on every
-clock, and a common factor is not a record.
+RESULT. Each gate is a statement about ratios of rates, counts and coincidences, with a computed
+case in which the record fails. Universality is the statement that a closure's weight is its own
+rate summed over its count.  The bias is then a common factor on every clock, and a common factor is
+not a record.
 
-Scope: the exchange at linear order between static spherical lumps,
-free rows on the saddle, the pole between conserved slow sources.
+Scope: the exchange at linear order between static spherical lumps, free rows on the saddle, the
+pole between conserved slow sources.
 
 Usage: python3 tests/probes/gates_as_records.py     (about one minute)
 """
@@ -167,13 +151,13 @@ def run(report=print):
     assert all(one["inside"]) and band(one) and one["sigma"] > 0 > bare["sigma"]
     assert not all(bare["inside"]) and not band(bare)
     labelled = ha.run(report=_silent)["readings"]["boundary"]     # (keeps b0, S, M) for the labelled bridge
-    assert labelled == (True, False, False)
+    assert labelled == (True, False, True)
     out.update(sigma=one["sigma"], sigma_bare=bare["sigma"], grain=one["t0"], readings_boundary=labelled,
                bias_sign=-1 if one["sigma"] > 0 else 1, bias_sign_bare=-1 if bare["sigma"] > 0 else 1)
     report(f"S stiffness {one['sigma']:.2f}, the rate falls near a second closure. Without the amount "
            f"{bare['sigma']:.2f}, the rate rises")
     report("M t0 M_b^2 = " + ", ".join(f"{t:.2f}" for t in one["t0"]) + ". Without the amount no regulator at "
-           "the covariant contact. The labelled bridge at the boundary keeps b0 and fails S and M")
+           "the covariant contact. The labelled bridge at the boundary keeps b0, fails S and passes M")
 
     # T: the patterns a ring of clocks records.
     quad = qr.run(report=_silent)

@@ -1,19 +1,16 @@
 """The massless pole of the composite metric, computed for the carrier.
 
-composite_metric.py shows that the carrier written without a background
-metric is the theory of an actionless metric g = h/U. This probe
-computes what that metric does at one loop: the full tensor kernel of
-the induced quadratic action, in all ten components, at every momentum,
-for the carrier's real scalar components in the empty field.
+composite_metric.py shows that the carrier written without a background metric is the theory of an
+actionless metric g = h/U. This probe computes what that metric does at one loop: the full tensor
+kernel of the induced quadratic action, in all ten components, at every momentum, for the carrier's
+real scalar components in the empty field.
 
-PREMISES. P1 the empty field: free components of mass m (the carrier's
-interactions enter at higher order in the fields). P2 Euclidean D = 4,
-one loop of the components, no loop of the composite metric itself:
-leading order in the number of components. P3 a generally covariant
-regulator, written as a weight rho(t) on the proper time of the heat
-trace, W = -(1/2) int dt/t rho(t) Tr exp(-t D_g). Two weights are run:
-Pauli-Villars, rho = sum_j c_j exp(-t s_j), and the proper time cutoff
-rho = theta(t - t0), the regulator of sakharov_normalisation.py FACT 1.
+PREMISES. P1 the empty field: free components of mass m (the carrier's interactions enter at higher
+order in the fields). P2 Euclidean D = 4, one loop of the components, no loop of the composite
+metric itself: leading order in the number of components. P3 a generally covariant regulator,
+written as a weight rho(t) on the proper time of the heat trace, W = -(1/2) int dt/t rho(t) Tr
+exp(-t D_g). Two weights are run: Pauli-Villars, rho = sum_j c_j exp(-t s_j), and the proper time
+cutoff rho = theta(t - t0), the regulator of sakharov_normalisation.py FACT 1.
 
 THE KERNEL. With g = 1 + h, S = int sqrt g [(1/2) g^{mu nu} d phi d phi
 + (1/2) M^2 phi^2], the quadratic action is
@@ -27,68 +24,58 @@ A Feynman parameter x and the shift l = p + x q reduce it to
                  - c0 tr h J(0,1) + (1/4)(tr h)^2 J(0,2) ] / (16 pi^2),
     T4 = ((trA)^2 + 2 tr A^2)/24,  b^2 = (1-2x)^2 |Aq|^2,
     J(a,n;X) = int dt rho(t) e^{-t m^2} d_t^n [t^{-a-1} e^{-tX}],
-and I1 = 2 J(2,0;0)/(16 pi^2). The form is linear in the weight, so it
-holds for every regulator of P3.
+and I1 = 2 J(2,0;0)/(16 pi^2). The form is linear in the weight, so it holds for every regulator of P3.
 
 STATEMENTS (the numbers below check each one, for both weights).
 
-  K1 (vacuum term). Gamma2[h; 0] = rho_vac (-h.h/4 + (tr h)^2/8), the
-     second order part of rho_vac sqrt g. With the potential constant
-     V0 = -rho_vac the q = 0 term cancels in every component. Off that
-     point it is a mass term of the form h.h - (tr h)^2/2, not
-     Pauli-Fierz (Carone arXiv:1911.13166 Eq. 3.5).
-  K2 (vacuum metric). <d_mu phi d_nu phi> = (I1/4) delta and
-     I1/4 = -rho_vac, so <g> = <d phi d phi>/V0 = delta at that same
-     point. The flat metric is the fluctuation term. With the proper
-     time weight, I1 > 0 and V0 > 0: a positive regulator gives a
-     positive Euclidean metric. The fluctuations' vacuum term and the
-     flat metric are one number, I1/4 = -rho_vac. A state with no
-     fluctuation carries no metric. With V0 = 0 the elimination g = h/U
-     has no vacuum at all. So in the full form flatness fixes the
-     potential's constant against that number, and a nonzero
-     Lambda = 8 pi G (V0 + rho_vac) is a constant of the action. In the
-     traceless form Lambda is a constant of the state, and the form
+  K1 (vacuum term). Gamma2[h; 0] = rho_vac (-h.h/4 + (tr h)^2/8), the second order part of rho_vac
+     sqrt g. With the potential constant V0 = -rho_vac the q = 0 term cancels in every component.
+     Off that point it is a mass term of the form h.h - (tr h)^2/2, not Pauli-Fierz (Carone
+     arXiv:1911.13166 Eq. 3.5).
+  K2 (vacuum metric). <d_mu phi d_nu phi> = (I1/4) delta and I1/4 = -rho_vac, so <g> = <d phi d
+     phi>/V0 = delta at that same point. The flat metric is the fluctuation term. With the proper
+     time weight, I1 > 0 and V0 > 0: a positive regulator gives a positive Euclidean metric. The
+     fluctuations' vacuum term and the flat metric are one number, I1/4 = -rho_vac. A state with no
+     fluctuation carries no metric. With V0 = 0 the elimination g = h/U has no vacuum at all. So in
+     the full form flatness fixes the potential's constant against that number, and a nonzero Lambda
+     = 8 pi G (V0 + rho_vac) is a constant of the action. In the traceless form Lambda is a constant
+     of the state, and the form
      keeps a fixed volume element (|det h|^(1/4) has density weight one
      half).
-  K3 (protection). K(q) = Gamma2(q) - Gamma2(0) annihilates every
-     h = q xi + xi q, at every q.
-  K4 (two form factors). K(q) = F2(q^2) P2 + F0(q^2) P0s, only the
-     transverse spin-2 and spin-0 projectors.
-  K5 (Einstein). As q -> 0, 4 F2/q^2 -> (1/6) x the regulator's
-     stiffness integral, the heat kernel weight a1 = 1/6 per real
-     component, and F0/F2 -> -2: the linearized Einstein-Hilbert
-     operator. Between conserved sources its inverse is
-     (T.T - T^2/2)/q^2: the massless pole, Newton's law with
-     1/G = 16 pi N (stiffness), and gamma = (1 - r)/(2 + r) -> 1,
-     r = F2/F0. Under the proper time cutoff 1/G = (N/6)/(2 pi t0)
-     E2(m^2 t0), FACT 1's 1/G = Sigma/(2 pi t0).
-  K6 (nothing else below the regulator). F2/q^2 > 0 > F0/q^2 on the
-     whole Euclidean axis. Below the two particle threshold the only
-     zero is q^2 = 0 once the regulator scale is ten times m. The
+  K3 (protection). K(q) = Gamma2(q) - Gamma2(0) annihilates every h = q xi + xi q, at every q.
+  K4 (two form factors). K(q) = F2(q^2) P2 + F0(q^2) P0s, only the transverse spin-2 and spin-0 projectors.
+  K5 (Einstein). As q -> 0, 4 F2/q^2 -> (1/6) x the regulator's stiffness integral, the heat kernel
+     weight a1 = 1/6 per real component, and F0/F2 -> -2: the linearized Einstein-Hilbert operator.
+     Between conserved sources its inverse is
+     (T.T - T^2/2)/q^2: the massless pole, Newton's law with 1/G = 16 pi N (stiffness), and gamma =
+     (1 - r)/(2 + r) -> 1, r = F2/F0. Under the proper time cutoff 1/G = (N/6)/(2 pi t0) E2(m^2 t0),
+     FACT 1's 1/G = Sigma/(2 pi t0).
+  K6 (nothing else below the regulator). F2/q^2 > 0 > F0/q^2 on the whole Euclidean axis. Below the
+     two particle threshold the only zero is q^2 = 0 once the regulator scale is ten times m. The
      departure of F0/F2 from -2 at |q| = m falls with the regulator
      scale: it drops by a factor 45 from L = 10 m to L = 100 m.
-  K7 (no added state). Continued to timelike q^2 = -s, the kernel
-     under the proper time cutoff has an absorptive part only above
+  K7 (no added state). Continued to timelike q^2 = -s, the kernel under the proper time cutoff has
+     an absorptive part only above
      the two particle threshold, where |Im F2| = s^2 beta^5/(7680 pi),
-     beta = sqrt(1 - 4 m^2/s), for every t0: the cut of the components
-     alone. The cutoff adds no threshold of its own. The Pauli-Villars
-     weight adds its own negative norm thresholds at 4 M_j^2.
-  K8 (traceless form). On traceless h (det g = 1) the same kernel has
-     the same five spin-2 eigenvalues, and the static exchange between
-     conserved sources is Newton's law with the same G.
-  K9 (locality fixes the ratio). With F2 = a q^2 and F0 = b q^2 the
-     kernel q^2 (a P2 + b P0s) carries the term (q.h.q)^2/q^2 with
-     coefficient (2a + b)/3, quartic in the direction of q. Every local
-     two derivative term is at most quadratic in it. The q^2 term of a
-     generally covariant kernel analytic at q = 0 is local, so
-     F0/F2 -> -2 at every order of the loop expansion: higher orders
-     move the stiffness, not the structure. The check fits the
+     beta = sqrt(1 - 4 m^2/s), for every t0: the cut of the components alone. The cutoff adds no
+     threshold of its own. The Pauli-Villars weight adds its own negative norm thresholds at 4 M_j^2.
+  K8 (traceless form). On traceless h (det g = 1) the same kernel has the same five spin-2 eigenvalues,
+     and the static exchange between conserved sources is Newton's law with the same G.
+  K9 (locality fixes the ratio). With F2 = a q^2 and F0 = b q^2 the kernel q^2 (a P2 + b P0s)
+     carries the term (q.h.q)^2/q^2 with coefficient (2a + b)/3, quartic in the direction of q.
+     Every local two derivative term is at most quadratic in it. The q^2 term of a generally
+     covariant kernel analytic at q = 0 is local, so F0/F2 -> -2 at every order of the loop expansion:
+     higher orders move the stiffness, not the structure. The check fits the
      kernel over directions of q at fixed |q| and measures its
-     degree four content, against a kernel shifted off the ratio.
-     The kernel is induced under a covariant regulator, so it is
-     covariant for any form of the vacuum term, and the check
-     holds on traceless h as well: the traceless form the lane reads
-     admits no other ratio.
+     degree four content, against a kernel shifted off the ratio. The kernel is induced under a
+     covariant regulator, so it is covariant for any form of the vacuum term, and the check holds on
+     traceless h as well: the traceless form the lane reads admits no other ratio.
+
+RESULT. For the carrier in the empty field at one loop, under both regulator weights, the kernel
+carries only the spin-2 and spin-0 form factors and annihilates every gauge direction. At low
+momentum the stiffness is the heat kernel weight a1 = 1/6 per real component and F0/F2 = -2, so the
+static exchange is Newton's law with gamma = 1 in the full and the traceless form. A q^2 term off
+F0/F2 = -2 is nonlocal and is excluded.
 
 Usage: python3 tests/probes/composite_pole.py     (a few seconds)
 """

@@ -1,50 +1,38 @@
-"""Route B of notes/lambda_plan.md: is V0 = -rho_vac a tuning or a unit?
+"""Lambda route B: is V0 = -rho_vac a tuning or a unit?
 
-THE QUESTION. In the full form the metric is defined from the field,
-g = h/U, and the regulator is a proper time measured in that metric.
-The flat vacuum needs V0 = -rho_vac (composite_pole.py K2). If the
-metric's own unit could absorb V0, flatness would be automatic and
-Lambda would need no mechanism. If not, V0 is a constant of the action
-that Lambda measures.
+THE QUESTION. In the full form the metric is defined from the field, g = h/U, and the regulator is a
+proper time measured in that metric. The flat vacuum needs V0 = -rho_vac (composite_pole.py K2). If
+the metric's own unit could absorb V0, flatness would be automatic and Lambda would need no mechanism.
+If not, V0 is a constant of the action that Lambda measures.
 
-PREMISES. The carrier's real components, free at one loop, with the
-proper time regulator of composite_pole.py, t0 and m fixed in physical
-units (the regulator is physical). Leading order in the number of
-components, as in composite_pole.py.
+PREMISES. The carrier's real components, free at one loop, with the proper time regulator of composite_pole.py,
+t0 and m fixed in physical units (the regulator is physical). Leading order in
+the number of components, as in composite_pole.py.
 
 STATEMENTS (the numbers below check each one).
 
-  B1 (the coordinate scale drops out). On the vacuum metric g = c delta,
-     with the regulator measured in g, the gradient average is
-     <d_mu phi d_nu phi> = (I1/4) g_mu nu, I1 the physical value, for
-     every c (in coordinate units I1 becomes c^2 I1).  The gap equation
-     g = <h>/V0 then gives V0 = I1/4 = -rho_vac, with no c left.  The
-     unit of the metric is a coordinate choice and cannot absorb V0.
-  B2 (the consequence of B1, not separate evidence). At fixed m^2 t0
-     and content, Lambda G = 8 pi G^2 (V0 + rho_vac) is linear in V0 and
-     vanishes at one point.  V0 is a constant of the action, not a unit,
-     so the full form needs a tuning.
-  B3 (K1 off the point is a cosmological term). The induced quadratic
-     action at q = 0 plus V0 sqrt g is (V0 + rho_vac) times the
-     second order part of sqrt det(1 + h). The first order part
-     (V0 + rho_vac) tr h / 2 is a tadpole.  Off the point, flat space is
-     not a solution: the vacuum is de Sitter or anti de Sitter with
-     R = 4 Lambda.  The form h.h - (tr h)^2 / 2 is the cosmological term
-     expanded about a nonsolution. It is not a graviton mass, and it has
-     no ghost.  (A nonzero clock and ruler profile is a different object:
-     Carone arXiv:1911.13166 Sec. III.)
-  B4 (Weinberg). The one loop effective action of the auxiliary metric
-     is a local functional, int sqrt g (V0 + rho_vac - R/(16 pi G) + ...),
-     so the no go theorem applies to it as to any metric. The composite
-     metric does not evade it.  An adjustment needs a variable of the
-     state that the action does not fix.  In this theory the only
-     candidates are the regulator's grain and the carrier mass, and both
-     are fixed here.  Treating the grain as a variable of the state is
-     route C.
+  B1 (the coordinate scale drops out). On the vacuum metric g = c delta, with the regulator measured
+     in g, the gradient average is <d_mu phi d_nu phi> = (I1/4) g_mu nu, I1 the physical value, for
+     every c (in coordinate units I1 becomes c^2 I1).  The gap equation g = <h>/V0 then gives V0 =
+     I1/4 = -rho_vac, with no c left.  The unit of the metric is a coordinate choice and cannot
+     absorb V0.
+  B2 (the consequence of B1, not separate evidence). At fixed m^2 t0 and content, Lambda G = 8 pi
+     G^2 (V0 + rho_vac) is linear in V0 and vanishes at one point.  V0 is a constant of the action,
+     not a unit, so the full form needs a tuning.
+  B3 (K1 off the point is a cosmological term). The induced quadratic action at q = 0 plus V0 sqrt g
+     is (V0 + rho_vac) times the second order part of sqrt det(1 + h). The first order part (V0 + rho_vac)
+     tr h / 2 is a tadpole.  Off the point, flat space is not a solution: the vacuum is de
+     Sitter or anti de Sitter with R = 4 Lambda.  The form h.h - (tr h)^2 / 2 is the cosmological
+     term expanded about a nonsolution. It is not a graviton mass, and it has no ghost.  (A nonzero
+     clock and ruler profile is a different object: Carone arXiv:1911.13166 Sec. III.)
+  B4 (Weinberg). The one loop effective action of the auxiliary metric is a local functional, int
+     sqrt g (V0 + rho_vac - R/(16 pi G) + ...), so the no go theorem applies to it as to any metric.
+     The composite metric does not evade it.  An adjustment needs a variable of the state that the
+     action does not fix.  In this theory the only candidates are the regulator's grain and the
+     carrier mass, and both are fixed here.  Treating the grain as a variable of the state is route C.
 
-RESULT. Route B closes: V0 = -rho_vac is a tuning, not a unit. One
-byproduct: off the point the vacuum is de Sitter, with no graviton mass
-and no ghost.
+RESULT. Route B is excluded: V0 = -rho_vac would be a tuning, not a unit. One byproduct: off the
+point the vacuum is de Sitter, with no graviton mass and no ghost.
 
 Usage: python3 tests/probes/lambda_unit.py     (a second)
 """
@@ -67,9 +55,8 @@ M2, T0 = 1.0, 1e-2                     # carrier mass and regulator, physical un
 def i1_coordinate(c, m2=M2, t0=T0):
     """I1 = 2 C16 J(2,0,0) of the rescaled field on g = c delta, in coordinate units.
 
-    On g = c delta the operator is -d^2/c + m^2. With psi = sqrt(c) phi the
-    field has coordinate mass c m^2 and coordinate proper time cutoff t0/c.
-    <d phi d phi> = (1/c) <d psi d psi>.
+    On g = c delta the operator is -d^2/c + m^2. With psi = sqrt(c) phi the field has coordinate
+    mass c m^2 and coordinate proper time cutoff t0/c. <d phi d phi> = (1/c) <d psi d psi>.
     """
     J, _, _ = cp.proper_time(c * m2, t0 / c)
     return 2 * cp.C16 * float(J(2, 0, 0.0)) / c
@@ -135,7 +122,7 @@ def run(report=print):
     report(f"B3 off the point, induced q = 0 term + V0 sqrt g = (V0 + rho_vac) x second order of "
            f"sqrt det(1 + h) to {r3['second_order']:.1e}, with the tadpole "
            f"(V0 + rho_vac) tr h / 2: a cosmological term about a nonsolution, no graviton mass.")
-    report("RESULT: route B closes. V0 = -rho_vac is a tuning. Off it the vacuum is de Sitter, "
+    report("RESULT: route B is excluded. V0 = -rho_vac would be a tuning. Off it the vacuum is de Sitter, "
            "with no mass and no ghost. An adjustment needs a variable of the state: route C.")
     return out
 

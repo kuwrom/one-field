@@ -1,75 +1,61 @@
 """The common mode on the recursive web: gravity's strength as the kernel's fixed point.
 
-THE QUESTION. The web holds the ruler as a node, M_Pl_MeV: the anchor
-inversion at web depth four. It holds the venting ledger's rows at
-depth one. It holds the common mode's own coefficient G M_b^2 as the
-node common_mode (root.py, THE COMMON MODE). That node has base 0 and
-two edges at depth four: the relative channels' powers of the lepton
-circulant on its depth four rates (common_mode_count.py). On the
-searchlight's circulant these edges give the whole that
-boundary_whole.py assembles by hand. Register the node alone on the
-engine's web, in the engine's grammar, and solve with the kernel
-x <- b + W(x). What value does the node take? What does the web then
-give for gravity with no dimensional input?
+THE QUESTION. The web holds the ruler as a node, M_Pl_MeV: the anchor inversion at web depth four.
+It holds the venting ledger's rows at depth one. It holds the common mode's own coefficient G M_b^2
+as the node common_mode (root.py, THE COMMON MODE). That node has base 0 and two edges at depth four:
+the relative channels' powers of the lepton circulant on its depth four rates
+(common_mode_count.py). On the searchlight's circulant these edges give the whole that
+boundary_whole.py assembles by hand. Register the node alone on the engine's web, in the engine's grammar,
+and solve with the kernel x <- b + W(x). What value does the node take? What does the web
+then give for gravity with no dimensional input?
 
-PREMISES. P1 the engine's web after the full chain (root, masses,
-mixing, couplings, gravity). P2 the echo law: "The common mode record
-of what does not cancel locally is the coherent venting that IS
-gravity" (interference/root.py). P3 the vacuum is the empty field, so
-the common mode has no base of its own. P4 the forgetting: the first
-moment of the harmonic cancels, P v P = 0, and each relative channel
+PREMISES. P1 the engine's web after the full chain (root, masses, mixing, couplings, gravity). P2
+the echo law: "The common mode record of what does not cancel locally is the coherent venting that
+IS gravity" (interference/root.py). P3 the vacuum is the empty field, so the common mode has no base
+of its own. P4 the forgetting: the first moment of the harmonic cancels, P v P = 0, and each
+relative channel
 keeps the power |v_q|^2
 (interference/searchlight/protected_forgetting.py).
 
-THE NODES (registered for the run and removed after it; the engine's
-own common_mode is held and put back).
+THE NODES (registered for the run and removed after it; the engine's own common_mode is held and put back).
   common_mode     base 0, two edges at depth four with parent eq_loop,
-                  the powers of the relative channels q = 1 and q = 2
-                  of the lepton circulant, as the engine's node
+                  the powers of the relative channels q = 1 and q = 2 of the lepton circulant, as
+                  the engine's node
   alpha_G(e,e)    the exchange between two electrons through the
-                  common mode: common_mode x (m_e / M_Pl_MeV)^2, both
-                  rates read from the state
-  common_mode(5)  base 0, one edge at depth five whose parent is the
-                  formed tau ledger: the second moment of the lepton
-                  closure as the web solves it, echoes included
+                  common mode: common_mode x (m_e / M_Pl_MeV)^2, both rates read from the state
+  common_mode(5)  base 0, one edge at depth five whose parent is the formed tau ledger: the second
+                  moment of the lepton closure as the web solves it, echoes included
 
 STATEMENTS (the numbers below check each one).
 
   K1 (the fixed point). The kernel converges with
-     common_mode = 3 Q_l - 1 = 1 - 7.50 (alpha/2pi)^2. The node adds
-     nothing of its own. On the searchlight's circulant each relative
-     channel gives one half, the forgetting's powers.
-  K2 (gravity with no dimensional input). alpha_G(e,e) = 1.75171e-45,
-     a number fixed by the four integers alone. Moving the anchor m_e
-     by a part in a thousand moves M_Pl_MeV by the same fraction and
-     leaves alpha_G unchanged to 1e-12. The measured G m_e^2 / hbar c
-     is 1.75181e-45. The web's value is 54.6 ppm below it. This is the
-     anchor's test of G, in a form that does not depend on the anchor.
-  K3 (the node is a reading). One relative channel alone gives 1/2 on
-     the searchlight's circulant: the bridge's reading, with c = 2. A
-     base of its own (any amplitude of the empty field) adds to the
-     node one for one.
-  K4 (the web's own second moment). Read from the formed lepton
-     ledgers, the closure's second moment is 1 at depths one and two
-     and 1 - 1.0e-5 at depth four. The depth four backreaction is
-     proportional to each knot's own amplitude, so it does not cancel
-     in the moment. The engine's count is that moment. The formed
-     ledgers' other factors are common to the three rates and are not
-     records (gate U). So the depth five reading off the formed tau
-     ledger and the depth four count agree to 1e-15.
-  K5 (one reading). The engine's G and the formed closure's are one
-     number, 6.673936e-11, 54.6 ppm below the recommended value.
+     common_mode = 3 Q_l - 1 = 1 - 7.50 (alpha/2pi)^2. The node adds nothing of its own. On the
+     searchlight's circulant each relative channel gives one half, the forgetting's powers.
+  K2 (gravity with no dimensional input). alpha_G(e,e) = 1.75171e-45, a number fixed by the four
+     integers alone. Moving the anchor m_e by a part in a thousand moves M_Pl_MeV by the same
+     fraction and leaves alpha_G unchanged to 1e-12. The measured G m_e^2 / hbar c is 1.75181e-45.
+     The web's value is 54.6 ppm below it. This is the anchor's test of G, in a form that does not
+     depend on the anchor.
+  K3 (the node is a reading). One relative channel alone gives 1/2 on the searchlight's circulant:
+     the bridge's reading, with c = 2. A base of its own (any amplitude of the empty field) adds to
+     the node one for one.
+  K4 (the web's own second moment). Read from the formed lepton ledgers, the closure's second moment
+     is 1 at depths one and two and 1 - 1.0e-5 at depth four. The depth four backreaction is
+     proportional to each knot's own amplitude, so it does not cancel in the moment. The engine's
+     count is that moment. The formed ledgers' other factors are common to the three rates and are
+     not records (gate U). So the depth five reading off the formed tau ledger and the depth four
+     count agree to 1e-15.
+  K5 (one reading). The engine's G and the formed closure's are one number, 6.673936e-11, 54.6 ppm
+     below the recommended value.
 
-RESULT. On the engine's web the common mode is a node with no base and
-two edges: the relative powers of the lepton circulant at depth four.
-The kernel returns 3 Q_l - 1 = 1 - 7.50 (alpha/2pi)^2, the formed
-closure's own second moment. Gravity's strength between two electrons
-is a pure number of the web, 54.6 ppm below the measured one.
+RESULT. On the engine's web the common mode is a node with no base and two edges: the relative
+powers of the lepton circulant at depth four. The kernel returns 3 Q_l - 1 = 1 - 7.50 (alpha/2pi)^2,
+the formed closure's own second moment. Gravity's strength between two electrons is a pure number of
+the web, 54.6 ppm below the measured one.
 
-Scope: the edges on the searchlight's circulant are the forgetting's
-identity. The count is that of common_mode_count.py. That the node
-is G M_b^2 is the identification of T8. No exchange at the boundary is
-computed.
+Scope: the edges on the searchlight's circulant are the forgetting's identity. The count is that of common_mode_count.py.
+That the node is G M_b^2 is the boundary identification (boundary_whole.py).
+No exchange at the boundary is computed.
 
 Usage: python3 tests/probes/common_mode_web.py     (about 20 s, runs the chain)
 """
@@ -98,9 +84,9 @@ def _chain():
     with contextlib.redirect_stdout(io.StringIO()):
         R = r.derive()
         m = masses.derive(R)
-        mx = mixing.derive(R, m)
+        mixing.derive(R, m)
         c = couplings.derive(R, m)
-        gravity.derive(R, m, mx, c)
+        gravity.derive(R, m, c)
 
 
 def channel_powers(v):

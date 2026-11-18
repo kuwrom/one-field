@@ -3,18 +3,15 @@
 THE QUESTION. The carrier written without a background metric is the
 theory of the determinant density sqrt|det h| / U (composite_metric.py
 C1). That density is GL(4) covariant, so a constant saddle
-h_vac = diag(sigma_0, ..., sigma_3) of any sign pattern solves the same
-gap equation as any other: the form does not know a signature. The
-signature is read off the saddle. This probe computes which saddle
-carries a carrier that persists, and what the positive norm vacuum of
-that carrier puts into the bilinear.
+h_vac = diag(sigma_0, ..., sigma_3) of any sign pattern solves the same gap equation as any other:
+the form does not know a signature. The signature is read off the saddle. This probe computes which
+saddle carries a carrier that persists, and what the positive norm vacuum of that carrier puts into
+the bilinear.
 
-PREMISES. P1 the determinant form with U > 0 (composite_metric.py). P2
-the fluctuation bilinear s = sum_a (d conj(phi_a) d phi_a + c.c.) of the
-carrier about the saddle, to first order in s. P3 for S4 the free
-complex field of mass m in its Fock vacuum, with a regulator that is
-positive mode by mode but picks a frame, against the covariant
-proper time weight of composite_pole.py.
+PREMISES. P1 the determinant form with U > 0 (composite_metric.py). P2 the fluctuation bilinear s =
+sum_a (d conj(phi_a) d phi_a + c.c.) of the carrier about the saddle, to first order in s. P3 for S4
+the free complex field of mass m in its Fock vacuum, with a regulator that is positive mode by mode
+but picks a frame, against the covariant proper time weight of composite_pole.py.
 
 STATEMENTS (the numbers below check each one).
 
@@ -22,56 +19,51 @@ STATEMENTS (the numbers below check each one).
      s, sqrt|det(h_vac + s)| / U = sqrt|det h_vac| / U x [1 + (1/2)
      tr(h_vac^-1 s)] - (sqrt|det h_vac| / U^2) dU: the kinetic form is
      (sqrt|det h_vac| / U) sum_mu (1/sigma_mu) |d_mu phi|^2 and the
-     potential enters with a minus sign. Checked by finite differences
-     on all 16 sign patterns.
-  S2 (energy positivity picks the signature). With x^tau as the
-     evolution parameter the canonical Hamiltonian density of S1 is
-     bounded below iff sigma_tau > 0 > sigma_mu for every mu != tau
-     (the inverse saddle has the signs of the saddle). Of the 64
-     (pattern, tau) cases exactly 4 pass: the Lorentzian patterns with
-     tau on the odd sign. In relativistic_carrier.py this is K > 0 and
-     C > 0, the one place a sign is fixed, and it is fixed by the
-     carrier having a ground state. U -> -U would flip every sign at
-     once, so the overall sign is the potential's.
-  S3 (well posedness, Hadamard). On the Euclidean and ultrahyperbolic
-     saddles, and on a Lorentzian saddle evolved along one of its
-     majority directions, the linear modes exp(i k.x) have growth rates
+     potential enters with a minus sign. Checked by finite differences on all 16 sign patterns.
+  S2 (energy positivity picks the signature). With x^tau as the evolution parameter the canonical
+     Hamiltonian density of S1 is bounded below iff sigma_tau > 0 > sigma_mu for every mu != tau
+     (the inverse saddle has the signs of the saddle). Of the 64 (pattern, tau) cases exactly 4 pass:
+     the Lorentzian patterns with tau on the odd sign. In relativistic_carrier.py this is K >
+     0 and C > 0, the one place a sign is fixed, and it is fixed by the carrier having a ground state.
+     U -> -U would flip every sign at once, so the overall sign is the potential's.
+  S3 (well posedness, Hadamard). On the Euclidean and ultrahyperbolic saddles, and on a Lorentzian
+     saddle evolved along one of its majority directions, the linear modes exp(i k.x) have growth rates
      unbounded in |k|: max Im omega over |k| <= K grows like K (at
-     K = 2, 10, 100 it is about 1.7, 9.9, 99.9 in units of m), and no
-     initial data fix a past.  The Lorentzian saddle of the opposite
-     overall sign, evolved along its odd direction, is hyperbolic and
-     well posed. Its growth is sqrt(m^2 - k^2), bounded by m, in a
+     K = 2, 10, 100 it is about 1.7, 9.9, 99.9 in units of m), and no initial data fix a past.  The
+     Lorentzian saddle of the opposite overall sign, evolved along its odd direction, is hyperbolic
+     and well posed. Its growth is sqrt(m^2 - k^2), bounded by m, in a
      tachyonic band |k| < m. S2 rejects it because the carrier has no
-     ground state there.  So the type of the equation selects the Lorentzian
-     signature (only a hyperbolic equation carries a record of its
-     past), and the ground state selects its orientation.  On the
-     passing saddle Im omega = 0 for every k. A clock, exp(-i Omega t) f(r) with Omega < m, needs the
-     hyperbolic dispersion, so the lump of lump_in_empty_field.py lives
-     on that saddle alone.
+     ground state there.  So the type of the equation fixes the Lorentzian signature (only a
+     hyperbolic equation carries a record of its past), and the ground state fixes its orientation.
+     On the passing saddle Im omega = 0 for every k. A clock, exp(-i Omega t) f(r) with Omega < m,
+     needs the hyperbolic dispersion, so the lump of lump_in_empty_field.py lives on that saddle alone.
   S4 (what the positive norm vacuum puts into the bilinear). With a
      frame fixed positive regulator f(|k|/Lambda) the Fock vacuum gives
-     <d_mu conj(phi) d_nu phi> = diag(A, B, B, B), both positive. Split
-     into the trace part and the traceless frame part,
+     <d_mu conj(phi) d_nu phi> = diag(A, B, B, B), both positive. Split into the trace part and the
+     traceless frame part,
          h = C eta + D (u u - eta/4),  eta = diag(+,-,-,-), u = (1,0,0,0):
      C = (A - 3B)/2 = m^2 <|phi|^2> / 2 by the virial identity
      omega^2 - k^2 = m^2 mode by mode. C is positive, two powers of
      Lambda below D (it carries the m^2 Lambda^2 of <|phi|^2>, not
-     Lambda^4), and has the orientation that passes S2. D grows as
-     Lambda^4 and belongs to the frame. D gives a
-     cutoff vacuum energy the equation of state p = rho/3. Under the
-     covariant proper time weight the frame part is absent by
-     construction. The Euclidean value (I1/4) delta of composite_pole.py
+     Lambda^4), and has the orientation that passes S2. D grows as Lambda^4 and belongs to the frame.
+     D gives a
+     cutoff vacuum energy the equation of state p = rho/3. Under the covariant proper time weight
+     the frame part is absent by construction. The Euclidean value (I1/4) delta of composite_pole.py
      K2 splits as contact minus field:
      I1 = [exp(-m^2 t0)/t0^2 - m^2 t0 E2(m^2 t0)/t0] / (16 pi^2). The
      field part -m^2 <phi^2>_E continues to +m^2 <|phi|^2> eta, the
-     same tensor as the frame computation's C eta. So the saddle's
-     signature and orientation are the carrier's own. The vacuum term
-     tuning of K2 absorbs the contact part.
-  S5 (one cone). On the passing saddle h_vac = diag(a_0, -a_1, -a_1,
-     -a_1) the characteristic cone of S1's kinetic form is c^2 = C/K =
-     a_0/a_1, the cone of g = h/U, independent of U and of the overall
-     scale: the composite metric's cone is the carrier's cone of gate C
-     (one_cone.py, relativistic_carrier.py).
+     same tensor as the frame computation's C eta. So the saddle's signature and orientation are the
+     carrier's own. The vacuum term tuning of K2 absorbs the contact part.
+  S5 (one cone). On the passing saddle h_vac = diag(a_0, -a_1, -a_1, -a_1) the characteristic cone
+     of S1's kinetic form is c^2 = C/K = a_0/a_1, the cone of g = h/U, independent of U and of the
+     overall scale: the composite metric's cone is the carrier's cone of gate C (one_cone.py, relativistic_carrier.py).
+
+RESULT. Of the 64 (pattern, tau) cases, exactly 4 have a Hamiltonian bounded below: the (1,3)
+saddles with tau on the odd sign, where Im omega = 0 at every sampled k. Every other case grows
+without bound in
+|k| or has no ground state. On the passing saddle the positive norm
+vacuum fills the trace part of the bilinear with C eta, C > 0, and the kinetic cone is the cone of g
+= h/U (c^2 = 4 at both checked points).
 
 Usage: python3 tests/probes/signature_of_the_saddle.py     (a few seconds)
 """

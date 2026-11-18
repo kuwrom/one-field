@@ -5,9 +5,8 @@ What is frozen: across the full product of the G-path menus
 frame_coefficients.py F2):
   * G alone closes many lanes;
   * G_F and m_mu fix C_EFF, c2, w4 and w16 without G;
-  * exactly one lane closes on G, G_F and m_mu together: the canonical
-    one.  The next lane that closes on G_F and m_mu misses G by
-    988 sigma.
+  * exactly one lane closes on G, G_F and m_mu together: the canonical one.  The next lane that
+    closes on G_F and m_mu misses G by 988 sigma.
 """
 
 import os

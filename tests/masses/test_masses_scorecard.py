@@ -6,7 +6,7 @@ from fractions import Fraction
 import numpy as np
 import pytest
 
-from root import PDG_MASSES
+from root import PDG_MASSES, PDG_MASS_SIGMA
 
 
 def err_pct(predicted: float, expected: float) -> float:
@@ -25,7 +25,7 @@ FROZEN_MASSES_MEV = {
     'm_tau': 1776.9092814,
     'm_u': 2.157551125,
     'm_d': 4.712545879,
-    'm_s': 93.8395306,           # depth-2 bridge value
+    'm_s': 93.8395306,           # depth 2 bridge value
     'm_c': 1273.770419,
     'm_b': 4193.80675,
     'm_t': 172508.2761,
@@ -102,8 +102,8 @@ def test_strange_koide_is_649_972(res):
 
 
 def test_albert_bridge_factor_is_32_over_27():
-    """bridge^2 = Q_0^2 * d_10^3 / d_11 = (4/9)(8/3) = 32/27 is the ledger
-    base. The shipped value carries the 73/72 echo: 292/243."""
+    """bridge^2 = Q_0^2 * d_10^3 / d_11 = (4/9)(8/3) = 32/27 is the ledger base. The shipped value
+    carries the 73/72 echo: 292/243."""
     import root
     assert float(root.Q0**2 * root.charge_trace) == 32 / 27
     assert root.WEB.state["bridge_sq"] == pytest.approx(292 / 243, rel=1e-12)
@@ -162,9 +162,19 @@ def test_tau_mass_prediction_band(res):
 #  or a regression (fix it).
 # ═══════════════════════════════════════════════════════════════════════
 
+def test_mass_pulls(res):
+    """The pull of each mass reading against PDG 2024, in standard deviations (the 90% bands of u, d, s, c,
+    b read as 1.645 sigma).  The bottom quark sits outside its band."""
+    frozen = {'mu': +0.12, 'tau': -0.23, 'u': -0.06, 'd': +0.29,
+              's': +0.70, 'c': +0.28, 'b': +2.54, 't': -0.21}
+    for name, pull in frozen.items():
+        got = (res["m"]["m_" + name] - PDG_MASSES[name]) / PDG_MASS_SIGMA[name]
+        assert got == pytest.approx(pull, abs=0.01), name
+
+
 def test_mass_coordinate_invariants(res):
-    """Scheme invariant light quark ratios. These predictions need no
-    choice of mass coordinate, because QCD running cancels."""
+    """Scheme invariant light quark ratios. These predictions need no choice of mass coordinate,
+    because QCD running cancels."""
     ms = res["m"]
     assert abs(ms["mu_over_md"] - 38.0 / 83.0) < 1e-12   # exact
     assert abs(ms["ms_over_mud"] - 27.3183) < 1e-3
@@ -178,8 +188,8 @@ def test_frozen_mass_table(res, key, val):
 
 
 def test_np_splitting_qcd_part(res):
-    """m_d - m_u = 5 m_e exactly. This is compared with the lattice QCD
-    part of m_n - m_p (BMW, Science 347:1452 (2015): 2.52 +/- 0.23 MeV)."""
+    """m_d - m_u = 5 m_e exactly. This is compared with the lattice QCD part of m_n - m_p (BMW, Science
+    347:1452 (2015): 2.52 +/- 0.23 MeV)."""
     m = res["m"]
     dmq = m["m_d"] - m["m_u"]
     assert abs(dmq / (5.0 * m["m_e"]) - 1.0) < 1e-12
@@ -188,8 +198,8 @@ def test_np_splitting_qcd_part(res):
 
 
 def test_fundamental_pair_channel_ordering():
-    """3 x 3 = 3bar + 6 is forced, and the antisymmetric 3bar, the
-    channel the B/A map reads, carries the lower weight:
+    """3 x 3 = 3bar + 6 is forced, and the antisymmetric 3bar, the channel the B/A map reads, carries
+    the lower weight:
     h(3bar) = 2/9 < h(6) = 5/9."""
     import mixing as _mx
     w = _mx._compute_wzw()
@@ -207,9 +217,8 @@ def test_fundamental_pair_channel_ordering():
 
 
 def test_depth4_response_weights():
-    """The depth-3 e<->q carrier, read through each node's own channel,
-    gives two weights: action -> charge_trace * C2(26) = 16 and
-    amplitude -> W(fund) * dim J3(O) = 27/2. The Albert lift is unital,
+    """The depth 3 e<->q carrier, read through each node's own channel, gives two weights: action ->
+    charge_trace * C2(26) = 16 and amplitude -> W(fund) * dim J3(O) = 27/2. The Albert lift is unital,
     so the junction normalization is one and no third weight enters."""
     import root
 
@@ -218,8 +227,7 @@ def test_depth4_response_weights():
 
 
 def test_confinement_scale_is_the_constituent_scale():
-    """Lambda_conf = C_EFF M_Pl exp(-S_lepton) = 314.2 MeV, the
-    constituent quark scale to ~1%."""
+    """Lambda_conf = C_EFF M_Pl exp(-S_lepton) = 314.2 MeV, the constituent quark scale to ~1%."""
     import root
 
     lam_conf = root.C_EFF * root.M_Pl_GeV * math.exp(-root.S_lepton)

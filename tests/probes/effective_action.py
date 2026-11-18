@@ -1,15 +1,12 @@
 """
-effective_action.py: the texture stabilizing term, derived
-(the topological protection derivation, branch (i), closed
-constructively).
+The texture stabilizing term, derived
+(the topological protection derivation, closed constructively).
 
-SCOPE. knot_charge.py measured that the Z3-NLS substrate on its own
-does not protect pi_3 winding. Textures undergo Derrick collapse and
-unwind through codim-4 amplitude node events.  DP #4 requires the confined
-sector's effective action to contain a texture stabilizing term
-(Skyrme quartic or equivalent), or the chain breaks.  This probe
-exhibits that term CONSTRUCTIVELY, from the repo's own energy
-functional, with every step executable.
+SCOPE. knot_charge.py measured that the Z3-NLS substrate on its own does not protect pi_3 winding.
+Textures undergo Derrick collapse and unwind through codim-4 amplitude node events.  The knot chain
+needs the confined sector's effective action to contain a texture stabilizing term (Skyrme quartic
+or equivalent), or the chain breaks.  This probe exhibits that term CONSTRUCTIVELY, from the repo's
+own energy functional, with every step executable.
 
 THE CONSTRUCTION (three exact steps, each verified below):
 
@@ -19,70 +16,55 @@ THE CONSTRUCTION (three exact steps, each verified below):
          |grad phi|^2 = (grad sqrt(rho))^2
                         + rho [ (1/4)(grad n)^2 + v^2 ],
      with n = zeta^dag sigma zeta the CP^1 director and
-     v_i = -i zeta^dag d_i zeta the relative supercurrent.  Verified
-     pointwise on the repo's texture, error -> 0 with resolution.
+     v_i = -i zeta^dag d_i zeta the relative supercurrent.  Verified pointwise on the repo's texture,
+     error -> 0 with resolution.
 
   2. MERMIN HO.  The current's curl is SLAVED to the topology:
          (curl v)_ij = (1/2) n . (d_i n x d_j n).
-     Verified pointwise (factor +1/2, converging with resolution).
-     A texture cannot exist without circulating current.
+     Verified pointwise (factor +1/2, converging with resolution). A texture cannot exist without
+     circulating current.
 
-  3. INDUCED QUARTIC.  In the saturated regime the charged sector is
-     GAPPED (measured: omega_gap = 1.178 = 0.27 mu, the ring down
-     tower of knot_spectrum.py. At Gaussian order the classical
-     linear response IS the quantum quasiparticle spectrum).
-     Eliminating the gapped current at fixed Mermin-Ho curl gives the
-     screened response energy, whose local limit (R > 1/m) is the
+  3. INDUCED QUARTIC.  In the saturated regime the charged sector is GAPPED (measured: omega_gap =
+     1.178 = 0.27 mu, the ring down tower of knot_spectrum.py. At Gaussian order the classical
+     linear response IS the quantum quasiparticle spectrum). Eliminating the gapped current at fixed
+     Mermin-Ho curl gives the screened response energy, whose local limit (R > 1/m) is the
      Faddeev-Skyrme quartic:
          E_top = [rho/(8 m^2)] * INT F_ij^2,
          F_ij = n . (d_i n x d_j n).
      Derrick balance for the fixed norm director then reads
          E(R) = (rho/8) I2 R + [rho/(8 m^2)] I4 / R,
-     with I2, I4 the profile integrals of the unit hedgehog (computed
-     below by quadrature): a MINIMUM at R* = sqrt(I4/I2)/m.  Here m
-     is the SCREENING WAVENUMBER of the eliminated mode, in units of
-     inverse length, since E_top must carry the units of E_grad.  The
-     measured gap omega_gap = 1.178 (knot_spectrum.py) is a frequency.
-     Converting it to a wavenumber needs the eliminated mode's
-     dispersion inside the knot.  The BdG relative mode of the
-     symmetric vacuum has a modulational band, not a static pole, so
-     two conversions bracket the dispersion: the Schrodinger static
-     pole kappa^2 = 2 omega_gap, and the acoustic one
-     kappa = omega_gap/c_s.  Measured numbers: I4/I2 = 1.98, and
-     R* kappa = sqrt(I4/I2) = 1.41 > 1 identically, so the local limit
-     is self-consistent at its own minimum for any kappa. R* lies
-     between 1.9 and 5.3 healing lengths across the bracket. The
-     stabilized texture is therefore a few healing lengths wide. Its
-     exact width within that bracket is set by the eliminated mode's
+     with I2, I4 the profile integrals of the unit hedgehog (computed below by quadrature): a
+     MINIMUM at R* = sqrt(I4/I2)/m.  Here m is the SCREENING WAVENUMBER of the eliminated mode, in
+     units of inverse length, since E_top must carry the units of E_grad.  The measured gap
+     omega_gap = 1.178 (knot_spectrum.py) is a frequency. Converting it to a wavenumber needs the
+     eliminated mode's dispersion inside the knot.  The BdG relative mode of the symmetric vacuum
+     has a modulational band, not a static pole, so two conversions bracket the dispersion: the
+     Schrodinger static pole kappa^2 = 2 omega_gap, and the acoustic one
+     kappa = omega_gap/c_s.  Measured numbers: I4/I2 = 1.98, and R* kappa = sqrt(I4/I2) = 1.41 > 1 identically,
+     so the local limit is self-consistent at its own minimum for any kappa. R* lies
+     between 1.9 and 5.3 healing lengths across the bracket. The stabilized texture is therefore a
+     few healing lengths wide. Its exact width within that bracket is set by the eliminated mode's
      dispersion inside the knot.
 
-WHAT THIS CLOSES AND THE PREMISE IT RESTS ON.  Branch (i) of the
-topological protection derivation is closed. The effective action of
-the FIXED NORM sector contains the stabilizing term, with a derived
-coefficient and a self-consistent scale. The substrate field on its
-own escapes this term in exactly the way measured. The amplitude is
-classically soft, and node events (amplitude through zero) leave the
-fixed norm manifold. That is the only channel the quartic cannot see.
-Protection therefore rests on a single premise: the amplitude/node
-channel is suppressed in the saturated quantum regime.  At Gaussian
-order it is (the measured gap). Beyond Gaussian order a node event is
-a finite action excursion, suppressed as exp(-c rho xi^3). The
-diluteness parameter rho xi^3 is a substrate depth parameter that the
-web does not fix.  That premise is the confined phase entry test
-(confined_phase.py), sharpened to one quantitative condition.
+WHAT THIS CLOSES AND THE PREMISE IT RESTS ON.  Branch (i) of the topological protection derivation
+is closed. The effective action of the FIXED NORM sector contains the stabilizing term, with a
+derived coefficient and a self-consistent scale. The substrate field on its own escapes this term in
+exactly the way measured. The amplitude is classically soft, and node events (amplitude through zero)
+leave the fixed norm manifold. That is the only channel the quartic cannot see. Protection
+therefore reads one condition: the amplitude/node channel is suppressed in the saturated quantum regime.
+At Gaussian order it is (the measured gap). Beyond Gaussian order a node event is a finite
+action excursion, suppressed as exp(-c rho xi^3). The diluteness parameter rho xi^3 is a substrate
+depth parameter that the web does not fix.  That condition is the confined phase entry test (confined_phase.py),
+sharpened to one quantitative condition.
 
-Corroboration: Babaev-Faddeev-Niemi (PRB 65, 100512, 2002) derive
-the same induced Faddeev-Skyrme term for two component condensates.
-The follow up literature's finding that full GP knots still shrink
-through amplitude excursions is exactly our measured mechanism.
+Corroboration: Babaev-Faddeev-Niemi (PRB 65, 100512, 2002) derive the same induced Faddeev-Skyrme
+term for two component condensates. The follow up literature's finding that full GP knots still
+shrink through amplitude excursions is exactly our measured mechanism.
 
-SIGN.  This probe runs the gas sign g0 > 0 over a held uniform
-background (tests/substrate/nls_soliton.py, THE SIGN).  The committed
-self-bound sign holds the clock lump, which carries no pi_3 texture
-(knot_in_lump.py). For that sign the closure is the spinning lump
-(spinning_lump.py).
+SCOPE.  The gas sign g0 > 0 over a held uniform background
+(tests/substrate/nls_soliton.py, THE SIGN).  On the committed sign the particle is the spinning lump (spinning_lump.py).
 
-Usage: python3 effective_action.py     (static, fast. No PDE)
+Usage: python3 tests/probes/effective_action.py     (static, fast. No PDE)
 """
 
 import os
@@ -149,8 +131,8 @@ def split_error(N, L=24.0, size=2.5):
 
 
 def profile_integrals(N=64, L=14.0):
-    """I2 = INT (grad n)^2, I4 = INT sum_{i<j} F_ij^2 for the unit
-    hedgehog director (size = 1), by grid quadrature."""
+    """I2 = INT (grad n)^2, I4 = INT sum_{i<j} F_ij^2 for the unit hedgehog director (size = 1), by
+    grid quadrature."""
     psi, dx, R, _ = texture_state(N, L, amp=0.7, size=1.0)
     _, _, _, n = _director(psi)
     g = lambda A, ax: np.gradient(A, dx, axis=ax)
@@ -220,7 +202,7 @@ def run(report=print):
     report("  The one channel it cannot see is the amplitude node")
     report("  (exit from the fixed norm manifold), which is the")
     report("  measured unwinding mechanism.  Protection therefore")
-    report("  rests on a single premise: the node channel is gapped")
+    report("  reads one condition: the node channel is gapped")
     report("  in the saturated quantum regime (Gaussian order:")
     report("  measured. Beyond: exp(-c rho xi^3) suppression).")
     report("  That premise IS the confined phase entry test, sharpened.")

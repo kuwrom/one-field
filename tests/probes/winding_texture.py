@@ -2,9 +2,8 @@
 winding_texture.py (statistics): the explicit 3D knot and
 its topological charge, computed.
 
-THE CONSTRUCTION: the confined child is SU(3). 3D textures are
-classified by pi_3(SU(3)) = Z.  Build the explicit unit hedgehog
-(SU(2) hedgehog embedded in the upper left block of SU(3)):
+THE CONSTRUCTION: the confined child is SU(3). 3D textures are classified by pi_3(SU(3)) = Z.  Build
+the explicit unit hedgehog (SU(2) hedgehog embedded in the upper left block of SU(3)):
 
     U(x) = exp(i f(r) x_hat . sigma),  f(0) = pi, f(inf) = 0,
 
@@ -13,33 +12,27 @@ and compute its winding number by the standard integral
     B = (1/24 pi^2) INT eps_{ijk} Tr[(U+ dU_i)(U+ dU_j)(U+ dU_k)].
 
 RESULT: B = 1 numerically.  This is the knot as a genuine
-topological object. In 1D it cannot be protected, because the
-windings mix there.  In 3D the charge is protected for maps of
-fixed nonvanishing norm. The substrate's relative spinor is a
-LINEAR C^2 field, not such a map, and does not protect it.
-Measured: tests/probes/knot_charge.py (ballistic Derrick collapse,
-unwinding through codim-4 amplitude node events).  Protection is a
-property claimed of the confined phase (the topological protection
-derivation: effective_action.py, knot_charge.py, knot_spectrum.py).
+topological object. In 1D it cannot be protected, because the windings mix there.  In 3D the charge
+is protected for maps of fixed nonvanishing norm. The substrate's relative spinor is a LINEAR C^2 field,
+not such a map, and does not protect it.
+Measured: tests/probes/knot_charge.py (ballistic Derrick collapse, unwinding through codim-4
+amplitude node events).  Protection is a property claimed of the confined phase (the topological
+protection derivation: effective_action.py, knot_charge.py, knot_spectrum.py).
 
-THE STATISTICS STEP (Witten 1983, conditional on the topological
-protection derivation).  The step has two parts. The WZ term's LEVEL
-is derived by counting the three Dirac species ('t Hooft anomaly
-matching, tests/probes/bookkeeping.py). Its PRESENCE is forced by the
-same matching GIVEN the confined phase: the anomaly must be
-reproduced in the IR, and the WZ term is the unique local functional
-that does it. The citation is corroborating, not a derivation.  With the level-3 WZ term, a B = 1 texture acquires
-exchange phase e^{i pi k B} = e^{3 pi i} = -1: FERMION.  What is
-computed here: the texture EXISTS and carries unit charge.  The
-single open premise is the confined phase itself
-(the confined phase entry test, confined_phase.py).
+THE STATISTICS STEP (Witten 1983, conditional on the topological protection derivation).  The step
+has two parts. The WZ term's LEVEL is derived by counting the three Dirac species ('t Hooft anomaly matching, tests/probes/bookkeeping.py).
+Its PRESENCE is forced by the same matching GIVEN the
+confined phase: the anomaly must be
+reproduced in the IR, and the WZ term is the unique local functional that does it.  With the level-3
+WZ term, a B = 1 texture acquires exchange phase e^{i pi k B} = e^{3 pi i} = -1: FERMION.  What is
+computed here: the texture EXISTS and carries unit charge.  It rests on the confined phase (the
+confined phase entry test,
+confined_phase.py).
 
-SIGN.  The hedgehog profile here is the static texture of the gas sign
-probes (tests/substrate/substrate3d.py).  The committed self-bound sign
-holds the clock lump, which carries no pi_3 texture (knot_in_lump.py).
-Its closure is the spinning lump (spinning_lump.py).
+SCOPE.  The static hedgehog of the gas sign probes
+(tests/substrate/substrate3d.py).  On the committed sign the particle is the spinning lump (spinning_lump.py).
 
-Usage: python3 winding_texture.py   (~15 s)
+Usage: python3 tests/probes/winding_texture.py   (~15 s)
 """
 
 import numpy as np

@@ -1,58 +1,46 @@
 """
-bell.py: the Bell test, read correctly.
+The Bell test, read relationally.
 
-Bell's theorem bounds LOCAL REALIST theories at CHSH S <= 2: theories
-where each wing's outcome is a +/-1 fact assigned locally (a local
-beable), given the shared history lambda and the setting.  Nature
-violates the bound (Aspect 1982. Loophole free: Hensen, Giustina,
-Shalm 2015, with S = 2.42 in the Hensen CHSH run and CH/Eberhard
-violations in the other two), consistent with the quantum maximum
-S = 2*sqrt(2) (Tsirelson).
+Bell's theorem bounds LOCAL REALIST theories at CHSH S <= 2: theories where each wing's outcome is a
++/-1 fact assigned locally (a local beable), given the shared history lambda and the setting.
+Nature violates the bound (Aspect 1982. Loophole free: Hensen, Giustina, Shalm 2015, with S = 2.42
+in the Hensen CHSH run and CH/Eberhard violations in the other two), consistent with the quantum
+maximum S = 2*sqrt(2) (Tsirelson).
 
-The framework is LOCAL and NON REALIST.  The assumption it rejects is
-the absolute outcome, not locality (records are primitive,
-interference/__init__.py). The value +/-1 is not a property that a
-knot HAS. It is a property of a COMPLETED COMPARISON of records. A
-closure between a knot and a detector writes a record. The correlation
-is a fact of the JOINT ledger. It becomes a fact when the records of
-the two wings merge through ordinary local channels.  (Standard QM already carries no noncontextual
-value assignments: Kochen-Specker.)  The substrate dynamics stays perfectly
-local. Bell forbids local outcome assignment, not local dynamics.
+The framework is LOCAL and NON REALIST.  The assumption it rejects is the absolute outcome, not
+locality (records are primitive,
+interference/__init__.py). The value +/-1 is not a property that a knot HAS. It is a property of a
+COMPLETED COMPARISON of records. A closure between a knot and a detector writes a record. The
+correlation is a fact of the JOINT ledger. It becomes a fact when the records of the two wings merge
+through ordinary local channels.  (Standard QM already carries no noncontextual value assignments:
+Kochen-Specker.)  The substrate dynamics stays perfectly local. Bell forbids local outcome assignment,
+not local dynamics.
 
-There is no loophole and no tension. Once the realism premise is
-rejected, Bell's bound does not apply, and the violation is permitted.
-Emergent QM is exactly linear (linearity from closure, octonions.py),
-so the framework inherits the full quantum predictions: S = 2*sqrt(2)
-exactly, never more.
+Once the realism premise is rejected, Bell's bound does not apply, and the violation is permitted.
+Emergent QM is exactly linear (linearity from closure, octonions.py), so the framework inherits the
+full quantum predictions: S = 2*sqrt(2) exactly, never more.
 
 THE TWO READINGS, computed below:
 
-  LOCAL REALIST (substrate configuration as state, outcomes locally
-    assigned +/-1): S <= 2, verified numerically and by the +/-2
-    identity.  Contradicted by loophole free data. This is not the
+  LOCAL REALIST (substrate configuration as state, outcomes locally assigned +/-1): S <= 2, verified
+    numerically and by the +/-2 identity.  Contradicted by loophole free data. This is not the
     framework's reading.
 
-  LOCAL NON REALIST (ledger as state): records of two knots born from
-    ONE closure form a single composite record that never factorizes
-    into spatial parts. The object that determines the outcome is the
-    shared record, and it is not a field over space.  S = 2*sqrt(2).
+  LOCAL NON REALIST (ledger as state): records of two knots born from ONE closure form a single
+    composite record that never factorizes into spatial parts. The object that determines the
+    outcome is the shared record, and it is not a field over space.  S = 2*sqrt(2).
 
-The framework's own documents already contain the ingredients of the
-nonrealist reading: "the emergent state is the LEDGER, not the displacement"
+The nonrealist reading is the framework's own: "the emergent state is the LEDGER, not the displacement"
 (octonions.py). The Born rule gives |amplitude|^2 because PvP = 0
-erases the linear entries and keeps the second moments (per mode
-E[v^2] = 1/2, total Pv^2P = P).
+erases the linear entries and keeps the second moments (per mode E[v^2] = 1/2, total Pv^2P = P).
 
 STRUCTURAL, zero parameters:
-  1. CHSH at EXACTLY the Tsirelson bound, at every distance, for
-     every knot species.  Any confirmed S > 2*sqrt(2) kills the
-     framework (as it would kill QM). Any confirmed subquantum cap
-     for ideal singlets also kills it: the ledger algebra has no
-     attenuation mechanism.
-  2. The derivation that promotes the Born conjecture to a theorem:
-     obtain E(a,b) = -a.b from two knots born of one closure plus
-     protected forgetting (closed records from knot detector
-     closure, Born weights from Pv^2P).
+  1. CHSH at EXACTLY the Tsirelson bound, at every distance, for every knot species.  Any confirmed
+     S > 2*sqrt(2) kills the framework (as it would kill QM). Any confirmed subquantum cap for ideal
+     singlets also kills it: the ledger algebra has no attenuation mechanism.
+  2. Born weights, a registered target:
+     obtain E(a,b) = -a.b from two knots born of one closure plus protected forgetting (closed
+     records from knot detector closure, Born weights from Pv^2P).
 
 This module computes both readings.
 """
@@ -70,8 +58,8 @@ import _bootstrap  # noqa: E402,F401
 def chsh_local_bound(n_strategies=20000, n_lambda=400, seed=5):
     """Numerically confirm S <= 2 for local response functions.
 
-    A(a, lam), B(b, lam) in {-1, +1}, arbitrary. lam shared.  The
-    per lambda CHSH combination A(a)B(b) + A(a)B(b') + A(a')B(b)
+    A(a, lam), B(b, lam) in {-1, +1}, arbitrary. lam shared.  The per lambda CHSH combination
+    A(a)B(b) + A(a)B(b') + A(a')B(b)
     - A(a')B(b') = A(a)[B(b)+B(b')] + A(a')[B(b)-B(b')] = +/-2
     identically, so no strategy and no lambda distribution exceeds 2.
     """

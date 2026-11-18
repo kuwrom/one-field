@@ -1,68 +1,54 @@
 """
-conversion_rigidity.py: terminus purity follows from label rigidity.
+Terminus purity follows from label rigidity.
 Excluding mixed words needs no 6j symbol.
 
-SCOPE.  The conversion lemma excludes mixed terminus words from
-bases. Its irrationality witness (each switch inserts one
+SCOPE.  The conversion lemma excludes mixed terminus words from bases. Its irrationality witness
+(each switch inserts one
 |C_3bar| = sqrt(2), so odd switch words carry an irrational factor)
-covers odd parity only.  Even switch orderings inside the f2a2
-class (faaf, affa) carry sqrt(2)^2 = 2, rational. Label rigidity
-excludes them.
+covers odd parity only.  Even switch orderings inside the f2a2 class (faaf, affa) carry sqrt(2)^2 = 2, rational.
+Label rigidity excludes them.
 
-MECHANISM.  No 6j evaluation is needed.  In the standard formalism
-for exactly this situation, topological defect and boundary lines
-in RCFT (the TFT construction of Fuchs-Runkel-Schweigert,
-Nucl.Phys. B646 (2002) 353; topological defect lines,
-Chang-Lin-Shao-Wang-Yin, JHEP 2019; Etingof-Gelaki-Nikshych-Ostrik,
-"Tensor Categories", Ch. 1), a line labeled by a SIMPLE object
-cannot change its label anywhere along its length. A label change is
-a junction, junctions are Hom spaces, and Schur's lemma gives
-Hom(x, y) = 0 for distinct simples.  The amplitude of a would-be even
-switch is therefore not "rational 2". It is the ZERO MORPHISM, at any
-parity, independent of any value.  No F-symbol enters.
+MECHANISM.  No 6j evaluation is needed.  In the standard formalism for exactly this situation,
+topological defect and boundary lines in RCFT (the TFT construction of Fuchs-Runkel-Schweigert, Nucl.Phys.
+B646 (2002) 353; topological defect lines,
+Chang-Lin-Shao-Wang-Yin, JHEP 2019; Etingof-Gelaki-Nikshych-Ostrik, "Tensor Categories", Ch. 1), a
+line labeled by a SIMPLE object cannot change its label anywhere along its length. A label change is
+a junction, junctions are Hom spaces, and Schur's lemma gives Hom(x, y) = 0 for distinct simples.
+The amplitude of a would-be even switch is therefore not "rational 2". It is the ZERO MORPHISM, at
+any parity, independent of any value.  No F-symbol enters.
 
-THE THREE FACTS (computed below from the repo's own Kac-Peterson
-fusion data, mixing._compute_wzw):
+THE THREE FACTS (computed below from the repo's own Kac-Peterson fusion data, mixing._compute_wzw):
 
-  R1 (label rigidity).  dim Hom(x, y) = delta_xy over all 10 x 10
-      primary pairs.  A single circulating knot line carries ONE
-      channel label for its whole circulation.  An in strand switch,
-      odd or even, has amplitude 0.  The knot definition ("a closure
-      is a single knot circulating in one channel") states this. It
-      is Schur's lemma, not a definition.
+  R1 (label rigidity).  dim Hom(x, y) = delta_xy over all 10 x 10 primary pairs.  A single
+      circulating knot line carries ONE channel label for its whole circulation.  An in strand switch,
+      odd or even, has amplitude 0.  The knot definition ("a closure is a single knot
+      circulating in one channel") states this. It is Schur's lemma, not a definition.
 
-  R2 (no same orientation vertex).  dim Hom(f (x) f, a) = 0, since
-      f (x) f = (0,1) + (2,0) and the adjoint does not appear.  Even
-      the vertex mediated conversion is unavailable inside a
-      uniformly oriented tower: an f-tower cannot emit an a-line at
-      any price.  (Stronger than the conversion lemma claims.)
+  R2 (no same orientation vertex).  dim Hom(f (x) f, a) = 0, since f (x) f = (0,1) + (2,0) and the
+      adjoint does not appear.  Even the vertex mediated conversion is unavailable inside a
+      uniformly oriented tower: an f-tower cannot emit an a-line at any price.
 
   R3 (conversion = orientation reversed pair fusion).  dim
-      Hom(f (x) fbar, a) = 1 (the words.py E3 vertex), and the walk
-      algebra knows it exactly: n_a = n_f n_fbar - I (the canon
-      construction A = N N^T - I of words.py).  Conversion exists
-      ONLY as fusion of an f with an ORIENTATION REVERSED fbar.
-      That is the Delta/Delta-dagger pairing, which changes the
-      strand number.  A configuration that changes the strand number
-      is an interaction history. In the frozen edge taxonomy
-      (root.EchoTerm kinds) it is of vent kind, never a base.
+      Hom(f (x) fbar, a) = 1 (the words.py E3 vertex), and the walk algebra knows it exactly: n_a =
+      n_f n_fbar - I (the canon construction A = N N^T - I of words.py).  Conversion exists ONLY as
+      fusion of an f with an ORIENTATION REVERSED fbar. That is the Delta/Delta-dagger pairing,
+      which changes the strand number.  A configuration that changes the strand number is an
+      interaction history. In the frozen edge taxonomy (root.EchoTerm kinds) it is of vent kind,
+      never a base.
 
 CONSEQUENCE.  ALL mixed orderings are excluded from bases:
-  odd class:  excluded twice over (rigidity, and the original
-              irrationality witness sqrt(2)^odd).
-  even class: excluded by rigidity (R1) and vertex absence (R2).
-              The "rational 2" evaluation is moot because no
-              morphism exists to carry it.
-The knot definition only describes this. Schur's lemma does the work.
-The only definitional layer left is the base/vent taxonomy itself
-(a base counts ONE closure's states). It is uniform canon with no
-numerical freedom, the same taxonomy every edge in the web uses.
+  odd class:  excluded twice over (rigidity, and the original irrationality witness sqrt(2)^odd).
+  even class: excluded by rigidity (R1) and vertex absence (R2). No morphism exists to carry the
+              "rational 2"
+              evaluation.
+The knot definition only describes this. Schur's lemma does the work. The only definitional layer
+left is the base/vent taxonomy itself (a base counts ONE closure's states). It is uniform canon with
+no numerical freedom, the same taxonomy every edge in the web uses.
 
-The empirical fence remains as the physical check. The mixed word
-ghosts (~64, ~139 GeV) and the would-be even response ghost (~128 GeV)
-match no PDG state and must stay absent.
+The empirical fence remains as the physical check. The mixed word ghosts (~64, ~139 GeV) and the
+would-be even response ghost (~128 GeV) match no PDG state and must stay absent.
 
-Usage: python3 conversion_rigidity.py
+Usage: python3 tests/probes/conversion_rigidity.py
 """
 
 import os

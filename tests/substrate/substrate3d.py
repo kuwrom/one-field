@@ -2,19 +2,15 @@
 substrate3d.py: the one copy of the 3D substrate machinery.
 
 Shared by the 3D probes knot_charge.py (charge protection),
-confined_phase.py (Z3 disorder operator), knot_spectrum.py (ring down
-tower), skyrmion_3d.py (formation), dimensionality.py,
-effective_action.py, emergent_clock.py, z3_vacuum.py and
-zero_mode.py.  The grid, the Z3 Fourier projections and the split
-step evolution are defined only here.  The charge,
-disorder, spectrum, dimensionality and effective action probes share
-the saturated knot seed (texture_state).  skyrmion_3d builds its own
-small amplitude formation seed, and each probe keeps its own charge
-estimator.  The equation is the repo's exact Z3-coupled NLS
-(tests/substrate/nls_soliton.py), g1 = g0/sqrt(2).  The saturated knot
-probes put an absorbing sponge on the relative modes at r > 9 to treat
-the far field (all reported physics is at r < 6).  The formation probe
-runs without a sponge and conserves the norm.
+confined_phase.py (Z3 disorder operator), knot_spectrum.py (ring down tower), skyrmion_3d.py (formation), dimensionality.py, effective_action.py, emergent_clock.py,
+z3_vacuum.py and zero_mode.py.
+The grid, the Z3 Fourier projections and the split step evolution are defined only here.  
+The charge, disorder, spectrum, dimensionality and effective action probes share the saturated knot seed (texture_state).
+skyrmion_3d builds its own small amplitude formation seed, and each probe keeps
+its own charge estimator.  The equation is the repo's exact Z3-coupled NLS
+(tests/substrate/nls_soliton.py), g1 = g0/sqrt(2).  The saturated knot probes put an absorbing
+sponge on the relative modes at r > 9 to treat the far field (all reported physics is at r < 6).
+The formation probe runs without a sponge and conserves the norm.
 """
 
 import os
@@ -39,9 +35,8 @@ DT = 0.005
 def _interaction_matrix(psi, g0_, g1_, alpha=0.0):
     """The hermitian 3x3 interaction matrix on the 3D grid.
 
-    Thin wrapper over nls_soliton.interaction_matrix, which is written
-    for a (3, ...) field of any spatial rank, so the 1D and 3D probes
-    integrate literally the same equation.
+    Thin wrapper over nls_soliton.interaction_matrix, which is written for a (3, ...) field of any
+    spatial rank, so the 1D and 3D probes integrate literally the same equation.
     """
     return _im_1d(psi, g0_, g1_, alpha)
 
@@ -49,9 +44,8 @@ def _interaction_matrix(psi, g0_, g1_, alpha=0.0):
 def energy(psi, dx, g0_=g0, g1_=g1, alpha=0.0):
     """Total energy on the 3D grid (same functional as nls_soliton).
 
-    GUARD: assumes a CUBIC grid with uniform spacing dx, because K2
-    is rebuilt from psi.shape[1] alone.  A noncubic field would be
-    integrated wrongly without warning, so it is rejected with an
+    GUARD: assumes a CUBIC grid with uniform spacing dx, because K2 is rebuilt from psi.shape[1] alone.
+    A noncubic field would be integrated wrongly without warning, so it is rejected with an
     error instead."""
     assert psi.shape[1] == psi.shape[2] == psi.shape[3], (
         f"energy() requires a cubic grid, got {psi.shape[1:]}")
@@ -130,25 +124,19 @@ def evolve(psi, K2, R, n_steps, g1_eff=g1, callback=None, every=0,
            sponge=True):
     """Split step evolution. Optional relative mode sponge at r > 9.
 
-    sponge=True (saturated knot probes) absorbs outgoing relative
-    radiation in the far field.  sponge=False (formation probe,
-    matching the review's sim3d run) keeps the evolution exactly
-    norm conserving, so conservation can be tracked as a diagnostic.
-    callback(psi), if given, is called every `every` steps for
-    frequent observables (node detection, ring down time series).
-    The evolution is identical with or without a callback.
+    sponge=True (saturated knot probes) absorbs outgoing relative radiation in the far field.
+    sponge=False (formation probe, skyrmion_3d.py) keeps the evolution exactly
+    norm conserving, so conservation can be tracked as a diagnostic. callback(psi), if given, is
+    called every `every` steps for frequent observables (node detection, ring down time series). The
+    evolution is identical with or without a callback.
 
     TWO STATED LIMITS OF THIS INTEGRATOR:
-      * The sponge is NON UNITARY and NON VARIATIONAL and is applied
-        outside the Strang splitting.  Any sponge=True run conserves
-        neither norm nor energy by construction.  The module
-        docstring limits its use (reported physics at r < 6,
-        absorption at r > 9), but nothing in the code enforces that.
-        A probe reporting far field physics with sponge=True would
-        be wrong without warning.
-      * DT is a module level constant (0.005), not an evolve()
-        parameter, and this file holds no convergence study.  The 1D
-        module carries the splitting order check (nls_soliton.derive).
+      * The sponge is NON UNITARY and NON VARIATIONAL and is applied outside the Strang splitting.
+        Any sponge=True run conserves neither norm nor energy by construction.  The module docstring
+        limits its use (reported physics at r < 6, absorption at r > 9), but nothing in the code
+        enforces that. A probe reporting far field physics with sponge=True would be wrong without warning.
+      * DT is a module level constant (0.005), not an evolve() parameter, and this file holds no
+        convergence study.  The 1D module carries the splitting order check (nls_soliton.derive).
         The 3D probes use the same DT without their own check.
     """
     # HALF step kinetic propagator for -1/2 grad^2 (the full step

@@ -3,84 +3,71 @@
 PREMISES (each one is a premise, none is derived here):
   P1  the relativistic level: three complex Klein-Gordon fields phi_a,
       L = sum_a |d phi_a|^2 - m^2 |phi|^2 - V(phi), V the U(1) x Z3
-      quartic whose nonrelativistic limit is the committed NLS
-      (V(chi) = V_NLS(sqrt(2m) chi), g1/g0 = nls_soliton.G1_OVER_G0),
-      condensed at mu_t = m + mu_NR (Fagnocchi et al. arXiv:1001.1044);
-  P2  the metric variable is the actionless metric of the carrier
-      written without a background (tests/probes/composite_metric.py).
-      Its induced dynamics is computed: phi couples covariantly to
-      g_mu nu with lapse 1, shift 0, g_ij = -(delta + h)_ij;
+      quartic whose nonrelativistic limit is the committed NLS (V(chi) = V_NLS(sqrt(2m) chi), g1/g0
+      = nls_soliton.G1_OVER_G0), condensed at mu_t = m + mu_NR (Fagnocchi et al. arXiv:1001.1044);
+  P2  the metric variable is the actionless metric of the carrier written without a background (tests/probes/composite_metric.py).
+      Its induced dynamics is computed: phi couples covariantly
+      to g_mu nu with lapse 1, shift 0, g_ij = -(delta + h)_ij;
   P3  canonical quantization, one loop, zero temperature, hbar = c = 1.
 
-SPECTRUM. With phi = exp(-i mu_t t)(Phi + eta), mu_t^2 = m^2 + 2 m mu_N
-(mu_N = mu_NR (1 + mu_NR/2m) is the NLS chemical potential), the
-fluctuation operator is block diagonal in the aligned Z3 frame:
+SPECTRUM. With phi = exp(-i mu_t t)(Phi + eta), mu_t^2 = m^2 + 2 m mu_N (mu_N = mu_NR (1 + mu_NR/2m)
+is the NLS chemical potential), the fluctuation operator is block diagonal in the aligned Z3 frame:
     D(w, p) = [[p^2 + 2m a_u - w^2 - 2 mu_t w, 2m b],
                [2m b, p^2 + 2m a_v - w^2 + 2 mu_t w]],
-(a_u, a_v, b) = (mu_N, mu_N, mu_N), (2r, r/2, r/2), (r/2, 2r, r/2), the
-entries of gravity_tensor's A, B. det D = 0 gives six positive branches:
-the phonon, w^2 = c_s^2 p^2, c_s^2 = mu_N/(m + 3 mu_N) (-> 1/3 at
-mu_N >> m), the relative doublet, and three antiparticle like branches
-(phonon partner at 2 sqrt(mu_t^2 + m mu_N)). All have dw/dp -> 1 at
-p >> m, and the lower three reduce to clock_frequencies at mu_N << m.
+(a_u, a_v, b) = (mu_N, mu_N, mu_N), (2r, r/2, r/2), (r/2, 2r, r/2), the entries of gravity_tensor's A, B.
+det D = 0 gives six positive branches: the phonon, w^2 = c_s^2 p^2, c_s^2 = mu_N/(m + 3 mu_N)
+(-> 1/3 at mu_N >> m), the relative doublet, and three antiparticle like branches (phonon partner at
+2 sqrt(mu_t^2 + m mu_N)). All have dw/dp -> 1 at p >> m, and the lower three reduce to
+clock_frequencies at mu_N << m.
 
-TT SELF-ENERGY. The vertex is (1/2) h_ij T^ij = h_ij d_i phi* d_j phi (TT),
-the same on both Nambu components, so with Euclidean G = D_E^-1 and
-symmetric routing (e_ij p_i q_j = e_ij p_i p_j for TT e),
+TT SELF-ENERGY. The vertex is (1/2) h_ij T^ij = h_ij d_i phi* d_j phi (TT), the same on both Nambu components,
+so with Euclidean G = D_E^-1 and symmetric routing (e_ij p_i q_j = e_ij p_i p_j for TT e),
     Pi(K) = seagull - (1/2) int d^4p/(2pi)^4 (e.p.p)^2 tr G(p-K/2) G(p+K/2).
 The seagull is K independent. Integrating by parts in p4 and p_z,
     A = (1/4) int (e.p.p)^2 tr (d_4 G)^2,   B = (1/4) int (e.p.p)^2 tr (d_z G)^2,
 c_T^2 = B/A. For O(4)-invariant G the two are equal: c_T = 1.
 
-REGULATOR. A = A_LI + dA with A_LI the Lorentz invariant reference
-(B = 0: masses M_i^2 = m^2 + Hessian of V) and dA = cond - ref, which
-is UV finite (integrand ~ p^-3, checked). Covariant regulators act on
-A_LI: Pauli-Villars Tr log D -> sum_j c_j Tr log(D + s_j), c = (1,-2,1),
-s = (0, L^2, 2 L^2), A_LI = sum_ij c_j (M_i^2+s_j) ln(M_i^2+s_j)/(192 pi^2)
-(the PV copies carry the condensate, so the full PV answer is used).
-Proper time, A_LI = sum_i L^2 [e^-y - y E1(y)]/(192 pi^2), y = M_i^2/L^2.
+REGULATOR. A = A_LI + dA with A_LI the Lorentz invariant reference (B = 0: masses M_i^2 = m^2 +
+Hessian of V) and dA = cond - ref, which is UV finite (integrand ~ p^-3, checked). Covariant
+regulators act on A_LI: Pauli-Villars Tr log D -> sum_j c_j Tr log(D + s_j), c = (1,-2,1), s = (0, L^2,
+2 L^2), A_LI = sum_ij c_j (M_i^2+s_j) ln(M_i^2+s_j)/(192 pi^2) (the PV copies carry the condensate,
+so the full PV answer is used). Proper time, A_LI = sum_i L^2 [e^-y - y E1(y)]/(192 pi^2),
+y = M_i^2/L^2.
 Both give A_LI = B_LI. A spatial cutoff |p| < L gives B/A = 5/7, and an
-O(4) cutoff on the corotating loop momentum gives c_T^2 - 1 = 0.40 mu_t^2/L^2
-in the free vacuum: neither is covariant for the phi quanta.
+O(4) cutoff on the corotating loop momentum gives c_T^2 - 1 = 0.40 mu_t^2/L^2 in the free vacuum:
+neither is covariant for the phi quanta.
 
 RESULTS (numbers printed by run()):
-  dA -> A_NLS and dB -> B_NLS of induced_horava.py (physical units) as
-  mu_N/m -> 0: the condensate's own tensor response is the Galilean one.
-  dB - dA = -kappa_1 m^2 sqrt(mu_N/m) (1 + O(mu_N/m)), kappa_1 = 3.121e-4,
-  so
+  dA -> A_NLS and dB -> B_NLS of induced_horava.py (physical units) as mu_N/m -> 0: the condensate's
+  own tensor response is the Galilean one. dB - dA = -kappa_1 m^2 sqrt(mu_N/m) (1 + O(mu_N/m)),
+  kappa_1 = 3.121e-4, so
       delta = c_T - 1 = 16 pi G (dB - dA) = -0.0157 m^(3/2) mu_N^(1/2) / M_Pl^2,
-  with 1/(32 pi G) the total Lorentz invariant stiffness. Power in m/L:
-  2.000. Power in mu_N/m: 0.500. Delta = -kappa (m/L)^2 sqrt(mu_N/m) with
-  kappa = 0.0711 (PV), 0.0986 (proper time). c_T < c.
-  delta table (PV on the full condensed loop; proper time in brackets,
-  which regulates only A_LI and so is meaningful for m << L):
+  with 1/(32 pi G) the total Lorentz invariant stiffness. Power in m/L: 2.000. Power in mu_N/m:
+  0.500. Delta = -kappa (m/L)^2 sqrt(mu_N/m) with kappa = 0.0711 (PV), 0.0986 (proper time). c_T < c.
+  delta table (PV on the full condensed loop; proper time in brackets, which regulates only A_LI and
+  so is meaningful for m << L):
       m/L     mu_NR/m = 0.1           mu_NR/m = 0.01
       1       -5.92e-2 (-1.93e-1)     -1.85e-2 (-6.23e-2)
       0.1     -2.34e-4 (-3.30e-4)     -7.33e-5 (-1.03e-4)
       0.01    -2.24e-6 (-3.10e-6)     -7.07e-7 (-9.80e-7)
       1e-3    -2.23e-8 (-3.10e-8)     -7.06e-9 (-9.79e-9)
-  No separation, 1/(xi L) = d10 = 2, L = 1/l_Pl (m/L = 4.36, 14.1):
-  delta = -0.59, -0.87 (mu_NR/m = 0.1, 0.01). With the stiffness fixed
-  at 1/(32 pi G_N) by the rest of the ledger instead, delta = -0.094,
+  No separation, 1/(xi L) = d10 = 2, L = 1/l_Pl (m/L = 4.36, 14.1): delta = -0.59, -0.87 (mu_NR/m = 0.1, 0.01).
+  With the stiffness fixed at 1/(32 pi G_N) by the rest of the ledger instead, delta = -0.094,
   -0.31 at xi = l_Pl/d10.
   GW170817 (|delta| < 1e-15): m/L < 2.1e-7 (xi L > 1.0e7) at
-  mu_NR/m = 0.1 and m/L < 3.8e-7 (xi L > 1.9e7) at 0.01. For any m,
-  xi > 2.7e6 l_Pl (the minimum is the ultra relativistic condensate,
-  dB - dA -> -1.43e-4 / xi^2). A healing length of l_Pl/2 is too short
-  by a factor 5e6 in length, 13 orders of magnitude in delta. A uniform
-  clock filling space is off the Lorentz invariant point. The vacuum of
-  gate C is the empty field. The bound is computed on the uniform clock
-  of P1, which has the gas sign. On the committed sign the medium exists
-  only inside lumps, and closed_event_scale.py bounds the interior pixel
-  of a lump by the carrier's Compton length.
-  Horava lambda (k = 0 one loop kernel, fixed background): lambda = 1
-  in the Lorentz invariant limit. Lambda - 1 = -(dK_tr + 2 dA)/(3 A_LI)
-  = -6.7e-6, -2.1e-6 at m/L = 0.01 (mu_NR/m = 0.1, 0.01), -> 0 as
-  (m/L)^2 sqrt(mu_N/m). The condensate kernel alone gives
-  dK_tr/dA -> 5/2 at fixed background and 5/8 (lambda = 1/8, the value
-  of induced_horava.py) with its corotating vertex. On the vacuum like
-  modes that vertex adds a log divergent trace term ~ m mu_N ln L. For
-  this reason lambda is quoted at fixed background.
+  mu_NR/m = 0.1 and m/L < 3.8e-7 (xi L > 1.9e7) at 0.01. For any m, xi > 2.7e6 l_Pl (the minimum is
+  the ultra relativistic condensate, dB - dA -> -1.43e-4 / xi^2). A healing length of l_Pl/2 is too
+  short by a factor 5e6 in length, 13 orders of magnitude in delta. A uniform clock filling space is
+  off the Lorentz invariant point. The vacuum of gate C is the empty field. The bound is computed on
+  the uniform clock of P1, which has the gas sign. On the committed sign the medium exists only
+  inside lumps, and closed_event_scale.py bounds the interior pixel of a lump by the carrier's
+  Compton length.
+  Horava lambda (k = 0 one loop kernel, fixed background): lambda = 1 in the Lorentz invariant limit.
+  Lambda - 1 = -(dK_tr + 2 dA)/(3 A_LI) = -6.7e-6, -2.1e-6 at m/L = 0.01 (mu_NR/m = 0.1, 0.01),
+  -> 0 as (m/L)^2 sqrt(mu_N/m). The condensate kernel alone gives
+  dK_tr/dA -> 5/2 at fixed background and 5/8 (lambda = 1/8, the value of induced_horava.py) with
+  its corotating vertex. On the vacuum like modes that vertex adds a log divergent trace term ~ m
+  mu_N ln L. For this reason lambda is quoted at fixed background.
 
 Usage: python3 tests/probes/carrier_sakharov.py
 """
@@ -219,8 +206,8 @@ def mm(A, B):
 def kinetic_k0(m, muN, blk, s, corotate, scale=None):
     """Integrated k = 0 w^2 kernels (TT, trace e = delta/sqrt3) of one block.
 
-    Vertex t (D_E(p4) - W^2/4 + bg) - (e.p.p), t = tr e / 2. Bg is the
-    corotating response of the condensate (induced_horava convention).
+    Vertex t (D_E(p4) - W^2/4 + bg) - (e.p.p), t = tr e / 2. Bg is the corotating response of the
+    condensate (induced_horava convention).
     """
     mut = blocks(m, muN)[1]
     scale = scale or math.sqrt(m * m + s)        # PV sums need one common grid

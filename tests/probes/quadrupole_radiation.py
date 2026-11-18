@@ -1,61 +1,48 @@
 """Radiation from a source through the kernel's pole: the quadrupole power, with Newton's G.
 
-THE QUESTION.  The induced kernel gives Newton's law between two lumps
-(two_lumps.py), and "the spin-2 pole that carries Newton's law carries
-radiation with the same G" (post_newtonian.py N3).  What does a moving
-source radiate through that pole, in which polarizations, and with
-what coefficient?
+THE QUESTION.  The induced kernel gives Newton's law between two lumps (two_lumps.py), and "the
+spin-2 pole that carries Newton's law carries radiation with the same G" (post_newtonian.py N3).
+What does a moving source radiate through that pole, in which polarizations, and with what coefficient?
 
-PREMISES.  P1 the exchange between conserved sources through the
-kernel K = F2 x (spin 2) + F0 x (spin 0) (two_lumps.py P3): up to one
-overall constant c it is
+PREMISES.  P1 the exchange between conserved sources through the kernel K = F2 x (spin 2) + F0 x
+(spin 0) (two_lumps.py P3): up to one overall constant c it is
     B(T1, T2) / k^2,   B = T1.T2 - a T1 T2,   a = 1/3 - (F2/F0)/3,
-with T the trace.  The kernel's F0/F2 = -2 gives a = 1/2.  P2 the
-constant is fixed by the static limit of the same exchange: two
-masses at rest give B = (1 - a) m1 m2, and Newton's law is
-c (1 - a) = 4 pi G, so c = 8 pi G.  P3 the pole's absorptive part is
-the energy carried off: a source oscillating at frequency w loses
+with T the trace.  The kernel's F0/F2 = -2 gives a = 1/2.  P2 the constant is fixed by the static
+limit of the same exchange: two masses at rest give B = (1 - a) m1 m2, and Newton's law is
+c (1 - a) = 4 pi G, so c = 8 pi G.  P3 the pole's absorptive part is the energy carried off: a
+source oscillating at frequency w loses
     dP/dOmega = (c/8 pi) (w^2/pi) B(T*, T)
-per solid angle, B on the cone k = w (1, n) (for c = 8 pi G the
-linearized result of Weinberg, Gravitation and Cosmology, Sec. 10.4).
-P4 the source is conserved, w T^0i = k_j T^ij and w T^00 = k_i T^0i,
-and slow: T^ij(w) = -(w^2/2) Q^ij(w), Q the second moment of the
-energy density.
+per solid angle, B on the cone k = w (1, n) (for c = 8 pi G the linearized result of Weinberg,
+Gravitation and Cosmology, Sec. 10.4). P4 the source is conserved, w T^0i = k_j T^ij and w T^00 =
+k_i T^0i, and slow: T^ij(w) = -(w^2/2) Q^ij(w), Q the second moment of the energy density.
 
 STATEMENTS (the numbers below check each one).
 
-  Q1 (two polarizations).  The kernel's own ratio F0/F2, taken from
-     composite_pole.py at q = 1e-3 m, is -2 to 2e-6, and its departure
-     from -2 falls as q^2.  At a = 1/2, for every direction and every
-     conserved source, B equals the squared transverse traceless part
-     of T^ij, to 1e-12. So there are two polarizations, the power is
-     positive, and there is no scalar and no vector wave.
+  Q1 (two polarizations).  The kernel's own ratio F0/F2, taken from composite_pole.py at q = 1e-3 m,
+     is -2 to 2e-6, and its departure from -2 falls as q^2.  At a = 1/2, for every direction and
+     every conserved source, B equals the squared transverse traceless part of T^ij, to 1e-12. So
+     there are two polarizations, the power is positive, and there is no scalar and no vector wave.
   Q2 (the angular integral).  For a slow source the integral of B
      over directions is (8 pi/5) (T*^ij T^ij - |T^kk|^2/3): only the
      traceless quadrupole radiates.  A breathing sphere, Q
      proportional to the unit matrix, radiates nothing.
   Q3 (the coefficient).  With P2's constant the power is
-     (G/5) <Q'''_ij Q'''_ij>, traceless, with the G of two_lumps.py.
-     For two masses on a circular orbit of separation d and angular
-     velocity W it is (32/5) G mu^2 d^4 W^6 (Peters and Mathews,
-     Phys. Rev. 131, 435).
-  Q4 (the ratio is not a choice).  The kernel's q^2 term is local
-     only at F0/F2 = -2 (composite_pole.py K9), so no kernel of the
-     lane carries a third, scalar polarization.  The orbital decay of
-     PSR B1913+16 is 0.9983 +- 0.0016 of the quadrupole formula's
-     (Weisberg and Huang, arXiv:1606.02744), 1.1 standard deviations
-     from the kernel's own power.
-  Q5 (what fails: the source not conserved).  For a source whose time
-     components are not tied to its stress by P4, B takes both signs
-     over random draws, so no power can be defined.
+     (G/5) <Q'''_ij Q'''_ij>, traceless, with the G of two_lumps.py. For two masses on a circular
+     orbit of separation d and angular velocity W it is (32/5) G mu^2 d^4 W^6 (Peters and Mathews, Phys. Rev.
+     131, 435).
+  Q4 (the ratio is not a choice).  The kernel's q^2 term is local only at F0/F2 = -2
+     (composite_pole.py K9), so no kernel of the lane carries a third, scalar polarization.  The
+     orbital decay of PSR B1913+16 is 0.9983 +- 0.0016 of the quadrupole formula's (Weisberg and Huang, arXiv:1606.02744),
+     1.1 standard deviations from the kernel's own power.
+  Q5 (what fails: the source not conserved).  For a source whose time components are not tied to its
+     stress by P4, B takes both signs over random draws, so no power can be defined.
 
-RESULT.  Through the pole that carries Newton's law a conserved slow
-source radiates two transverse traceless polarizations with the power
-(G/5) <Q'''_ij Q'''_ij>. This is the quadrupole formula with Newton's
-G, and the binary pulsar's orbital decay tests it.
+RESULT.  Through the pole that carries Newton's law a conserved slow source radiates two transverse
+traceless polarizations with the power (G/5) <Q'''_ij Q'''_ij>. This is the quadrupole formula with
+Newton's G, and the binary pulsar's orbital decay tests it.
 
-Scope: linear order in the kernel, slow sources, weak fields. Strong
-fields and a horizon's temperature are outside the lane.
+Scope: linear order in the kernel, slow sources, weak fields. Strong fields and a horizon's
+temperature are outside the lane.
 
 Usage: python3 tests/probes/quadrupole_radiation.py     (a few seconds)
 """

@@ -1,42 +1,35 @@
 """
-lambda_admissibility.py: the Cabibbo reading, from its declared menu to one entry.
+The Cabibbo reading, from its declared menu to one entry.
 
-THE MENU. mixing.py reads lambda as the Sugawara weight h10 carrying one
-echo, lambda = h10 (1 + x / K^n), with the inserted weight x in
-{h10, h11, Q0, 1} and the altitude K^n in {K, K^2, K^3}: twelve entries.
-This probe cuts the menu down with lemmas the engine already holds and one
-rule stated in the Coherence Gate paper. It uses no measured value.
+THE MENU. mixing.py reads lambda as the Sugawara weight h10 carrying one echo, lambda = h10 (1 + x / K^n),
+with the inserted weight x in {h10, h11, Q0, 1} and the altitude K^n in {K, K^2, K^3}: twelve entries.
+This probe cuts the menu down with lemmas the engine already holds and one rule stated in
+the Coherence Gate paper. It uses no measured value.
 
 STATEMENTS (computed below).
 
-  A1 (order).  The insertion is the generation shift S of the circulant.
-     tr S = tr S^2 = 0 and tr S^3 = 3, so a single insertion first returns
-     to the identity at order three, altitude K^3.  A paired insertion
-     S S^dagger is the identity at order two, altitude K^2.  No insertion
-     enters at K.
-  A2 (weights).  The inserted x is the conformal weight of the channel the
-     insertion closes through, a weight of SU(3)_3: {0, 2/9, 1/2, 5/9, 8/9,
-     1}.  Q0 = 2/3 is the Koide constant, not a weight.
-  A3 (the unit).  x = 1 is the weight of the simple current J = (3,0).  Its
-     boundary action on the D6 boundary is the identity, n_J = 1, built by
-     fusion from the fundamental nimrep, so J closes no transition between
-     generations.
-  A4 (the paired channel).  A paired insertion closes through
-     f x fbar = 1 + 8, so its nontrivial channel is the adjoint, x = h11.
-  A5 (the overlap).  The mixing matrix is the overlap V = U_u^dagger U_d of
-     two rotations, one entering conjugated.  By the Hermitian pair rule of
-     the Octavian Coherence Gate paper, Sec. X ("the off diagonal coupling
-     appears once for each of the two orientations S, S^dagger, giving
+  A1 (order).  The insertion is the generation shift S of the circulant. tr S = tr S^2 = 0 and tr
+     S^3 = 3, so a single insertion first returns to the identity at order three, altitude K^3.  A
+     paired insertion S S^dagger is the identity at order two, altitude K^2.  No insertion enters at K.
+  A2 (weights).  The inserted x is the conformal weight of the channel the insertion closes through,
+     a weight of SU(3)_3: {0, 2/9, 1/2, 5/9, 8/9, 1}.  Q0 = 2/3 is the Koide constant, not a weight.
+  A3 (the unit).  x = 1 is the weight of the simple current J = (3,0).  Its boundary action on the
+     D6 boundary is the identity, n_J = 1, built by fusion from the fundamental nimrep, so J closes
+     no transition between generations.
+  A4 (the paired channel).  A paired insertion closes through f x fbar = 1 + 8, so its nontrivial
+     channel is the adjoint, x = h11.
+  A5 (the overlap).  The mixing matrix is the overlap V = U_u^dagger U_d of two rotations, one
+     entering conjugated.  By the Hermitian pair rule of the Octavian Coherence Gate paper, Sec. X
+     ("the off diagonal coupling appears once for each of the two orientations S, S^dagger, giving
      B = 2|c_1|"),
-     its insertion is the pair S S^dagger.  Single insertions do not give a
-     reading of V.
+     its insertion is the pair S S^dagger.  Single insertions do not give a reading of V.
 
-RESULT. A1 to A4 leave three entries: paired h11 / K^2, single h10 / K^3 and
-single h11 / K^3.  A5 leaves one, lambda = h10 (1 + h11/K^2) = (2/9)(73/72)
-= 73/324. This is the same paired insertion factor 73/72 that root.py
-applies to bridge^2.  The data check it (tests/mixing/test_mixing_probes.py).
+RESULT. A1 to A4 leave three entries: paired h11 / K^2, single h10 / K^3 and single h11 / K^3.  A5
+leaves one, lambda = h10 (1 + h11/K^2) = (2/9)(73/72) = 73/324. This is the same paired insertion
+factor 73/72 that root.py applies to bridge^2.  The data check it
+(tests/mixing/test_mixing_probes.py).
 
-Usage: python3 tests/probes/lambda_admissibility.py     (instant)
+Usage: python3 tests/probes/cabibbo_menu.py     (instant)
 """
 
 from fractions import Fraction

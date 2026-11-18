@@ -1,5 +1,5 @@
-"""Freezes tests/probes/bridge_b0_check.py: the bridge's O(g^2) piece is the
-G2 field's own Maxwell term, so the amount runs nothing and b0 = 32/3 holds."""
+"""Freezes tests/probes/bridge_b0_check.py: the bridge's O(g^2) piece is the G2 field's own Maxwell term,
+so the amount runs nothing and b0 = 32/3 holds."""
 
 import pytest
 
@@ -9,15 +9,13 @@ def _silent(*args, **kwargs):
 
 
 def test_bridge_b0_the_O_g2_piece_is_the_gauge_row_not_a_portal():
-    """The O(F^2) density of the Hermitian DBI form at the empty field
-    vacuum h = c eta is the G2 field's own Maxwell term: the c^2 from the
-    determinant and the 1/c^2 from index raising cancel.  So the piece
-    does not depend on c or U to order F^2 (determinant_vectors V5).  It
-    is already counted as the G2 gauge row, not a new matter gauge
-    portal.  The amount's running share is therefore 0, and b0 = 32/3 on
-    the one list.  If the bridge is read as light, the label share -13/3
-    gives b0 = 19/3 and M_Pl moves by x1.58e13, so the anchor fails.  A
-    surviving portal would take that branch, and this test closes it."""
+    """The O(F^2) density of the Hermitian DBI form at the empty field vacuum h = c eta is the G2
+    field's own Maxwell term: the c^2 from the determinant and the 1/c^2 from index raising cancel.
+    So the piece does not depend on c or U to order F^2 (determinant_vectors V5).  It is already
+    counted as the G2 gauge row, not a new matter gauge portal.  The amount's running share is
+    therefore 0, and b0 = 32/3 on the one list.  If the bridge is read as light, the label share
+    -13/3 gives b0 = 19/3 and M_Pl moves by x1.58e13, so the anchor fails.  A surviving portal would
+    take that branch, and this test closes it."""
     from probes import bridge_b0_check
 
     r = bridge_b0_check.run(report=_silent)

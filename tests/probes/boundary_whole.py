@@ -1,105 +1,80 @@
 """The boundary reading c: a named channel reads a share, the common mode reads the whole.
 
 THE QUESTION. The anchor computes M_b, the scale at which
-alpha_G2 = 1/(24 pi) holds, and G = 1/(c M_b^2) with c = 1 taken from
-G itself (tests/audit/g_path_trials.py G10). In terms of records,
-G M_b^2 is the coefficient of the exchange between two closures at the
-boundary rate. It is the fraction by which each closure moves the
-other's clock, at the distance over which its own phase turns one
-radian (gates_as_records.py U). The engine already
-defines such a coefficient for a named channel. What does the same
-definition give for the common mode, which has no name?
+alpha_G2 = 1/(24 pi) holds, and G = 1/(c M_b^2) with c = 1 taken from G itself
+(tests/audit/g_path_trials.py G10). In terms of records, G M_b^2 is the coefficient of the exchange
+between two closures at the boundary rate. It is the fraction by which each closure moves the
+other's clock, at the distance over which its own phase turns one radian (gates_as_records.py U).
+The engine already
+defines such a coefficient for a named channel. What does the same definition give for the common mode,
+which has no name?
 
-PREMISES. P1 the engine's channel coupling: "closure probability times
-the normalized dimension one current response" (interference/wiring.py),
-read at the boundary, where the map is read whole (root.py). P2 the
-forgetting: the common mode enters at second order, through the second
-moment of the harmonic (interference/searchlight/protected_forgetting.py).
-P3 the one list and its gates S and M (interference/boundary.py), which
-use no measured G.
+PREMISES. P1 the engine's channel coupling: "closure probability times the normalized dimension one
+current response" (interference/wiring.py), read at the boundary, where the map is read whole (root.py).
+P2 the forgetting: the common mode enters at second order, through the second moment of
+the harmonic (interference/searchlight/protected_forgetting.py). P3 the one list and its gates S and
+M (interference/boundary.py), which use no measured G.
 
 STATEMENTS (the numbers below check each one).
 
-  B1 (three shares, three wholes). Each factor a named channel reads
-     is a share of a sum, and each sum is one.
-       closure probability: the pointed orbit holds 3/36 = 1/12 of the
-         S-matrix's first row, whose squares sum to 1.
-       Response: the part that closes locally is R(1) = 1/(2 pi), the
-         remainder 1 - 1/(2 pi), together 1.
-       Second moment: one relative channel holds E[v^2] = 1/2, and the
-         compression to the common mode, P v^2 P, is 1.
+  B1 (three shares, three wholes). Each factor a named channel reads is a share of a sum, and each
+     sum is one.
+       closure probability: the pointed orbit holds 3/36 = 1/12 of the S-matrix's first row, whose
+         squares sum to 1.
+       Response: the part that closes locally is R(1) = 1/(2 pi), the remainder 1 - 1/(2 pi),
+         together 1.
+       Second moment: one relative channel holds E[v^2] = 1/2, and the compression to the common mode,
+         P v^2 P, is 1.
      The engine's named couplings are products of shares:
-     alpha_G2 = (1/12)(1/(2 pi)), xi = alpha_G2 E[v^2] h, and the
-     baryon fraction R(1).
-  B2 (the reading). A name is what picks a share. The common mode
-     carries none, so it reads each sum whole, and its coefficient at
-     the boundary is 1 x 1 x 1: G M_b^2 = 1, c = 1.
+     alpha_G2 = (1/12)(1/(2 pi)), xi = alpha_G2 E[v^2] h, and the baryon fraction R(1).
+  B2 (the reading). A name is what picks a share. The common mode carries none, so it reads each sum whole,
+     and its coefficient at the boundary is 1 x 1 x 1: G M_b^2 = 1, c = 1.
   B3 (the twelve readings, no measured G). Of the readings
-     c = 1/(probability x response x moment) over the shares and
-     wholes of B1, gates S and M pass at every contact for four:
-     c = 1, 1.189, 2 and 2.379. Every reading with the pointed
-     probability fails S, and so does the local response alone at the
-     covariant contact (c = 2 pi against 4.11). S's threshold is soft
-     (g_path_trials.py G10). Across its six conventions, c = 1 is the
-     only one of the twelve readings that passes under all six. The
-     other three pass under five, four and four.
-  B4 (the three left). The remainder alone, c = 1.189, gives no
-     weight to any named closure, and the local share alone gives no
-     weight to the amount. The dark ratio is then infinite or zero.
-     When both carry weight it is 2 pi - 1, the reading dark_sector.py
-     already makes. One relative
-     channel, c = 2, is not a compression to the common mode: P v^2 P
-     sums both channels, for every harmonic.
-  B5 (the reading moves). c = 2/B^2, with B the harmonic's amplitude.
-     The whole second moment is one because B^2 = d10, which is the
-     statement Q = 2/3. A harmonic with B^2 off by a part in a
-     thousand moves c by the same fraction, and moves m_mu/m_e by 2.4
-     percent. The measured ratio is known to 2.2e-8, so the leptons
-     fix c to 9e-10, where G alone left it unbounded
+     c = 1/(probability x response x moment) over the shares and wholes of B1, gates S and M pass at
+     every contact for four: c = 1, 1.189, 2 and 2.379. Every reading with the pointed probability
+     fails S, and so does the local response alone at the covariant contact (c = 2 pi against 4.16).
+     S's threshold is soft (g_path_trials.py G10). Across its six conventions, c = 1 is the only one
+     of the twelve readings that passes under all six. The other three pass under five, four and four.
+  B4 (the three left). The remainder alone, c = 1.189, gives no weight to any named closure, and the
+     local share alone gives no weight to the amount. The dark ratio is then infinite or zero. When
+     both carry weight it is 2 pi - 1, the reading dark_sector.py already makes. One relative channel,
+     c = 2, is not a compression to the common mode: P v^2 P sums both channels, for every harmonic.
+  B5 (the reading moves). c = 2/B^2, with B the harmonic's amplitude. The whole second moment is one
+     because B^2 = d10, which is the statement Q = 2/3. A harmonic with B^2 off by a part in a
+     thousand moves c by the same fraction, and moves m_mu/m_e by 2.4 percent. The measured ratio is
+     known to 2.2e-8, so the leptons fix c to 9e-10, where G alone left it unbounded
      (tests/audit/anchor_account.py A3).
-  B6 (the same whole in the anchor). The lepton closure's common
-     mode, the mean of its three rates, is M_b e^(-S) times
-     C_EFF (1 + P v^2 P) = 1 at depth one. The measured mean is 0.12
-     percent below it, the size of the depth two factor alpha/2 pi.
-  B7 (the test). On the depth four web the common mode reads this
-     whole as the count of the lepton circulant,
-     G M_b^2 = 3 Q_l - 1 = 1 - 7.50 (alpha/2 pi)^2 (root.py, THE COMMON
-     MODE; common_mode_count.py). The anchor's G then comes out 54.6 ppm
-     below the recommended value, 2.43 of its standard deviations. The
-     nearest of the other three readings, c = 1.189, comes out 16
-     percent below.
-  B8 (the channel map is the moment's whole). On the searchlight's
-     circulant the common mode's count is P v^2 P = (B/A)^2/2 = 3 Q - 1
-     for every B/A. So the channel map B/A = sqrt d10 (octonions.py),
-     the Koide value Q = 2/3 and the whole second moment are one
-     statement, an identification counted once on G's path. Three
-     readers fix it:
-     the amplitude gate with no data (B/A in [1.30541, 1.47367],
-     amplitude_gate.py, G M_b^2 between 0.852 and 1.086), G at its
-     standard deviation (B/A to 1.1e-5), and m_mu/m_e (B/A to 5e-10).
-     The channel map's weight W = 1/d(fund), the quantum trace, is the
-     whole reading in another form. The classical trace gives
-     B/A = 1/sqrt 2, a count of 1/4, and a G off by a factor of four
-     from the whole. The amplitude gate excludes it with no data.
+  B6 (the same whole in the anchor). The lepton closure's common mode, the mean of its three rates,
+     is M_b e^(-S) times
+     C_EFF (1 + P v^2 P) = 1 at depth one. The measured mean is 0.12 percent below it, the size of
+     the depth two factor alpha/2 pi.
+  B7 (the test). On the depth four web the common mode reads this whole as the count of the lepton circulant,
+     G M_b^2 = 3 Q_l - 1 = 1 - 7.50 (alpha/2 pi)^2 (root.py, THE COMMON MODE; common_mode_count.py).
+     The anchor's G then comes out 54.6 ppm below the recommended value, 2.43 of its standard deviations.
+     The nearest of the other three readings, c = 1.189, comes out 16 percent below.
+  B8 (the channel map is the moment's whole). On the searchlight's circulant the common mode's count
+     is P v^2 P = (B/A)^2/2 = 3 Q - 1 for every B/A. So the channel map B/A = sqrt d10 (octonions.py),
+     the Koide value Q = 2/3 and the whole second moment are one statement, an
+     identification counted once on G's path. Three readers fix it:
+     the amplitude gate with no data (B/A in [1.30541, 1.47367], amplitude_gate.py, G M_b^2 between
+     0.852 and 1.086), G at its standard deviation (B/A to 1.1e-5), and m_mu/m_e (B/A to 5e-10). The
+     channel map's weight W = 1/d(fund), the quantum trace, is the whole reading in another form.
+     The classical trace gives B/A = 1/sqrt 2, a count of 1/4, and a G off by a factor of four from
+     the whole. The amplitude gate excludes it with no data.
 
-RESULT. c = 1 is the statement that the common mode reads no share.
-The menu is the engine's own: its shares and their sums. c = 1 is the
-only one of the twelve readings that passes gate S under every
-convention, with no measured G. The second moment is the only factor
-that is a reading: it moves with the harmonic, and the leptons fix it
-to 9e-10. So G's 54.6 ppm cannot sit in the whole, including the
-count's depth four term (the carrier read through the three lepton
-terms, -10.1 ppm). The distance belongs to the rule that combines the
-measurements (g_measurements.py G6). That moment is the channel map
-B/A read by the common mode (B8). The other two sums are one by
-unitarity and by the definition of the shares. The gates use no
-measured G. The menu of shares and sums is assembled with G's value
-known.
+RESULT. c = 1 is the statement that the common mode reads no share. The menu is the engine's own:
+its shares and their sums. c = 1 is the only one of the twelve readings that passes gate S under
+every convention, with no measured G. The second moment is the only factor that is a reading: it
+moves with the harmonic, and the leptons fix it to 9e-10. So G's 54.6 ppm cannot sit in the whole,
+including the count's depth four term (the carrier read through the three lepton terms, -10.1 ppm).
+The distance belongs to the rule that combines the measurements (g_measurements.py G6). That moment
+is the channel map B/A read by the common mode (B8). The other two sums are one by unitarity and by
+the definition of the shares. The gates use no measured G. The menu of shares and sums is assembled
+with G's value known.
 
-Scope: the engine's coupling definition carried to the common mode at
-the boundary, with the second moment as its third factor because the
-common mode enters at second order. No dynamics of the exchange at the
-boundary is computed.
+Scope: the engine's coupling definition carried to the common mode at the boundary, with the second
+moment as its third factor because the common mode enters at second order. No dynamics of the
+exchange at the boundary is computed.
 
 Usage: python3 tests/probes/boundary_whole.py
 """

@@ -1,91 +1,73 @@
 """
-substrate_depth.py: the substrate depth, measured through the
+The substrate depth, measured through the
 matter stability channel.
 
 SCOPE.  The one quantity the physical layer adds is the
 interference weight of the medium at its density: the depth
-rho xi^3, the coherent amplitude sharing one healing cell.  The code
-derives the SHAPE of the self-interference (the coupling ratio
-g_1/g_0 = 1/sqrt(2), nls_soliton.py) but not its strength. Node
-events, the only channel that unwinds a knot (knot_charge.py,
-measured), are finite action excursions off the fixed norm manifold,
-suppressed as exp(-c rho xi^3) with c an O(1) action coefficient
-(the confined phase entry test, confined_phase.py).  That weight is a measurement, not an
-assumption.
+rho xi^3, the coherent amplitude sharing one healing cell.  The code derives the SHAPE of the
+self-interference (the coupling ratio g_1/g_0 = 1/sqrt(2), nls_soliton.py) but not its strength.
+Node events, the only channel that unwinds a knot (knot_charge.py, measured), are finite action
+excursions off the fixed norm manifold, suppressed as exp(-c rho xi^3) with c an O(1) action
+coefficient (the confined phase entry test, confined_phase.py).  That weight is a measurement, not
+an assumption.
 
-THE MEASUREMENT, chained to the anchor.  m_e, the one anchor,
-gives M_Pl and with it the Planck attempt clock. The OBSERVED
-STABILITY OF MATTER then bounds the medium's interference weight at
-its density.  Nothing here is a second input to the engine. The
-floor is read through the anchor's own chain, and no output depends
-on the height above it. The height is visible through exactly one
-channel, proton decay, which the web bets never occurs
-(root.EchoTerm: no edge kind changes a knot's species).  A second
-number could enter the framework only by falsifying it.  The
-attempt clock of a node event is the healing time. It is Planckian,
+THE MEASUREMENT, chained to the anchor.  m_e, the one anchor, gives M_Pl and with it the Planck
+attempt clock. The OBSERVED STABILITY OF MATTER then bounds the medium's interference weight at its density.
+Nothing here is a second input to the engine. The floor is read through the anchor's own chain,
+and no output depends on the height above it. The height is visible through exactly one channel,
+proton decay, which the web bets never occurs
+(root.EchoTerm: no edge kind changes a knot's species).  A second number could enter the framework
+only by falsifying it.  The attempt clock of a node event is the healing time. It is Planckian,
 since the healing length is xi_0 = l_Pl/d10 (the Planck
-identification, root.py C_EFF). This bound is the only consumer
-sensitive to the O(1) factor, through xi^3. A proton that survives
-tau_p has not unwound, so
+identification, root.py C_EFF). This bound is the only consumer sensitive to the O(1) factor,
+through xi^3. A proton that survives tau_p has not unwound, so
 
     c rho xi^3  >  ln(tau_p / t_Pl).
 
-With the Super-K partial lifetime bound tau_p > 1.6e34 yr (the same
-bound the framework bets is never beaten) and t_Pl computed from the
-framework's own derived M_Pl:
+With the Super-K partial lifetime bound tau_p > 1.6e34 yr (the same bound the framework bets is
+never beaten) and t_Pl computed from the framework's own derived M_Pl:
 
     per proton reading:   c rho xi^3  >  ~ 1.96e2
     ensemble reading:     c rho xi^3  >  ~ 3.2e2
-                          (no unwinding among ~1e80 baryons over a
-                          Hubble time)
+                          (no unwinding among ~1e80 baryons over a Hubble time)
 
-The deep condensate requirement rho xi^3 >> 1 is therefore not a
-premise: it is measured, with two decades of margin over unity, and
-every future improvement of the proton lifetime bound RAISES the
-floor.  The remaining bet is that no derivation forces the
-opposite (rho xi^3 ~ 1). That is the kill condition of the
-confined phase entry test (confined_phase.py).
+The deep condensate requirement rho xi^3 >> 1 is therefore not a premise: it is measured, with two
+decades of margin over unity, and every future improvement of the proton lifetime bound RAISES the floor.
+A derivation that forces the opposite (rho xi^3 ~ 1) kills it, the kill condition of the
+confined phase entry test
+(confined_phase.py).
 
-THE CHANNEL.  The floor reads the proton's decay as a node event
-unwinding a pi_3 texture of a populated relative sector, the picture
-of the gas sign probes (knot_charge.py, effective_action.py).  The
-self-bound clock lump carries no such texture (knot_in_lump.py). Its
-closed circulation persists by the conservation of charge and angular
-momentum (spinning_lump.py).  The floor is the bound under the
-node event reading.  Suppose the common mode carries the gauge
-coupling. The coupling then fixes the depth at rho xi^3 = 3 to 4.25
-in the range convention and up to 12 in the 1/(4|mu0|) convention
-(substrate_coupling.py, channel_response.py X3-X4). At that depth the
-floor fails for any O(1) c (it needs c > 16). So the node event
-channel and a common mode that carries alpha_G2 are incompatible.
+THE CHANNEL.  The floor reads the proton's decay as a node event unwinding a pi_3 texture of a
+populated relative sector, the picture of the gas sign probes (knot_charge.py, effective_action.py).
+The self-bound clock lump carries no such texture (knot_in_lump.py). Its closed circulation persists
+by the conservation of charge and angular momentum (spinning_lump.py).  The floor is the bound under
+the node event reading.  Suppose the common mode carries the gauge coupling. The coupling then fixes
+the depth at rho xi^3 = 3 in the
+range convention and 8.49 in the 1/(4|mu0|) convention
+(substrate_coupling.py, channel_response.py X3-X5). At that depth the
+floor fails for any O(1) c (it needs c > 23 in the 1/(4|mu0|)
+convention and c > 65 in the range convention). So the node event channel and a common mode that
+carries alpha_G2 are incompatible.
 
-STANDING OF THE PHYSICAL LAYER AFTER THIS READING.  It holds
-no open premise: #1 depth = lower bound under the node event reading
-+ its kill;
-#4 winding protection = conditional derivation (the stabilizing
-Faddeev-Skyrme quartic is constructive given the gap,
-effective_action.py, and the gap is measured, knot_spectrum.py);
-#2 (Lorentz) = the carrier's symmetry in the empty field
-(relativistic_carrier.py, lump_in_empty_field.py); #5 (locked clocks)
-= untested prediction with stated kill; #3 = the verification program's scope, whose falsifiers are already in
-PREDICTIONS (dark matter nulls, Bell, EP).  Every entry is a
-derivation, a measurement, or a bet.
+STANDING OF THE PHYSICAL LAYER.  Depth: a lower bound under the node event reading, with its kill.
+Winding protection: derived given the gap (the stabilizing Faddeev-Skyrme quartic is constructive, effective_action.py,
+and the gap is measured, knot_spectrum.py). Lorentz symmetry: the carrier's
+symmetry in the empty field
+(relativistic_carrier.py, lump_in_empty_field.py).  Locked clocks: a prediction with a stated kill.
+The realization program's falsifiers are in PREDICTIONS (dark matter nulls, Bell, EP).  Every entry
+is a derivation, a measurement, or a prediction with its kill.
 
-Scope: c is an O(1) action coefficient of the effective theory, and
-the measured floor is on the product c rho xi^3.  A computed c rescales the floor, not the
-conclusion (two decades of margin).
+Scope: c is an O(1) action coefficient of the effective theory, and the measured floor is on the
+product c rho xi^3.  A computed c rescales the floor, not the conclusion (two decades of margin).
 
-PROGRAM (the strength reading, within the program that verifies the
-gauge fields as substrate excitations): the algebra already fixes an
-inherent Planck scale interference strength, alpha_G2(M_Pl) =
-1/(24 pi) (root.py, topological bootstrap).  If the gauge sector is
-derived as substrate excitations, that coupling becomes a function of
-substrate parameters, and 1/(24 pi) inverts into a DERIVED depth.
-The medium's interference weight would then be inherent to the
-minimal form. The only contingent inputs left would be existence
-itself and the names of units.
+PROGRAM (the strength reading, within the program that verifies the gauge fields as substrate excitations):
+the algebra already fixes an inherent Planck scale interference strength,
+alpha_G2(M_Pl) = 1/(24 pi) (root.py, topological bootstrap).  If the gauge sector is derived as
+substrate excitations, that coupling becomes a function of substrate parameters, and 1/(24 pi)
+inverts into a DERIVED depth. The medium's interference weight would then be inherent to the minimal form.
+The only contingent inputs left would be existence itself and the names of units.
 
-Usage: python3 substrate_depth.py
+Usage: python3 tests/probes/substrate_depth.py
 """
 
 import math

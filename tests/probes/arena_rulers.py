@@ -1,59 +1,51 @@
 """Clock and ruler fields on the Z3-NLS substrate: the arena count.
 
-A metric independent arena in the sense of Carone, Erlich and Vaman
-(arXiv:1610.08521, Eqs. 2.1-2.11) needs D scalars X^I with a constant
-target metric eta_IJ, entering only through derivatives (the global
-shift X^I -> X^I + Delta^I stated below their Eq. 2.1), so that the
-static gauge X^I ~ x^I (Eq. 2.7) solves the field equations with the
-other fields at the minimum of V (text after Eq. 2.11). X^0 is the
-clock, X^1..X^{D-1} the rulers. In 3+1 dimensions D = 4.
+A metric independent arena in the sense of Carone, Erlich and Vaman (arXiv:1610.08521, Eqs. 2.1-2.11)
+needs D scalars X^I with a constant target metric eta_IJ, entering only through
+derivatives (the global shift X^I -> X^I + Delta^I stated below their Eq. 2.1), so that the static
+gauge X^I ~ x^I (Eq. 2.7) solves the field equations with the other fields at the minimum of V (text
+after Eq. 2.11). X^0 is the clock, X^1..X^{D-1} the rulers. In 3+1 dimensions D = 4.
 
-PREMISES. The committed functional of tests/substrate/nls_soliton.py,
-alpha = 0, g1 = g0/sqrt(2); V = (g0/2) R^2 + g1 sum_k rho_k
-Re(psi*_{k+1} psi_{k+2}), R = rho_tot. Flat kinetic term. Clock
-phi_a = sqrt(rho) w^a (R = 3 rho), mu = (3 g0 - g1) rho. Hessians are
-taken in (Re psi, Im psi) of V - mu R.
+PREMISES. The committed functional of tests/substrate/nls_soliton.py, alpha = 0, g1 = g0/sqrt(2); V
+= (g0/2) R^2 + g1 sum_k rho_k
+Re(psi*_{k+1} psi_{k+2}), R = rho_tot. Flat kinetic term. Clock phi_a = sqrt(rho) w^a (R = 3 rho),
+mu = (3 g0 - g1) rho. Hessians are taken in (Re psi, Im psi) of V - mu R.
 
 LEMMA 1 (linearity). A continuous internal point symmetry of
 (1/2)|grad psi|^2 + V is an isometry of the flat target R^6. Since
-sum_k rho_k sqrt(rho_{k+1} rho_{k+2}) <= R^2/3, V >= (g0/2 - g1/3)
-R^2, a positive definite quartic for g1 < 3 g0/2. Every symmetry
-then fixes psi = 0 and lies in O(6) (in U(3) once the first order
+sum_k rho_k sqrt(rho_{k+1} rho_{k+2}) <= R^2/3, V >= (g0/2 - g1/3) R^2, a positive definite quartic
+for g1 < 3 g0/2. Every symmetry then fixes psi = 0 and lies in O(6) (in U(3) once the first order
 Schrodinger term is kept).
 
-LEMMA 2 (rank). A ruler shift must commute with the other shifts
-(abelian Delta^I, flat eta_IJ). Commuting antisymmetric 6x6 matrices
-span at most 3 dimensions (maximal torus of SO(6), and of U(3)).
-Hence any potential in this class admits at most three independent
-shift symmetric fields: D <= 3, one clock and at most two rulers.
+LEMMA 2 (rank). A ruler shift must commute with the other shifts (abelian Delta^I, flat eta_IJ).
+Commuting antisymmetric 6x6 matrices span at most 3 dimensions (maximal torus of SO(6), and of U(3)).
+Hence any potential in this class admits at most three independent shift symmetric fields: D
+<= 3, one clock and at most two rulers.
 
-THEOREM (committed potential). The phases enter V only through
-cos(phi_{k+2} - phi_{k+1}) with coefficients g1 rho_k sqrt(rho_{k+1}
-rho_{k+2}) that are nonzero on the clock, so the symmetry algebra of V
-inside so(6) is the single common phase u(1): one clock, zero rulers.
-Proof of "no ruler direction": X^i = x^i sweeps the field along a
-whole orbit, so V must be constant along that orbit. Such an orbit
-consists of critical points of V - mu R, so its tangent is a zero
-mode of the Hessian. The relative sector Hessian eigenvalues are
-(5 -/+ sqrt 13) g1 rho / 2, each twice, all positive. There is no flat
-direction that could become a ruler.
+THEOREM (committed potential). The phases enter V only through cos(phi_{k+2} - phi_{k+1}) with
+coefficients g1 rho_k sqrt(rho_{k+1} rho_{k+2}) that are nonzero on the clock, so the symmetry
+algebra of V inside so(6) is the single common phase u(1): one clock, zero rulers. Proof of "no
+ruler direction": X^i = x^i sweeps the field along a whole orbit, so V must be constant along that orbit.
+Such an orbit consists of critical points of V - mu R, so its tangent is a zero mode of the Hessian.
+The relative sector Hessian eigenvalues are (5 -/+ sqrt 13) g1 rho / 2, each twice, all positive.
+There is no flat direction that could become a ruler.
 
-LEMMA 3 (pairing, any Z3 x U(1)-invariant V). g' = w^-1 (cyclic
-shift) fixes the clock and acts on the four relative directions with
-no fixed vector. J = (2 g' + 1)/sqrt 3 is a complex structure that
-commutes with the Hessian, so relative zero modes come in pairs. The
-radial stiffness is positive, so rulers are relative zero modes. Since
-they come in pairs, three rulers force all four relative directions to
-be zero modes: the relative block vanishes and the phases unlock.
-Locked (rank 4, committed): zero rulers. One pair unlocked: at most
-two. Locking and three rulers are strictly incompatible.
+LEMMA 3 (pairing, any Z3 x U(1)-invariant V). g' = w^-1 (cyclic shift) fixes the clock and acts on
+the four relative directions with no fixed vector. J = (2 g' + 1)/sqrt 3 is a complex structure that
+commutes with the Hessian, so relative zero modes come in pairs. The radial stiffness is positive,
+so rulers are relative zero modes. Since they come in pairs, three rulers force all four relative
+directions to be zero modes: the relative block vanishes and the phases unlock. Locked (rank 4, committed):
+zero rulers. One pair unlocked: at most two. Locking and three rulers are strictly incompatible.
 
-SCOPE. This closes the clock and ruler (static gauge) form only.
-Carone (arXiv:1911.13166, Sec. III.A, IV, Eqs. 3.2-3.4, 4.1-4.2): the
-massless pole sits where the X^I vev vanishes, and a determinant
-action with no X gives the same pole. That form is the carrier written
-without a background metric (tests/probes/composite_metric.py), and
-zero rulers is its massless point.
+SCOPE. This closes the clock and ruler (static gauge) form only. Carone (arXiv:1911.13166, Sec. III.A, IV, Eqs. 3.2-3.4, 4.1-4.2):
+the massless pole sits where the X^I vev vanishes, and a
+determinant action with no X gives the same pole. That form is the carrier written without a
+background metric (tests/probes/composite_metric.py), and zero rulers is its massless point.
+
+RESULT. The continuous symmetry algebra of the committed V inside so(6) is one dimensional, the
+common phase. The relative Hessian block, (5 -/+ sqrt 13) g1 rho / 2 each twice, has no zero, so the
+computed arena is one clock and zero rulers. The U(1)^3 extension gives two relative zero modes, and
+three rulers are excluded.
 
 Usage: python3 tests/probes/arena_rulers.py
 """

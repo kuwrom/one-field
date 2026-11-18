@@ -1,63 +1,49 @@
 """The expansion's form: the traceless equations on a homogeneous isotropic metric.
 
-THE QUESTION.  The lane's field equations are the traceless ones,
-"with Lambda an integration constant" (lambda_lane.py), and the amount
-is read as "a count, conserved per comoving volume, whose weight per
-count does not depend on the volume" (dark_sector.py, THE DUST
-READING).  What do the two give for the expansion of a homogeneous
-isotropic universe, and what do they leave to the state?
+THE QUESTION.  The lane's field equations are the traceless ones, "with Lambda an integration
+constant" (lambda_lane.py), and the amount is read as "a count, conserved per comoving volume, whose
+weight per count does not depend on the volume" (dark_sector.py, THE DUST READING).  What do the two
+give for the expansion of a homogeneous isotropic universe, and what do they leave to the state?
 
 PREMISES.  P1 the traceless equations
     R_mn - (1/4) g_mn R = 8 pi G (T_mn - (1/4) g_mn T)
-with the G of the static and radiated fields (post_newtonian.py).
-P2 the metric -dt^2 + a(t)^2 (dr^2/(1 - k r^2) + r^2 dOmega^2) and a
-perfect fluid source of density rho and pressure p.  P3 the source is
-conserved, d rho/dt = -3 H (rho + p). For the amount this is the
-conserved count of the dust reading. For the nameable rows it is their
-own conservation.  The
-traceless equations do not imply P3 as the Einstein equations do.
-Their divergence gives d(R + 8 pi G T) = 0 only when P3 holds.
+with the G of the static and radiated fields (post_newtonian.py). P2 the metric -dt^2 + a(t)^2
+(dr^2/(1 - k r^2) + r^2 dOmega^2) and a perfect fluid source of density rho and pressure p.  P3 the
+source is conserved, d rho/dt = -3 H (rho + p). For the amount this is the conserved count of the
+dust reading. For the nameable rows it is their own conservation.  The
+traceless equations do not imply P3 as the Einstein equations do. Their divergence gives d(R + 8 pi
+G T) = 0 only when P3 holds.
 
 STATEMENTS (the numbers below check each one).
 
-  E1 (one equation).  Every component of P1 on P2 is the single
-     equation dH/dt - k/a^2 = -4 pi G (rho + p).  None of them is the
-     rate equation. The traceless equations fix dH/dt and leave the
+  E1 (one equation).  Every component of P1 on P2 is the single equation dH/dt - k/a^2 = -4 pi G
+     (rho + p).  None of them is the rate equation. The traceless equations fix dH/dt and leave the
      constant in the rate equation free.
   E2 (the constant).  With P3 the combination
-     3 H^2 + 3 k/a^2 - 8 pi G rho has vanishing time derivative on E1.
-     It is a constant of the motion, Lambda, and
+     3 H^2 + 3 k/a^2 - 8 pi G rho has vanishing time derivative on E1. It is a constant of the motion, Lambda, and
      R + 8 pi G T = 4 Lambda.  The rate equation
      H^2 + k/a^2 = (8 pi G/3) rho + Lambda/3 is the first integral.
-  E3 (the constant is initial data).  Integrated numerically from two
-     initial rates with the same content, E1 keeps two different
-     values of Lambda, each fixed by its initial data to 1e-9. The
+  E3 (the constant is initial data).  Integrated numerically from two initial rates with the same content,
+     E1 keeps two different values of Lambda, each fixed by its initial data to 1e-9. The
      equations have no preferred value.
-  E4 (its equation of state).  Treated as a density, the constant
-     does not dilute: w = -1 exactly, at every redshift.  The count
-     dilutes as a^-3, the nameable matter as a^-3 and radiation as
-     a^-4, so the rate is H^2 = H0^2 (Or a^-4 + Om a^-3 + Ok a^-2 + OL).
-     The ratio of the amount to the baryons is the same at every epoch,
-     the 2 pi - 1 of dark_sector.py.
-  E5 (what fails).  A source that is not conserved, d rho/dt =
-     -3 H (rho + p) + Q, gives dLambda/dt = -8 pi G Q. There is then no
-     constant, and the vacuum term moves.  An amount with pressure
-     p = w rho dilutes as a^(-3(1 + w)), and its ratio to the baryons
-     drifts by (1 + z)^(3 w). At the CMB's own bound w = 0.0024
-     (arXiv:1601.05097) the ratio moves by 5.2 percent between
-     z = 1100 and today.
+  E4 (its equation of state).  Treated as a density, the constant does not dilute: w = -1 exactly,
+     at every redshift.  The count dilutes as a^-3, the nameable matter as a^-3 and radiation as a^-4,
+     so the rate is H^2 = H0^2 (Or a^-4 + Om a^-3 + Ok a^-2 + OL). The ratio of the amount to
+     the baryons is the same at every epoch, the 2 pi - 1 of dark_sector.py.
+  E5 (what fails).  A source that is not conserved, d rho/dt = -3 H (rho + p) + Q, gives dLambda/dt
+     = -8 pi G Q. There is then no constant, and the vacuum term moves.  An amount with pressure p =
+     w rho dilutes as a^(-3(1 + w)), and its ratio to the baryons drifts by (1 + z)^(3 w). At the
+     CMB's own bound w = 0.0024 (arXiv:1601.05097) the ratio moves by 5.2 percent between z = 1100
+     and today.
 
-RESULT.  The traceless equations and the conserved count give the
-expansion the form of a constant vacuum term with pressureless matter.
-That is the rate equation with Lambda as its integration constant,
-w = -1, and a dark to baryon ratio that does not move.  The form does
-not fix Lambda's value or the spatial curvature k. Those are data of
-the state (notes/open_derivation_tasks.md T3), and the rate today is
-an anchor (root.py).  A measured w(z) away from -1, or a ratio that
-drifts, falsifies it.
+RESULT.  The traceless equations and the conserved count give the expansion the form of a constant
+vacuum term with pressureless matter. That is the rate equation with Lambda as its integration constant,
+w = -1, and a dark to baryon ratio that does not move.  The form does not fix Lambda's
+value or the spatial curvature k. Those are data of the state, and the rate today is
+an anchor (root.py).  A measured w(z) away from -1, or a ratio that drifts, falsifies it.
 
-Scope: homogeneous isotropic metric, perfect fluids, the background
-expansion. Perturbations are treated in growth_form.py.
+Scope: homogeneous isotropic metric, perfect fluids, the background expansion. Perturbations are
+treated in growth_form.py.
 
 Usage: python3 tests/probes/expansion_form.py     (a few seconds)
 """

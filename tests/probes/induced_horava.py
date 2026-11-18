@@ -1,75 +1,65 @@
 """One loop induced spatial metric action of the Z3-NLS clock vacuum.
 
-HYPOTHESIS UNDER TEST. A uniform clock medium carries no tensor at first
-order in the field (interference/gravity.py, gate T). The candidate takes the spatial
-metric h_ij of the gauged Galilean symmetry (Newton-Cartan background,
-Son arXiv:1306.0638 eq. (1); Jensen arXiv:1408.6855) as the variable
-and lets its action be induced at one loop by the substrate's own
-Bogoliubov quasiparticles. The result is a Horava type action
-(Horava arXiv:0901.3775 eq. (2.11): K_ij K^ij - lambda K^2 plus a
-potential). This probe computes its quadratic coefficients.
+THE CANDIDATE. A uniform clock medium carries no tensor at first order in the field (interference/gravity.py,
+gate T). The candidate takes the spatial metric h_ij of the gauged
+Galilean symmetry (Newton-Cartan background, Son arXiv:1306.0638 eq. (1); Jensen arXiv:1408.6855) as
+the variable and lets its action be induced at one loop by the substrate's own Bogoliubov quasiparticles.
+The result is a Horava type action (Horava arXiv:0901.3775 eq. (2.11): K_ij K^ij -
+lambda K^2 plus a potential). This probe computes its quadratic coefficients.
 
 PREMISES (each one is a premise, none is derived here):
-  P1  the gauging itself: psi couples to h_ij(t, x) as in Son eq. (1),
-      measure sqrt(h), kinetic (1/2) h^ij d_i psi* d_j psi, contact
-      interactions times sqrt(h). Lapse 1, shift 0, A_mu = 0;
-  P2  canonical bosonic quantization of the quadratic fluctuations;
-  P3  one loop (Gaussian fluctuations) about the clock vacuum
+  P1  the gauging itself: psi couples to h_ij(t, x) as in Son eq. (1), measure sqrt(h), kinetic
+      (1/2) h^ij d_i psi* d_j psi, contact interactions times sqrt(h). Lapse 1, shift 0, A_mu = 0;
+  P2  canonical bosonic quantization of the quadratic fluctuations; P3  one loop (Gaussian fluctuations)
+  about the clock vacuum
       phi_a = sqrt(rho) w^a, units hbar = m = 1, g0 rho = 1, g1 = g0/sqrt(2)
       (nls_soliton.G1_OVER_G0, the standing identification).
 
-COUPLING. With the half density chi = h^(1/4) psi the time derivative
-term (i/2)(chi* dchi/dt - c.c.) carries no metric, [chi, chi*] is
+COUPLING. With the half density chi = h^(1/4) psi the time derivative term (i/2)(chi* dchi/dt - c.c.)
+carries no metric, [chi, chi*] is
 metric free, the number density is |chi|^2 and
     L = (i/2)(chi* chi' - c.c.) + mu |chi|^2
         - (1/2) sqrt(h) h^ij d_i(h^-1/4 chi*) d_j(h^-1/4 chi) - h^-1/2 V(chi).
 Expanding h_ij = delta_ij + eps_ij gives S1 = (1/2) int eps_ij O_ij with
     O_ij = d_i eta* . d_j eta + delta_ij U(eta)       (pair part)
     U = eta* A eta + (1/2)(eta* B eta* + c.c.)       (A, B of gravity_tensor)
-plus, for the trace only, the tree vertex (1/2) tr(eps) (mu + k^2/4) drho.
-U uses the Hessian of V - mu N: a uniform h(t) rotates the condensate
+plus, for the trace only, the tree vertex (1/2) tr(eps) (mu + k^2/4) drho. U uses the Hessian of V -
+mu N: a uniform h(t) rotates the condensate
 phase (N is conserved), and the corotating frame removes mu |eta|^2.
-The TT seagull is -(1/2)(eps^2)_ij <d_i eta* d_j eta> - (1/4) tr eps^2 <V>:
-momentum and frequency independent, so it enters only Pi(0, 0).
+The TT seagull is -(1/2)(eps^2)_ij <d_i eta* d_j eta> - (1/4) tr eps^2 <V>: momentum and frequency independent,
+so it enters only Pi(0, 0).
 
 INDUCED ACTION. Gamma = (1/2) int eps_ij Pi_ijkl eps_kl with
     Pi = seagull + (1/4) chi_OO,
     chi_OO(w, k) = int d^3p/(2pi)^3 (1/2) sum_nm |F_nm|^2 2E/(E^2 - w^2),
     F_nm = U_n(q)* M V_m(p)* + U_m(p)* M V_n(q)* + U_n* N U_m* + V_n* N* V_m*,
-M = e_ij p_i q_j + tr(e) A, N = tr(e) B, E = E_n(q) + E_m(p). Only the
-neutral pairs (0,0) and (+,-) survive; (+,+), (-,-), (0,+/-) vanish.
-At k = 0 every channel gives the same universal vertex
+M = e_ij p_i q_j + tr(e) A, N = tr(e) B, E = E_n(q) + E_m(p). Only the neutral pairs (0,0) and (+,-) survive;
+(+,+), (-,-), (0,+/-) vanish. At k = 0 every channel gives the same universal vertex
     F = -(b/E_p) p_i p_j (e_ij - (1/2) delta_ij tr e),
-so the w^2 kernel is proportional to tr(eps')^2 - (1/8)(tr eps')^2:
-lambda = 1/8 exactly, for every channel, coupling and cutoff. In d
-dimensions the same algebra gives lambda = (1 + d/2 - d^2/4)/2, which
-is 1/2 = 1/d (the anisotropic Weyl value) in d = 2 where the contact
-coupling is scale invariant.
+so the w^2 kernel is proportional to tr(eps')^2 - (1/8)(tr eps')^2: lambda = 1/8 exactly, for every channel,
+coupling and cutoff. In d dimensions the same algebra gives lambda = (1 + d/2 - d^2/4)/2,
+which is 1/2 = 1/d (the anisotropic Weyl value) in d = 2 where the contact coupling is scale invariant.
 
-TT SECTOR. Pi_TT = M2 + A w^2 - B k^2 + O(w^4, k^4 log k). A is a
-positive spectral sum (healthy kinetic term); c_T^2 = B / A.
+TT SECTOR. Pi_TT = M2 + A w^2 - B k^2 + O(w^4, k^4 log k). A is a positive spectral sum (healthy
+kinetic term); c_T^2 = B / A.
 
 RESULT (clock vacuum, numbers printed by run()):
   A = 4.7266e-4 > 0,  B = 5.2026e-3 > 0,
   c_T = 3.3177 = 2.191 c_ph = 3.529 c_rel,  lambda = 1/8.
   Phonon channel alone: B/A = 5 mu to 1e-9 (5 c_ph^2).
-  UV: A's integrand falls as p^-4, B's as p^-2 (B converges like 1/Lambda,
-  so the free particle band p >> 1/xi supplies most of B). The
-  Bogoliubov p^4/4 term is the regulator and no cutoff is needed.
-  A hard cutoff on the relative momentum instead gives c_T/c_ph = 1.236,
-  1.495, 1.855, 2.105 at 1, 2, 5, 20 / xi. The p << 1/xi shell ratio is
-  8/7 mu, so no cutoff places c_T on the phonon cone.
-  M2 (the TT pressure term) is linearly divergent and is not computed.
-  Scalar sector: the trace couples linearly to the condensate density,
-  so the phonon is a tree level scalar pole. With lambda = 1/8 outside
-  [1/3, 1] the Horava scalar graviton is also present, nonghost.
+  UV: A's integrand falls as p^-4, B's as p^-2 (B converges like 1/Lambda, so the free particle band
+  p >> 1/xi supplies most of B). The Bogoliubov p^4/4 term is the regulator and no cutoff is needed.
+  A hard cutoff on the relative momentum instead gives c_T/c_ph = 1.236, 1.495, 1.855, 2.105 at 1, 2, 5,
+  20 / xi. The p << 1/xi shell ratio is 8/7 mu, so no cutoff places c_T on the phonon cone.
+  M2 (the TT pressure term) is linearly divergent and is not computed. Scalar sector: the trace
+  couples linearly to the condensate density, so the phonon is a tree level scalar pole. With lambda
+  = 1/8 outside [1/3, 1] the Horava scalar graviton is also present, nonghost.
 
-VERDICT. The induced tensor cone is none of the medium's cones:
-c_T / c_ph - 1 = 1.19 and c_T / c_rel - 1 = 2.53, against the GW170817
+VERDICT. The induced tensor cone is none of the medium's cones: c_T / c_ph - 1 = 1.19 and c_T /
+c_rel - 1 = 2.53, against the GW170817
 bound 1e-15 on |c_T/c_light - 1|, whichever cone would carry light.
-lambda = 1/8, not the GR value 1. The tensor of gate T is the gradient
-bilinear of the carrier in the empty field, induced at c_T = c with
-lambda = 1 (tests/probes/composite_metric.py, carrier_sakharov.py).
+lambda = 1/8, not the GR value 1. The tensor of gate T is the gradient bilinear of the carrier in
+the empty field, induced at c_T = c with lambda = 1 (tests/probes/composite_metric.py, carrier_sakharov.py).
 
 Usage: python3 tests/probes/induced_horava.py
 """
@@ -120,8 +110,8 @@ def a_integrand(p, a, b, s):
 def b_integrand(p, a, b, s):
     """d B / dp per TT polarization from the exact k^2 Taylor coefficient.
 
-    Symmetric routing P, Q = p +/- k/2 keeps e_ij q_i p_j = e_ij p_i p_j
-    for TT e. With x = p^2: P^2 = x + pk cos + k^2/4, Q^2 = x - pk cos + k^2/4.
+    Symmetric routing P, Q = p +/- k/2 keeps e_ij q_i p_j = e_ij p_i p_j for TT e. With x = p^2: P^2
+    = x + pk cos + k^2/4, Q^2 = x - pk cos + k^2/4.
     """
     x = p * p
     h = 1e-3 * x

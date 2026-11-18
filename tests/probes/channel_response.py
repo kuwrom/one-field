@@ -1,66 +1,57 @@
 """The clock medium's static backreaction to two held biases, channel by channel.
 
-THE QUESTION. substrate_coupling.py defines the substrate's coupling
-as the force the medium carries between two of its quanta, in units
-of hbar c_s, and finds 1/(8 pi rho xi^3) for a one component medium
-with any equation of state. Nothing is exchanged and nothing is
-dressed. The force is the medium's static backreaction to two held
-biases. It is the inverse of the medium's stiffness at second order,
-and the e^(-r/xi)/r shape is the Green's function of that stiffness,
-with xi its screening length. The committed medium, the lump interior,
-is the three component clock psi_k = sqrt(rho0) w^k of
-lump_in_empty_field.py (g0 < 0 < g1, sextic (kappa/3) R^3, zero
-pressure). What does the same definition give there, in the common
-channel and in the two relative channels? And in which convention
-should the depth it implies be quoted?
+THE QUESTION. substrate_coupling.py defines the substrate's coupling as the force the medium carries
+between two of its quanta, in units of hbar c_s, and finds 1/(8 pi rho xi^3) for a one component
+medium with any equation of state. Nothing is exchanged. The force is the medium's static
+backreaction to two held biases. It is the inverse of the medium's stiffness at second order, and
+the e^(-r/xi)/r shape is the Green's function of that stiffness, with xi its screening length. The
+committed medium, the lump interior, is the three component clock psi_k = sqrt(rho0) w^k of
+lump_in_empty_field.py (g0 < 0 < g1, sextic (kappa/3) R^3, zero pressure). What does the same
+definition give there, in the common channel and in the two relative channels? And in which
+convention should the depth it implies be quoted?
 
-THE COMPUTATION. Six real fields at the clock point. The static
-Hessian of E - mu N is H(k^2) = k^2 I + H0, H0 = W - 2 mu I, with W
-the Hessian of the interaction density w. Every eigenvector of H0 is
-an eigenvector of H(k^2), so the backreaction energy between two static
-biases S and S' is an exact sum of screened 1/r terms,
+THE COMPUTATION. Six real fields at the clock point. The static Hessian of E - mu N is H(k^2) = k^2
+I + H0, H0 = W - 2 mu I, with W the Hessian of the interaction density w. Every eigenvector of H0 is
+an eigenvector of H(k^2), so the backreaction energy between two static biases S and S' is an exact
+sum of screened 1/r terms,
     V(r) = - sum_i (S.v_i)(S'.v_i) e^{-sqrt(lam_i) r} / (4 pi r),
-alpha_i = (S.v_i)(S'.v_i)/(4 pi c_s) in units of hbar c_s. A bias of
-species k is a held quantum coupled through the same w by its
-density, Omega_k = dw/drho_k at fixed phases = g0 R + g1 Re(psibar_
-{k+1} psi_{k+2}) + kappa R^2. The Z3 Fourier transform over (k, k')
-separates the channels q = 0, 1, 2 exactly. Hessian and gradients are
-7-point stencils, exact for the degree-6 polynomial w.
+alpha_i = (S.v_i)(S'.v_i)/(4 pi c_s) in units of hbar c_s. A bias of species k is a held quantum
+coupled through the same w by its density, Omega_k = dw/drho_k at fixed phases = g0 R + g1
+Re(psibar_ {k+1} psi_{k+2}) + kappa R^2. The Z3 Fourier transform over (k, k') separates the
+channels q = 0, 1, 2 exactly. Hessian and gradients are 7-point stencils, exact for the degree-6
+polynomial w.
 
 STATEMENTS (the numbers below check each one).
-  X1 (common channel; two readings of "a quantum"). The q = 0 channel
-     is one screened term at 2 c_s, i.e. the range xi = 1/(2 c_s). Its
-     strength depends on what the quantum couples by. Coupled by the
-     chemical potential d mu/dR = c_s^2/R0 it is exactly 1/(8 pi R0 xi^3),
-     substrate_coupling.py's law with R0 the total density. Coupled by
-     its own Hartree potential, g0 - g1/6 + 2 kappa R0, it is
-     (1 + g1 R0/(6 c_s^2))^2 = 1.41787 times that at g1/g0 = 1/sqrt 2.
-     The two coincide for one component. The interspecies exchange
-     term g1 rho_{k+1} Re(psibar_{k+2} psi_k) separates them. The law
-     "for any equation of state" is a one component statement.
-  X2 (relative channels). q = 1 and q = 2 are each two screened terms
-     at the static relative stiffnesses k^2 = (5 -+ sqrt 13) r/2, r = g1 rho0, the
-     zero frequency roots of gravity_tensor.clock_frequencies: ranges
-     3.878 xi and 1.561 xi. Summed over both channels the same species
-     relative attraction is 0.12830 of the common Hartree channel.
-     Between different species it is repulsive and half as strong.
-     The contact strengths are g1 (2/3) per relative channel.
+  X1 (common channel; two readings of "a quantum"). The q = 0 channel is one screened term at 2 c_s, i.e.
+     the range xi = 1/(2 c_s). Its strength depends on what the quantum couples by. Coupled by
+     the chemical potential d mu/dR = c_s^2/R0 it is exactly 1/(8 pi R0 xi^3),
+     substrate_coupling.py's law with R0 the total density. Coupled by its own Hartree potential, g0
+     - g1/6 + 2 kappa R0, it is (1 + g1 R0/(6 c_s^2))^2 = 1.41787 times that at g1/g0 = 1/sqrt 2.
+     The two coincide for one component. The interspecies exchange term g1 rho_{k+1} Re(psibar_{k+2} psi_k)
+     separates them. The law "for any equation of state" is a one component statement.
+  X2 (relative channels). q = 1 and q = 2 are each two screened terms at the static relative
+     stiffnesses k^2 = (5 -+ sqrt 13) r/2, r = g1 rho0, the zero frequency roots of gravity_tensor.clock_frequencies:
+     ranges 3.878 xi and 1.561 xi. Summed over both channels the
+     same species relative attraction is 0.12830 of the common Hartree channel. Between different
+     species it is repulsive and half as strong. The contact strengths are g1 (2/3) per relative channel.
   X3 (depth conventions). On the clock mu0 = c_s^2/2 (the sextic),
      so the FACT 5 length xi^2 = 1/(4|mu0|) is 2 xi_range^2, and the
-     O4 depth sqrt(kappa)/(2 sqrt3 a^2) (saturation_origin.py) is
-     2^(3/2) = 2.828 times the range convention depth R0/(8 c_s^3).
-     Depth 3 in the range convention is depth 8.485 in O4's and
-     kappa = 125.9. Kappa = 15.7 is depth 3 in O4's convention, which
-     is depth 1.061 in the range convention.
-  X4 (what alpha_G2 = 1/(24 pi) fixes). In the range convention the
-     depth is 3 under the chemical potential reading and 4.254 under
-     the Hartree reading: the normalization is a binary choice between
-     two readings of "a quantum of the medium", not a continuum.
+     O4 depth sqrt(kappa)/(2 sqrt3 a^2) (saturation_origin.py) is 2^(3/2) = 2.828 times the range
+     convention depth R0/(8 c_s^3). Depth 3 in the range convention is depth 8.485 in O4's and kappa
+     = 125.9. Kappa = 15.7 is depth 3 in O4's convention, which is depth 1.061 in the range convention.
+  X4 (what alpha_G2 = 1/(24 pi) fixes). In the range convention the depth is 3 under the chemical
+     potential reading and 4.254 under the Hartree reading.
+  X5 (which reading is a quantum of the medium). The chemical potential of species k at the clock
+     point is dw/drho_k = Omega_k + g1 Re(psibar_{k+1} psi_{k+2}).
+     It counts the interspecies exchange twice: the quantum feels the other two species, and they
+     feel it back. The Hartree potential Omega_k counts it once. It is the potential of a held
+     quantum whose density the other two species do not feel, a foreign body in a medium of one field.
+     A quantum of the one field takes part in its own backreaction, so it couples by d mu/dR,
+     and the depth is 3. The Hartree reading, 4.25, fails that premise.
 
-RESULT. The relative channel backreaction is computed. It is a pure
-function of g1/g0, and no engine number uses it. The depth implied by
-alpha_G2 carries one discrete reading (3 or 4.25) and must be quoted
-in the range convention. The O4 coefficient at depth 3 is 126.
+RESULT. The relative channel backreaction is computed. It is a pure function of g1/g0, and no engine
+number uses it. The depth implied by alpha_G2 is 3, quoted in the range convention. The O4
+coefficient at depth 3 is 126.
 
 Usage: python3 tests/probes/channel_response.py     (about a second)
 """
@@ -241,7 +232,20 @@ def run(report=print):
     out["depth_hartree"] = out["depth_mu"] * ratio_sq
     assert abs(out["depth_mu"] - 3) < 1e-12 and abs(out["depth_hartree"] - 4.254) < 2e-3
     report(f"X4 alpha_G2 = 1/(24 pi): range convention depth {out['depth_mu']:.3f} (mu coupled) or "
-           f"{out['depth_hartree']:.3f} (Hartree coupled). A binary reading, not a continuum.")
+           f"{out['depth_hartree']:.3f} (Hartree coupled).")
+
+    # X5: the chemical potential counts the exchange twice, the Hartree potential once
+    z = m["point"]
+    u = np.zeros(6)
+    u[0], u[3] = z[0], z[3]
+    amp = np.linalg.norm(u)
+    dw_drho = _d1(lambda q: w_density(q, g1), z, u / amp) / (2 * amp)
+    _, _, O = _fields(z)
+    out["mu_minus_hartree"] = float(dw_drho - omega(z, g1, 0))
+    assert abs(dw_drho - m["mu"]) < 1e-10
+    assert abs(out["mu_minus_hartree"] - g1 * O[0]) < 1e-10
+    report(f"X5 dw/drho_k = mu = {dw_drho:.6f} = Omega_k + g1 O_k ({omega(z, g1, 0):.6f} + {g1 * O[0]:.6f}). "
+           f"A quantum of the one field reads its own backreaction: depth 3.")
 
     # the ratio across g1/g0, for the record
     scan = {}
@@ -254,8 +258,8 @@ def run(report=print):
     out["scan"] = scan
     report("    scan g1/g0 -> (Hartree/mu, relative/common): " +
            ", ".join(f"{g}: ({v['hartree_over_mu']:.4f}, {v['relative_over_common']:.4f})" for g, v in scan.items()))
-    report("RESULT: the relative backreaction is computed, and no engine number uses it. The depth must be quoted in the "
-           "range convention and carries one discrete reading (3 or 4.25).")
+    report("RESULT: the relative backreaction is computed, and no engine number uses it. The depth is 3 in the "
+           "range convention.")
     return out
 
 

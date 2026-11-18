@@ -1,70 +1,56 @@
-"""The vertex composition rule read on the common mode, with one classification, and why it is not the node's reading.
+"""The vertex composition rule read on the common mode, with one classification, and why it is not the
+node's reading.
 
-THE QUESTION. Every depth-4 reading of the closed carrier L = (alpha/2pi)^2
-has, by the vertex composition rule, "at each endpoint, THE SAME VERTEX
-WEIGHT that node's channel already carries at depth 1, echoes compose
-existing vertices, they never invent new ones" (root.py). The rule
-gives the coupling 2, the quark action 16 and the lepton amplitudes
-27/2. What does the same rule give the common mode, over the whole
-frozen vertex menu, with no measured G? Is that weight the node's
-reading?
+THE QUESTION. Every depth 4 reading of the closed carrier L = (alpha/2pi)^2 has, by the vertex
+composition rule, "at each endpoint, THE SAME VERTEX WEIGHT that node's channel already carries at
+depth 1, echoes compose existing vertices, they never invent new ones" (root.py). The rule gives the
+coupling 2, the quark action 16 and the lepton amplitudes 27/2. What does the same rule give the
+common mode, over the whole frozen vertex menu, with no measured G? Is that weight the node's reading?
 
-PREMISES. P1 the vertex composition rule and its frozen menu, e-side
-{1, 2, 8/3, 1/2} by q-side {1, 6, 27, 26, 9, 3/5, 182}
-(tests/probes/wiring_theorem_probe.py PART D). P2 the common mode's
-edges: the powers of the two relative channels, 1/2 each on the
-searchlight's circulant, 1 when read whole. It carries no charge vertex
-and no F4-side vertex (root.py, THE COMMON MODE). P3 the common mode is
-the invariant component. On the Z3 side that is P. At the F4 end it is
-the F4-invariant part of the Albert traversal, J3(O) = 1 + 26 under F4
-(protected_forgetting.py; wiring_theorem_probe.py, the unital transport
-T = P1 + P26). P4 a knot carries names and reads the whole traversal.
-m_mu/m_e holds the lepton weight at 13.50 +- 0.03
+PREMISES. P1 the vertex composition rule and its frozen menu, e-side {1, 2, 8/3, 1/2} by q-side {1,
+6, 27, 26, 9, 3/5, 182}
+(tests/probes/wiring_theorem_probe.py PART D). P2 the common mode's edges: the powers of the two
+relative channels, 1/2 each on the searchlight's circulant, 1 when read whole. It carries no charge
+vertex and no F4-side vertex (root.py, THE COMMON MODE). P3 the common mode is the invariant component.
+On the Z3 side that is P. At the F4 end it is the F4-invariant part of the Albert traversal,
+J3(O) = 1 + 26 under F4 (protected_forgetting.py; wiring_theorem_probe.py, the unital
+transport T = P1 + P26). P4 a knot carries names and reads the whole traversal. m_mu/m_e holds the
+lepton weight at 13.50 +- 0.03
 (frame_coefficients.py F3).
 
 STATEMENTS (the numbers below check each one).
 
-  W1 (the e-side). The common mode's depth one channel carries its two
-     vents, read whole: 1. The charge trace 8/3 needs a charge vertex,
-     and the neutral node has none. The orientation count 2 is the
-     rule's weight for a node with no vertices, and the common mode has
-     two. W(fund) = 1/2 is one channel's share, and the common mode
-     reads the whole (boundary_lattice.py). One entry of four stands: 1.
-  W2 (the q-side). The common mode's reading of the unital Albert
-     traversal is its invariant part, P1 T P1, trace 1. The whole trace
-     27 includes the 26, which F4 moves, and is a knot's reading (P4).
-     The Casimir 6, the dual Coxeter 9 and the weight 3/5 are vertices
-     of other ledgers. 26 is the moved part alone. 182 is the amount's
-     count. One entry of seven stands: 1.
-  W3 (the weight and its sign). Of the 28 products, one reading stands:
-     1 x 1 = 1. The node's edges are powers and the weight a count, so
-     the rule's term is +L: the rule reads the common mode as 1 + L.
-  W4 (the test). With weight 1, G = 6.674012e-11, -1.92 standard
-     deviations from CODATA's recommended value. The weight 27, the knot's
-     traversal read by the common mode, gives -0.36. The coupling's
-     orientation count 2 gives -1.86. The amplitude's sign, -27, gives
-     -3.60. The measurement asks for 33 +- 17 and does not resolve
-     weights between 0 and 2.
-  W5 (the node's reading). The rule composes a vertex weight onto the
-     response a node's channel already carries. The common mode has no
-     response of its own. Its edges are the relative powers of the
-     lepton circulant on the depth four rates. The carrier reaches them
-     through the three lepton terms, -7.50 L. The node's reading is that
-     count, G M_b^2 = 3 Q_l - 1. A vertex weight added beside it would
-     read the carrier a second time (tests/probes/common_mode_count.py
-     C2, C3: K6 and K7 fail).
+  W1 (the e-side). The common mode's depth one channel carries its two vents, read whole: 1. The
+     charge trace 8/3 needs a charge vertex, and the neutral node has none. The orientation count 2
+     is the rule's weight for a node with no vertices, and the common mode has two. W(fund) = 1/2 is
+     one channel's share, and the common mode reads the whole (boundary_lattice.py). One entry of
+     four stands: 1.
+  W2 (the q-side). The common mode's reading of the unital Albert traversal is its invariant part,
+     P1 T P1, trace 1. The whole trace 27 includes the 26, which F4 moves, and is a knot's reading (P4).
+     The Casimir 6, the dual Coxeter 9 and the weight 3/5 are vertices of other ledgers. 26 is
+     the moved part alone. 182 is the amount's count. One entry of seven stands: 1.
+  W3 (the weight and its sign). Of the 28 products, one reading stands: 1 x 1 = 1. The node's edges
+     are powers and the weight a count, so the rule's term is +L: the rule reads the common mode as
+     1 + L.
+  W4 (the test). With weight 1, G = 6.674012e-11, -1.92 standard deviations from CODATA's
+     recommended value. The weight 27, the knot's traversal read by the common mode, gives -0.36.
+     The coupling's orientation count 2 gives -1.86. The amplitude's sign, -27, gives -3.60. The
+     measurement asks for 33 +- 17 and does not resolve weights between 0 and 2.
+  W5 (the node's reading). The rule composes a vertex weight onto the response a node's channel
+     already carries. The common mode has no response of its own. Its edges are the relative powers
+     of the lepton circulant on the depth four rates. The carrier reaches them through the three
+     lepton terms, -7.50 L. The node's reading is that count, G M_b^2 = 3 Q_l - 1. A vertex weight
+     added beside it would read the carrier a second time (tests/probes/common_mode_count.py C2, C3:
+     K6 and K7 fail).
 
-RESULT. Read with one classification, the vertex composition rule gives
-the common mode the weight 1: its own vents read whole, and the
-invariant part of the Albert traversal. The 27 would need the common
-mode to read the 26, a name, as a knot does. The weight 1 is the
-rule's, not the node's reading. The node has no response of its own
-for a vertex weight to compose onto. It reads the carrier once,
-through the lepton circulant it counts
-(tests/probes/common_mode_count.py). The rule's weight 1 would put G
-at -1.92 standard deviations from the recommended value. The count
-puts it at -2.43. Both distances depend on the rule used to combine
-the measurements (tests/audit/boundary_reading_scan.py).
+RESULT. Read with one classification, the vertex composition rule gives the common mode the weight 1:
+its own vents read whole, and the invariant part of the Albert traversal. The 27 would need the
+common mode to read the 26, a name, as a knot does. The weight 1 is the rule's, not the node's reading.
+The node has no response of its own for a vertex weight to compose onto. It reads the
+carrier once, through the lepton circulant it counts
+(tests/probes/common_mode_count.py). The rule's weight 1 would put G at -1.92 standard deviations
+from the recommended value. The count puts it at -2.43. Both distances depend on the rule used to
+combine the measurements (tests/audit/boundary_reading_scan.py).
 
 Usage: python3 tests/probes/common_mode_weight.py
 """

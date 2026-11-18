@@ -1,11 +1,10 @@
 """
 test_parameter_ledger.py: freeze the parameter audit's computed facts.
 
-What is frozen: the impedance depth identity, the probes' depth at
-kappa = 1 against the sextic that the committed sign's depth 3 needs,
-the depth independence of the record area, the factor
-between C_EFF and the record closure's xi0/l_Pl, and the equality of
-two of the healing conventions on the clock.
+What is frozen: the impedance depth identity, the probes' depth at kappa = 1 against the sextic that
+the committed sign's depth 3 needs, the depth independence of the record area, the factor
+between C_EFF and the record closure's xi0/l_Pl, and the equality of two of the healing conventions
+on the clock.
 """
 
 import pytest
@@ -33,7 +32,7 @@ def test_gravity_does_not_see_the_depth(audit):
 
 
 def test_c_eff_two_roles_split(audit):
-    assert audit["xi0_closure"] / audit["C_EFF"] == pytest.approx(3.84, abs=0.05)
+    assert audit["xi0_closure"] / audit["C_EFF"] == pytest.approx(3.86, abs=0.05)
     assert audit["conv_match"] < 1e-12
 
 

@@ -1,42 +1,33 @@
 """
 selector_theorem.py (Gate 4): the selector space is BINARY,
-and one of the two is already dead.
+and lepton closure excludes one of the two.
 
-THE THEOREM (finite group theory, verified exhaustively below):
-an idempotent probability measure on Z3 (p * p = p under Z3
-convolution) must be the uniform measure on a SUBGROUP.  Z3 has
-exactly two subgroups: {e} and Z3 itself.  Hence exactly TWO
-selectors exist:
+THE THEOREM (finite group theory, verified exhaustively below): an idempotent probability measure on
+Z3 (p * p = p under Z3
+convolution) must be the uniform measure on a SUBGROUP.  Z3 has exactly two subgroups: {e} and Z3 itself.
+Hence exactly TWO selectors exist:
 
     delta_e  (uniform on {e}):  KEEPS the label   (kappa != 0 class)
     Haar     (uniform on Z3):   ERASES the label  (protected forgetting)
 
-Proof sketch (also checked numerically): in Z3 Fourier space,
-convolution is multiplication, so idempotence means p_hat(q)^2 =
-p_hat(q), i.e. p_hat(q) in {0, 1}.  Normalisation forces
-p_hat(0) = 1. Reality forces p_hat(1) = p_hat(2).  The only choices
-are (1,0,0) = Haar and (1,1,1) = delta_e.  QED.
+Proof sketch (also checked numerically): in Z3 Fourier space, convolution is multiplication, so
+idempotence means p_hat(q)^2 = p_hat(q), i.e. p_hat(q) in {0, 1}.  Normalisation forces
+p_hat(0) = 1. Reality forces p_hat(1) = p_hat(2).  The only choices are (1,0,0) = Haar and (1,1,1) = delta_e.  QED.
 
-WHY IDEMPOTENT IS THE RIGHT CLASS (the one labeled definition):
-a selector applied twice must equal itself applied once. A
-"selection" that keeps changing under reapplication is dynamics,
-not selection.  A weighted twirl is the example: not idempotent,
-hence not a selector.
+WHY IDEMPOTENT IS THE RIGHT CLASS (the one labeled definition): a selector applied twice must equal
+itself applied once. A
+"selection" that keeps changing under reapplication is dynamics, not selection.  A weighted twirl is
+the example: not idempotent, hence not a selector.
 
-THE CLOSURE: the delta_e branch is the label keeping branch. The
-three gates applied to the survivors KILL it on observables: it
-fails lepton closure (the "localize G2 first" family). Haar =
-protected forgetting is therefore the UNIQUE viable selector. This
-is not a preference. The alternative set has exactly one other
-element, and computation excludes it.
+THE CLOSURE: the delta_e branch is the label keeping branch. The three gates applied to the
+survivors exclude it on observables: it fails lepton closure (the "localize G2 first" family). Haar
+= protected forgetting is therefore the UNIQUE viable selector. The alternative set has exactly one
+other element, and computation excludes it.
 
-STATUS: Gate 4 closes MODULO one labeled definition (selection =
-idempotent Z3-equivariant measure).  Gate 4 does not need the wall
-datum derived from 4d dynamics. Given the definition of selection,
-the rest is a two element check, so the definition is the only
-point open to objection.
+STATUS: Gate 4 closes with selection defined as an idempotent Z3-equivariant measure.  It does not
+need the wall datum derived from 4d dynamics. Given that definition, the rest is a two element check.
 
-Usage: python3 selector_theorem.py
+Usage: python3 tests/probes/selector_theorem.py
 """
 
 

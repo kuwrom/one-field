@@ -1,50 +1,38 @@
-"""dust_gate_state.py: what the amount's state would need to pass the dust gate.
+"""What the amount's state would need to pass the dust gate.
 
-THE QUESTION. dust_gate.py closes the classical route: the carrier
-carries no conserved current with a mean density in the empty field.
-The remaining dynamical route is the amount's stress in a state, the
-induced level.  For any ensemble of quanta the stress follows from the
-quanta's dispersion and occupation, so the dust gate becomes a
-condition on the state.  This probe states that condition.
+THE QUESTION. dust_gate.py closes the classical route: the carrier carries no conserved current with
+a mean density in the empty field. The remaining dynamical route is the amount's stress in a state,
+the induced level.  For any ensemble of quanta the stress follows from the quanta's dispersion and occupation,
+so the dust gate becomes a condition on the state.  This probe states that condition.
 
 THE BOUNDS (dark_sector.py, THE DUST GATE; arXiv:1601.05097, 99.7%):
 |w| < 0.0024 and c_s^2 < 3.2e-6 at recombination.
 
 STATEMENTS (the numbers below check each one).
 
-  S1 (a massless amount cannot pass, in any state).  An isotropic
-     ensemble of massless quanta has a traceless stress, w = 1/3
-     exactly. A homogeneous massless mode gives w = 1. Frozen gradient
-     energy gives w = -1/3.  A mixture crosses w = 0 only for an
-     instant: radiation dilutes as a^-4 and gradients as a^-2, so at the
-     crossing dw/dln a = -1/3, and w leaves the band within
+  S1 (a massless amount cannot pass, in any state).  An isotropic ensemble of massless quanta has a
+     traceless stress, w = 1/3 exactly. A homogeneous massless mode gives w = 1. Frozen gradient
+     energy gives w = -1/3.  A mixture crosses w = 0 only for an instant: radiation dilutes as a^-4
+     and gradients as a^-2, so at the crossing dw/dln a = -1/3, and w leaves the band within
      |Delta ln a| = 0.0072 of it.
 
-  S2 (a massive amount passes only if cold).  For quanta of mass m with
-     momenta p, w = <p^2/(3 E^2)> and, for a collisionless ensemble,
-     c_s^2 is of order <v^2>/3.  The w bound needs v_rms < 0.085 c. The
-     c_s^2 bound needs v_rms < 3.1e-3 c (about 930 km/s) at
-     recombination.  A coherent massive mode passes for m much larger
-     than the Hubble rate.
+  S2 (a massive amount passes only if cold).  For quanta of mass m with momenta p, w = <p^2/(3 E^2)> and,
+     for a collisionless ensemble, c_s^2 is of order <v^2>/3.  The w bound needs v_rms < 0.085 c.
+     The c_s^2 bound needs v_rms < 3.1e-3 c (about 930 km/s) at
+     recombination.  A coherent massive mode passes for m much larger than the Hubble rate.
 
-  S3 (never thermal).  A real scalar that shared the plasma's
-     temperature and decoupled above every Standard Model threshold
-     carries Delta N_eff = (4/7)(11/4)^(4/3) (g0/g_dec)^(4/3) = 0.027
-     with g0 = 43/11 and g_dec = 106.75, so 182 of them carry 4.9,
-     against N_eff = 2.99 +- 0.17 (Planck 2018, arXiv:1807.06209).  The
-     amount couples through the common mode alone, where the
-     scattering rate over the expansion rate is of order (T/M_Pl)^3.
-     That ratio is below one at every temperature below the boundary,
-     so the amount does not thermalize. Its occupation is an input of
-     the state, not an output of thermal contact.
+  S3 (never thermal).  A real scalar that shared the plasma's temperature and decoupled above every
+     Standard Model threshold carries Delta N_eff = (4/7)(11/4)^(4/3) (g0/g_dec)^(4/3) = 0.027 with
+     g0 = 43/11 and g_dec = 106.75, so 182 of them carry 4.9, against N_eff = 2.99 +- 0.17 (Planck 2018, arXiv:1807.06209).
+     The amount couples through the common mode alone, where the
+     scattering rate over the expansion rate is of order (T/M_Pl)^3. That ratio is below one at
+     every temperature below the boundary, so the amount does not thermalize. Its occupation is an
+     input of the state, not an output of thermal contact.
 
-RESULT.  The induced route passes the gate only if the amount has a mass
-and a velocity dispersion below 3e-3 c at recombination, or is a
-coherent massive mode.  Mass and occupation are species data of the
-amount, and the framework does not name them. The route reopens only
-if a closure fixes them.  Light at the regulator (dark_sector.py, the
-gravity ledger) means m far below M_b, not m = 0, so it does not
-conflict with a cold amount.
+RESULT.  The induced route passes the gate only if the amount has a mass and a velocity dispersion
+below 3e-3 c at recombination, or is a coherent massive mode.  Mass and occupation are species data
+of the amount, and the framework does not name them.  Light at the regulator (dark_sector.py, the
+gravity ledger) means m far below M_b, not m = 0, so it does not conflict with a cold amount.
 
 Usage: python3 tests/probes/dust_gate_state.py     (instant)
 """
@@ -92,7 +80,7 @@ def run(report=print):
            f"{c['total']:.2f}, {c['sigmas']:.0f} sigma of the Planck bound. Coupled through the common mode alone "
            "the amount does not thermalize below the boundary")
     report("RESULT: the induced route needs a mass and a cold state for the amount, species data the "
-           "framework does not name. It reopens only if a closure fixes them.")
+           "framework does not name.")
     return dict(s1=a, s2=b, s3=c)
 
 

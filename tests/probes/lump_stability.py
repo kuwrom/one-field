@@ -1,41 +1,38 @@
 """The lump in all three components: what binds it, what makes it a clock.
 
-lump_in_empty_field.py solves the lump on the clock orientation. This
-probe examines the other directions: the second variation of E - mu N
-on the lump in all six real components, the lump at g1 = 0, the
-potential on every internal orientation, and the ground state at fixed
-N reached from random three component data.
+lump_in_empty_field.py solves the lump on the clock orientation. This probe examines the other directions:
+the second variation of E - mu N on the lump in all six real components, the lump at g1
+= 0, the potential on every internal orientation, and the ground state at fixed N reached from
+random three component data.
 
-PREMISES. The nonrelativistic limit of the carrier (m = hbar = 1), the
-self-bound sign of self_bound_vacuum.py (g0 = -1, g1 = 1/sqrt 2,
-kappa = 1), the empty field outside the lump.
+PREMISES. The nonrelativistic limit of the carrier (m = hbar = 1), the self-bound sign of
+self_bound_vacuum.py (g0 = -1, g1 = 1/sqrt 2, kappa = 1), the empty field outside the lump.
 
 STATEMENTS (the numbers below check each one).
 
   S1 (second variation). With x = (Re psi, Im psi) and W(r) the real
      Hessian of w - mu |psi|^2 on the profile, the operator in the
-     partial wave l is L_l = -d^2/dr^2 + l(l+1)/r^2 + W(r) on r x.
-     On the lump: one negative eigenvalue (l = 0, the amplitude
-     direction), one zero at l = 0 (the phase), one zero at l = 1
-     (translation), and nothing else at or below zero. With dN/dmu < 0
-     on the branch this is the stable count (Grillakis, Shatah,
-     Strauss). Every relative direction is positive, so the lump is a
-     minimum of the energy at fixed N against every change of internal
-     orientation.
-  S2 (what binds). At g1 = 0 the lump exists with a = g0/2 and its
-     l = 0 kernel is five dimensional: the phase and the four relative
-     rotations of U(3). The common term binds. The g1 term locks the
+     partial wave l is L_l = -d^2/dr^2 + l(l+1)/r^2 + W(r) on r x. On the lump: one negative
+     eigenvalue (l = 0, the amplitude direction), one zero at l = 0 (the phase), one zero at l = 1 (translation),
+     and nothing else at or below zero. With dN/dmu < 0 on the branch this is the
+     stable count (Grillakis, Shatah, Strauss). Every relative direction is positive, so the lump is
+     a minimum of the energy at fixed N against every change of internal orientation.
+  S2 (what binds). At g1 = 0 the lump exists with a = g0/2 and its l = 0 kernel is five dimensional:
+     the phase and the four relative rotations of U(3). The common term binds. The g1 term locks the
      orientation to the clock and opens the relative gaps.
-  S3 (bounded). Over internal orientations the quartic coefficient is
-     lowest on the clock, where it is a = g0/2 - g1/6. With the sextic
-     the carrier potential U = (m c^2/2) R + w is nonnegative on every
+  S3 (bounded). Over internal orientations the quartic coefficient is lowest on the clock, where it
+     is a = g0/2 - g1/6. With the sextic the carrier potential U = (m c^2/2) R + w is nonnegative on every
      orientation iff m c^2 >= 2 |mu0|. Then the empty field is the
      global minimum.
-  S4 (the clock is reached). In one dimension, gradient flow at fixed N
-     from smooth random three component data ends on the clock lump.
-     One Z3 Fourier mode carries the norm (q = 1, and q = 2 from the
-     conjugate data, which is degenerate with it), and the energy equals
-     that of the closed form lump.
+  S4 (the clock is reached). In one dimension, gradient flow at fixed N from smooth random three
+     component data ends on the clock lump. One Z3 Fourier mode carries the norm (q = 1, and q = 2
+     from the conjugate data, which is degenerate with it), and the energy equals that of the closed
+     form lump.
+
+RESULT. Computed on the self bound sign. The second variation has the stable count with every
+relative direction positive, and at g1 = 0 the lump still binds, so the common term binds and the g1
+term makes the clock. Gradient flow at fixed N from random data ends on the clock lump,
+and the empty field is the global minimum iff m c^2 >= 2|mu0|.
 
 Usage: python3 tests/probes/lump_stability.py     (about ten seconds)
 """

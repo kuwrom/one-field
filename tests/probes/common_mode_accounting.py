@@ -1,65 +1,49 @@
 """The common mode as the account of the closures, every object read at depth four.
 
-THE QUESTION. The background is no separate object: "if you account for
-every interference, the effect of the objects that close is seen in the
-background as bias". Read that way the common mode carries no vertex
-weight of its own. Its depth four content is what the closures do at
-depth four. Which object of a closure does it read, over which closures,
-and with which sign? The criteria are fixed before G is read: (1) every
-closure the carrier moves is accounted for, each wave once; (2) the
-object and the sign come from one classification; (3) the anchor's
-inversion is not counted twice.
+THE QUESTION. The background is no separate object: "if you account for every interference, the
+effect of the objects that close is seen in the background as bias". Read that way the common mode
+carries no vertex weight of its own. Its depth four content is what the closures do at depth four.
+Which object of a closure does it read, over which closures, and with which sign? The criteria are
+fixed before G is read: (1) every closure the carrier moves is accounted for, each wave once; (2)
+the object and the sign come from one classification; (3) the anchor's inversion is not counted twice.
 
-PREMISES. P1 the solved web after the full chain. Every response is
-d ln(x)/dL at the carrier L = (alpha/2pi)^2, measured by scaling the
-carrier and solving again (tests/audit/carrier_ledger.py). P2 a
-closure's amplitudes psi_k = +-sqrt(m_k), read in M_b units. Its Z3
+PREMISES. P1 the solved web after the full chain. Every response is d ln(x)/dL at the carrier L = (alpha/2pi)^2,
+measured by scaling the carrier and solving again (tests/audit/carrier_ledger.py). P2
+a closure's amplitudes psi_k = +-sqrt(m_k), read in M_b units. Its Z3
 parts are the q = 0 power |mean psi|^2, the harmonic power (the q = 1, 2
-channels) and their sum, the mean rate. P3 a live base is "the same
-wave reached through another node" (root.py, Ledger). P4 the common
+channels) and their sum, the mean rate. P3 a live base is "the same wave reached through another
+node" (root.py, Ledger). P4 the common
 mode's depth one edges are the powers |v_q|^2 = E[v^2] of the relative
-channels q = 1, 2 of the forgotten harmonic, normalized by Pv^2P = 1
-(root.py, THE COMMON MODE).
+channels q = 1, 2 of the forgotten harmonic, normalized by Pv^2P = 1 (root.py, THE COMMON MODE).
 
 STATEMENTS (the numbers below check each one).
 
-  A1 (the closures). The carrier moves the lepton circulant through its
-     three rates. The quark triplets move only as followers: m_c is
-     (217/18) m_mu, m_t follows m_tau, m_b and m_s are Koide constraints
-     on them. No quark rate reads the action's 16 (only v_EW does).
-     Their responses, -32.3 for (c,b,t) and -37.3 for (s,c,b), are the
-     lepton response seen through ratios. By P3 they are the same wave,
-     so they are counted once. Counting them again gives 96.6 units.
-  A2 (the objects). On the depth four lepton closure the q = 0 power
-     falls by 27.00 L, the mean rate by 30.76 L, the harmonic power by
-     34.51 L. The normalized harmonic power falls by 7.50 L: Pv^2P =
-     1 - 1.01e-5. That is the object the common mode's own edges read
-     (P4). The 27 is the q = 0 part alone. A transfer of what the
-     closure sheds moves its whole power, 30.76. The node's own edges
-     read 7.50 with their own sign. No classification gives the q = 0
-     part alone.
-  A3 (the anchor). M_b is inverted from the measured m_e with its
-     depth four term in it, and moves by +0.55 L. The inversion fixes
-     the unit and puts the shed power nowhere. Every response above is
-     read in that moving unit, so nothing is counted twice.
-  A4 (the test). With the node's edges read at depth four, common_mode
-     = Pv^2P = 1 - 7.50 L and G = 6.673936e-11. That is -2.43
-     standard deviations from the recommended value, +0.18 with a
-     spread added to each input, and -0.63 against the median. The
-     transfer of the whole shed power gives -0.13, +1.50, +0.87. The
-     q = 0 part gives -0.36, +1.37, +0.72. The rule's weight 1 gives
-     -1.92, +0.47, -0.29. The ranking reverses with the rule used to
-     combine the measurements.
+  A1 (the closures). The carrier moves the lepton circulant through its three rates. The quark
+     triplets move only as followers: m_c is (217/18) m_mu, m_t follows m_tau, m_b and m_s are Koide
+     constraints on them. No quark rate reads the action's 16 (only v_EW does). Their responses,
+     -32.3 for (c,b,t) and -37.3 for (s,c,b), are the lepton response seen through ratios. By P3
+     they are the same wave, so they are counted once. Counting them again gives 96.6 units.
+  A2 (the objects). On the depth four lepton closure the q = 0 power falls by 27.00 L, the mean rate
+     by 30.76 L, the harmonic power by 34.51 L. The normalized harmonic power falls by 7.50 L: Pv^2P
+     = 1 - 1.01e-5. That is the object the common mode's own edges read (P4). The 27 is the q = 0
+     part alone. A transfer of what the closure sheds moves its whole power, 30.76. The node's own
+     edges read 7.50 with their own sign. No classification gives the q = 0 part alone.
+  A3 (the anchor). M_b is inverted from the measured m_e with its depth four term in it, and moves
+     by +0.55 L. The inversion fixes the unit and puts the shed power nowhere. Every response above
+     is read in that moving unit, so nothing is counted twice.
+  A4 (the test). With the node's edges read at depth four, common_mode = Pv^2P = 1 - 7.50 L and G = 6.673936e-11.
+     That is -2.43 standard deviations from the recommended value, +0.18 with a spread
+     added to each input, and -0.63 against the median. The transfer of the whole shed power gives -0.13, +1.50, +0.87.
+     The q = 0 part gives -0.36, +1.37, +0.72. The rule's weight 1 gives -1.92, +0.47, -0.29.
+     The ranking reverses with the rule used to combine the measurements.
 
-RESULT. The +27 has no classification behind it. It is the q = 0 part
-of a shed whose whole is 30.76. One classification reads the common
-mode's own edges on the depth four closure. That gives the normalized
-harmonic power, with the sign of the edges: Pv^2P = 1 - 7.50 L. It
-needs no transfer principle and no edge of its own to the carrier. The
-transfer reading needs the principle that the shed power reappears in
-the background. The depth two factor and the quark depth one terms
-break that principle, unless losses through a named channel stay in
-the background. G does not decide between the two readings.
+RESULT. The +27 has no classification behind it. It is the q = 0 part of a shed whose whole is 30.76.
+One classification reads the common mode's own edges on the depth four closure. That gives
+the normalized harmonic power, with the sign of the edges: Pv^2P = 1 - 7.50 L. It needs no transfer
+principle and no edge of its own to the carrier. The transfer reading needs the principle that the
+shed power reappears in the background. The depth two factor and the quark depth one terms break
+that principle, unless losses through a named channel stay in the background. G does not decide
+between the two readings.
 
 Usage: python3 tests/probes/common_mode_accounting.py     (about 20 s)
 """

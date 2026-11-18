@@ -1,63 +1,55 @@
 """Orbital lock: can a component direction be tied to a spatial one?
 
-PREMISES. The committed substrate (tests/substrate/nls_soliton.py):
-three complex components psi_a, spatial scalars, energy
+PREMISES. The committed substrate (tests/substrate/nls_soliton.py): three complex components psi_a,
+spatial scalars, energy
 
     E = int { 1/2 sum_a |grad psi_a|^2 + (g0/2) rho_tot^2
               + g1 sum_k rho_k Re(conj(psi_{k+1}) psi_{k+2}) },
 
-g1 = g0/sqrt(2) > 0, alpha = 0. Exact symmetry: G_int x SO(3) x
-translations x Galilean boosts, with G_int = S3 x U(1) (cyclic Z3 on
-the index, the reflection a -> -a at alpha = 0) and time reversal.
+g1 = g0/sqrt(2) > 0, alpha = 0. Exact symmetry: G_int x SO(3) x translations x Galilean boosts, with
+G_int = S3 x U(1) (cyclic Z3 on the index, the reflection a -> -a at alpha = 0) and time reversal.
 The only continuous internal factor is the global U(1).
 
 STATEMENTS (proof sketches; the numbers below check them):
 
-  L1 (Schur). SO(3) acts on no internal index, so every invariant
-     coefficient tensor C^A_ij equals c^A delta_ij: no local term, and
-     no correlation function of a rotation symmetric state, ties a
+  L1 (Schur). SO(3) acts on no internal index, so every invariant coefficient tensor C^A_ij equals
+     c^A delta_ij: no local term, and no correlation function of a rotation symmetric state, ties a
      component index to a spatial one.
-  T2 (no isotropic lock). SO(3) is simple and not virtually abelian,
-     G_int is virtually abelian. By Goursat a stabilizer projecting
-     onto SO(3) contains {1} x SO(3). A locked state has a proper
+  T2 (no isotropic lock). SO(3) is simple and not virtually abelian, G_int is virtually abelian. By
+     Goursat a stabilizer projecting onto SO(3) contains {1} x SO(3). A locked state has a proper
      closed spatial residual H: axial (inside O(2)) or T, O.
-  T3 (locks break translations). Invariance under translations modulo
-     G_int forces a common plane wave (R^3 connected, U(1) the only
-     continuous factor): uniform in its rest frame, hence unlocked.
+  T3 (locks break translations). Invariance under translations modulo G_int forces a common plane
+     wave (R^3 connected, U(1) the only continuous factor): uniform in its rest frame, hence unlocked.
   T4 (global minimum). Wolstenholme: g1-term >= -(g1/2) e2(rho) >=
      -(g1/6) rho_tot^2 pointwise, so E - E_clock >= 1/2 int |grad psi|^2
      at fixed N. Every locked state costs at least its gradient energy.
-  B  (boost). In the rest frame sum_a rho_a u_a = 0 with rho_a > 0, so
-     T_ij = sum_a rho_a u_a^i u_a^j has rank <= 2 for ANY densities.
+  B  (boost). In the rest frame sum_a rho_a u_a = 0 with rho_a > 0, so T_ij = sum_a rho_a u_a^i
+     u_a^j has rank <= 2 for ANY densities.
 
 RESULT (numbers from run()):
 
-  1. Bilinear coefficient tensors t_{ab,ij}: Z3 x SO(3) has 3
-     invariants, all spatially delta. Twisted C3 (index shift with a
-     120 degree turn about (1,1,1)): 27, neutral contractions
-     anisotropic at O(1). Twisted T (add the axis half turns): 9,
-     locked per component but every neutral contraction is delta.
-  2. Rest frame tensor s_min/s_max <= 2e-16. The Z3 counterflow gives
-     T = (3/2) rho Q^2 (1 - n n), uniaxial.  3. T4 bound holds.
-  4. Counterflow q = (Q,0), (0,Q), (-Q,-Q), Q = 2 pi/L: ansatz excess
-     1/2 rho sum q^2 + (3/2) g1 rho^2 to 1e-15. Residual after
-     per component mu 0.707, 0.354 at g1/2 (not stationary). Gradient
-     flow changes the windings through nodes, relaxed excess 1.098
-     (L = 8), 0.340 (L = 16): a wall remnant, no bulk locked phase.
-  5. Explicit triad locks about the clock, kappa = 0.3, p = 0.1:
-     kinetic, generic C3 triad: phonon 17%, relative branch 37%
-     anisotropy, p-independent. Density gradient (boost invariant),
-     generic: phonon anisotropy ~ p^2 (rho_s = rho by boosts), relative
-     branch 43%. Orthonormal triad (residual T): phonon ~ p^2
+  1. Bilinear coefficient tensors t_{ab,ij}: Z3 x SO(3) has 3 invariants, all spatially delta.
+     Twisted C3 (index shift with a 120 degree turn about (1,1,1)): 27, neutral contractions
+     anisotropic at O(1). Twisted T (add the axis half turns): 9, locked per component but every
+     neutral contraction is delta.
+  2. Rest frame tensor s_min/s_max <= 2e-16. The Z3 counterflow gives T = (3/2) rho Q^2 (1 - n n), uniaxial.
+     3. T4 bound holds.
+  4. Counterflow q = (Q,0), (0,Q), (-Q,-Q), Q = 2 pi/L: ansatz excess 1/2 rho sum q^2 + (3/2) g1
+     rho^2 to 1e-15. Residual after per component mu 0.707, 0.354 at g1/2 (not stationary). Gradient
+     flow changes the windings through nodes, relaxed excess 1.098 (L = 8), 0.340 (L = 16): a wall remnant,
+     no bulk locked phase.
+  5. Explicit triad locks about the clock, kappa = 0.3, p = 0.1: kinetic, generic C3 triad: phonon 17%,
+     relative branch 37% anisotropy, p-independent. Density gradient (boost invariant), generic:
+     phonon anisotropy ~ p^2 (rho_s = rho by boosts), relative branch 43%. Orthonormal
+     triad (residual T): phonon ~ p^2
      (kinetic) or p^4 (density): anisotropy only at rank four.
   6. p-wave pair operator Phi_c = eps_abc psi_a grad psi_b: boost
      invariant to 1e-15, zero on a common twist, and sum |Phi_c|^2 =
      rho^2 sum_{a<b} |q_a - q_b|^2 on a counterflow. Lambda sum |Phi|^2
-     makes the relative stiffness rho/2 + 3 lambda rho^2, soft at
-     lambda = -1/(6 rho), and its minimum is again a coplanar lock.
+     makes the relative stiffness rho/2 + 3 lambda rho^2, soft at lambda = -1/(6 rho), and its
+     minimum is again a coplanar lock.
 
-No parameter is fitted. kappa = 0.3 and lambda are probes of a
-hypothetical term, not substrate values.
+No parameter is fitted. kappa = 0.3 and lambda are probes of a hypothetical term, not substrate values.
 
 Usage: python3 tests/probes/orbital_lock.py
 """
@@ -256,8 +248,8 @@ def triad(beta):
 def triad_spectrum(p, E, kappa, kind, phi, A, B):
     """Positive BdG frequencies with an explicit lock term.
 
-    kind 'kinetic': kappa sum_a (e_a.grad conj psi_a)(e_a.grad psi_a).
-    kind 'density': kappa sum_a (e_a.grad rho_a)^2 (boost invariant).
+    kind 'kinetic': kappa sum_a (e_a.grad conj psi_a)(e_a.grad psi_a). kind 'density': kappa sum_a
+    (e_a.grad rho_a)^2 (boost invariant).
     """
     Aa = A + np.eye(3) * (p @ p) / 2
     Bb = B.copy()

@@ -1,52 +1,40 @@
 """The scope of "coherence carries one flow": the initial state, not every time.
 
-THE QUESTION. The dust reading (dark_sector.py, T10) reads the amount
-as a count with no pressure: "kinetic pressure needs constituents
-moving against the common frame, and coherence carries one flow, the
-frame of the state it was left in". Halos are held up by velocity
-dispersion. Is "one flow" a statement about the state the amount is
-left in, or about every later time? Which reading does the count
-support?
+THE QUESTION. The dust reading (dark_sector.py) reads the amount as a count with no pressure:
+"kinetic pressure needs constituents moving against the common frame, and coherence carries one flow,
+the frame of the state it was left in". Halos are held up by velocity dispersion. Is "one
+flow" a statement about the state the amount is left in, or about every later time? Which reading
+does the count support?
 
-PREMISES. P1 the amount is a count conserved per comoving volume that
-couples only through the common mode (dark_sector.py): no pressure, no
-collisions, every element moving on its own. P2 the plane wave
-growing mode of a cold count in one dimension, the Zel'dovich map
-x(q, s) = q + s sin q, with s the growth of the perturbation. The map
-is exact for one dimensional pressureless collisionless motion before
-and after the first crossing. P3 the alternative reading, one
-velocity at every place at every time: the pressureless flow that
-stays single valued is the adhesion limit, where crossing elements
-stick and the flow carries no dispersion.
+PREMISES. P1 the amount is a count conserved per comoving volume that couples only through the
+common mode (dark_sector.py): no pressure, no collisions, every element moving on its own. P2 the
+plane wave growing mode of a cold count in one dimension, the Zel'dovich map x(q, s) = q + s sin q,
+with s the growth of the perturbation. The map is exact for one dimensional pressureless
+collisionless motion before and after the first crossing. P3 the alternative reading, one velocity
+at every place at every time: the pressureless flow that stays single valued is the adhesion limit,
+where crossing elements stick and the flow carries no dispersion.
 
 STATEMENTS (the numbers below check each one).
 
-  O1 (the state left in). For s < 1 every place holds one element of
-     the count: one stream, one velocity, local dispersion at the cell
-     width (9e-4). The count is one flow.
-  O2 (the first fold). At s = 1 the map's Jacobian 1 + s cos q
-     vanishes at q = pi and the single valued velocity gradient
-     diverges. At that point, a finite time in, the count stops being a
+  O1 (the state left in). For s < 1 every place holds one element of the count: one stream, one velocity,
+     local dispersion at the cell width (9e-4). The count is one flow.
+  O2 (the first fold). At s = 1 the map's Jacobian 1 + s cos q vanishes at q = pi and the single
+     valued velocity gradient diverges. At that point, a finite time in, the count stops being a
      flow field.
-  O3 (the count folds). At s = 3 the count holds three streams over
-     0.51 of the period, carrying 0.87 of the mass, with a local
-     velocity dispersion of 0.49 of the perturbation's velocity
-     amplitude there (single stream places: the cell width, 2e-4), and
-     no pressure: the dispersion is the phase mixing of one cold sheet.
-  O4 (one flow at every time fails). Held single valued at every time,
-     the same count must stick where it crosses (P3), and the folded
-     region carries no dispersion: one velocity at a place has none,
-     against O3's 0.49. A pressureless count then cannot supply a
-     halo's dispersion. A field level coherent state could supply it
-     only through quantum pressure, below a de Broglie length set by a
-     mass the framework does not name (dust_gate_state.py S1).
+  O3 (the count folds). At s = 3 the count holds three streams over 0.51 of the period, carrying
+     0.87 of the mass, with a local velocity dispersion of 0.49 of the perturbation's velocity
+     amplitude there (single stream places: the cell width, 2e-4), and no pressure: the dispersion
+     is the phase mixing of one cold sheet.
+  O4 (one flow at every time fails). Held single valued at every time, the same count must stick
+     where it crosses (P3), and the folded region carries no dispersion: one velocity at a place has none,
+     against O3's 0.49. A pressureless count then cannot supply a halo's dispersion. A field
+     level coherent state could supply it only through quantum pressure, below a de Broglie length
+     set by a mass the framework does not name (dust_gate_state.py S1).
 
-RESULT. "Coherence carries one flow" is a statement about the state
-the amount is left in: a cold sheet, one stream at each place. The
-count's own dynamics folds that sheet, and the folded count carries
-the dispersion halos show, with no pressure, as cold dark matter does.
-Read as one flow at every time, it fails at the first fold. The
-statement is a reading whose scope is the initial state.
+RESULT. "Coherence carries one flow" is a statement about the state the amount is left in: a cold sheet,
+one stream at each place. The count's own dynamics folds that sheet, and the folded count
+carries the dispersion halos show, with no pressure, as cold dark matter does. Read as one flow at
+every time, it fails at the first fold. The statement is a reading whose scope is the initial state.
 
 Usage: python3 tests/probes/one_flow_scope.py
 """

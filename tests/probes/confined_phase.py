@@ -1,41 +1,32 @@
 """
-confined_phase.py: the layer bridge test (substrate verification
-ledger entry #1. Derivation program D6 of the edge grammar (tests/audit/edge_grammar.py)).
+The layer bridge test, from the substrate to the
+edge grammar (tests/audit/edge_grammar.py).
 
-SCOPE.  The web's statistics/Skyrmion chain passes through a
-CONFINED TOPOLOGICAL PHASE of the substrate (unbroken Z3 centre). The
-WZ citation, winding quantization and the substrate web bridge all
-assume it. knot_charge.py showed that the substrate theory alone
-protects nothing, so if any protection exists it is in the confined
-phase.  This probe defines an executable order parameter and
+SCOPE.  The web's statistics/Skyrmion chain passes through a CONFINED TOPOLOGICAL PHASE of the
+substrate (unbroken Z3 centre). The WZ citation, winding quantization and the substrate web bridge
+all assume it. knot_charge.py showed that the substrate theory alone protects nothing, so if any
+protection exists it is in the confined phase.  This probe defines an executable order parameter and
 measures it in the saturated knot regime.
 
-THE ORDER PARAMETER (Z3 disorder operator, exact lattice form).  The
-triality charged field is the relative mode p1 (Z3 Fourier q = 1).
-Its phase chi = arg(p1) carries the charged direction, and the
-disorder operator W(C) = <exp(i * winding of chi around C)> obeys an
-AREA law exactly when vortex lines of chi proliferate: in the dilute
-vortex gas, ln W(a) ~ -c * rho_v * a^2, with rho_v the vortex line
-density.  The executable order parameter is therefore rho_v itself,
-measured EXACTLY: the fraction of elementary plaquettes (all three
-orientations) whose wrapped phase circulation is nonzero, the
-standard lattice vortex detector. No sampling, every plaquette is
-counted.  rho_v > 0 in the saturated regime -> area law -> the
-disorder signature confinement needs. rho_v = 0 -> perimeter law
-(W = 1 for every contractible loop) -> the classical configuration
-is topologically TRIVIAL in the charged sector.
+THE ORDER PARAMETER (Z3 disorder operator, exact lattice form).  The triality charged field is the
+relative mode p1 (Z3 Fourier q = 1). Its phase chi = arg(p1) carries the charged direction, and the
+disorder operator W(C) = <exp(i * winding of chi around C)> obeys an AREA law exactly when vortex
+lines of chi proliferate: in the dilute vortex gas, ln W(a) ~ -c * rho_v * a^2, with rho_v the
+vortex line density.  The executable order parameter is therefore rho_v itself, measured EXACTLY:
+the fraction of elementary plaquettes (all three orientations) whose wrapped phase circulation is nonzero,
+the standard lattice vortex detector. No sampling, every plaquette is counted.  rho_v > 0
+in the saturated regime -> area law -> the disorder signature confinement needs. rho_v = 0 ->
+perimeter law (W = 1 for every contractible loop) -> the classical configuration is topologically
+TRIVIAL in the charged sector.
 
-EPOCHS.  t = 0 (imprinted knot: the unit texture forces a charged
-vortex ring, the detector's positive control, verified by an exact
-winding count around the ring). t = 2 (halfway through the collapse, node event
-epoch). t = 8 (the saturated B = 0 endpoint). And a g1 = 0 control
-at t = 8.
+EPOCHS.  t = 0 (imprinted knot: the unit texture forces a charged vortex ring, the detector's
+positive control, verified by an exact winding count around the ring). t = 2 (halfway through the collapse,
+node event epoch). t = 8 (the saturated B = 0 endpoint). And a g1 = 0 control at t = 8.
 
-MEASUREMENT.  The entry test is executable: a defined order parameter,
-measured exactly, with a positive control and a coupling control,
-frozen in CI.  The Gaussian excitation gap and classical area law are
-measured.  Quantum topological order diagnostics use spectra on distinct
-backgrounds and finite size scaling.
+MEASUREMENT.  The entry test is executable: a defined order parameter, measured exactly, with a
+positive control and a coupling control, frozen in CI.  The Gaussian excitation gap and classical
+area law are measured.  Quantum topological order diagnostics use spectra on distinct backgrounds
+and finite size scaling.
 
 SYNTHESIS (the four probe chain that carries the entry test):
   * effective_action.py: the stabilizing quartic exists given the gap.
@@ -44,41 +35,30 @@ SYNTHESIS (the four probe chain that carries the entry test):
     linear response = the quantum quasiparticle spectrum at that order).
   * this probe: the classical disorder signature is measured (area law).
   * substrate_depth.py: the depth rho xi^3 is bounded from below.
-Beyond Gaussian order a node event is a finite action excursion,
-suppressed as exp(-c rho xi^3). The diluteness rho xi^3 is a
-substrate depth parameter the web does not fix.  READ AS A PREDICTION:
-stable fermionic matter exists, so through the closed implication chain
-the framework requires the substrate to be a deep condensate
-(rho xi^3 >> 1). Any independent measure of substrate depth must give
-that result.  Killed by: a derivation forcing rho xi^3 ~ 1, or the
-charged sector gap closing beyond Gaussian order in the saturated
-regime.
+Beyond Gaussian order a node event is a finite action excursion, suppressed as exp(-c rho xi^3). The
+diluteness rho xi^3 is a substrate depth parameter the web does not fix.  READ AS A PREDICTION:
+stable fermionic matter exists, so through the closed implication chain the framework requires the
+substrate to be a deep condensate (rho xi^3 >> 1). Any independent measure of substrate depth must
+give that result.  Killed by: a derivation forcing rho xi^3 ~ 1, or the charged sector gap closing
+beyond Gaussian order in the saturated regime.
 
-MEASURED.  Under the nonvariational variant of the equation, the
-classical endpoint is DEFECT FREE (rho_v = 0, perimeter law). Taken
-alone, that would mean the confined phase is not a property of the
-classical substrate at all.  But that variant drops the exchange
-terms, and those terms ARE the intercomponent population current (see
-tests/substrate/nls_soliton.py). With them present the same
+MEASURED.  Under the nonvariational variant of the equation, the classical endpoint is DEFECT FREE
+(rho_v = 0, perimeter law). Taken alone, that would mean the confined phase is not a property of the
+classical substrate at all.  But that variant drops the exchange terms, and those terms ARE the
+intercomponent population current (see tests/substrate/nls_soliton.py). With them present the same
 measurement gives the opposite result: the plaquette count
 grows 36 (t = 0, the imprint) -> 52 (t = 2) -> 517 (t = 8),
-rho_v ~ 1e-2, while the g1 = 0 control still ends at exactly 0.  A
-classical disorder signature exists.  The AREA LAW is measured
-(area_law() below, mark slow): the Z3 disorder
-operator with fractional test charge 1/3 falls as ln W = -c a^2
-(c = 0.021, residual 8x better than the perimeter fit, W from 0.93 to
-0.12 over a = 2..10 at the saturated endpoint).  The classical
-disorder signature is complete: vortex proliferation plus area law.
-The corresponding quantum topological order diagnostics are spectra
-on distinct backgrounds and box size scaling.
+rho_v ~ 1e-2, while the g1 = 0 control still ends at exactly 0.  A classical disorder signature exists.
+The AREA LAW is measured (area_law() below, mark slow): the Z3 disorder
+operator with fractional test charge 1/3 falls as ln W = -c a^2 (c = 0.021, residual 8x better than
+the perimeter fit, W from 0.93 to 0.12 over a = 2..10 at the saturated endpoint).  The classical
+disorder signature is complete: vortex proliferation plus area law. The corresponding quantum
+topological order diagnostics are spectra on distinct backgrounds and box size scaling.
 
-SIGN.  This probe runs the gas sign g0 > 0 over a held uniform
-background (tests/substrate/nls_soliton.py, THE SIGN).  The committed
-self-bound sign holds the clock lump, which carries no pi_3 texture
-(knot_in_lump.py). For that sign the closure is the spinning lump
-(spinning_lump.py).
+SCOPE.  The gas sign g0 > 0 over a held uniform background
+(tests/substrate/nls_soliton.py, THE SIGN).  On the committed sign the particle is the spinning lump (spinning_lump.py).
 
-Usage: python3 confined_phase.py     (~7 min single core, mark slow)
+Usage: python3 tests/probes/confined_phase.py     (~7 min single core, mark slow)
 """
 
 import os
@@ -205,13 +185,12 @@ def run(report=print):
 
 
 def area_law(report=print):
-    """Conjecture #1's second half: the disorder operator W(C) versus
+    """The confined phase's area law: the disorder operator W(C) versus
     loop size at the saturated endpoint.  W(a) = |<exp(i circ_C)>|
-    over square loops of side a in the three coordinate planes,
-    centres in the core.  Dilute vortex gas prediction: area law
-    ln W ~ -c a^2 when the charged vortices proliferate. Perimeter
-    law ln W ~ -c' a when they do not.  The measured exponent is the
-    verdict. This function reports the fits and returns them."""
+    over square loops of side a in the three coordinate planes, centres in the core.  Dilute vortex
+    gas prediction: area law ln W ~ -c a^2 when the charged vortices proliferate. Perimeter law ln W
+    ~ -c' a when they do not.  The measured exponent is the verdict. This function reports the fits
+    and returns them."""
     N, L, size = 48, 24.0, 2.5
     psi0, dx, R, K2 = texture_state(N, L, amp=0.7, size=size)
     # the evolved field is cached under its own parameters, so a change

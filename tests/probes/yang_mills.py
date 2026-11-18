@@ -1,144 +1,108 @@
 """Yang-Mills: the strong sector closes gapped, a third of a turn from the empty field.
 
-THE PROBLEM, MAPPED. The Millennium problem asks for a quantum
-Yang-Mills theory on R^4, for every compact simple group, that obeys
-the Wightman axioms and has a mass gap. It treats fields on a continuum
-as the basic objects. The framework treats records as the basic objects
-and asks which of them close. Each part of the problem has a
-counterpart here.
-  The theory. Gauge forces are collective motions of the confined
-     phase, not fields put in by hand (interference/__init__.py, THE
-     GAUGE FIELDS VERIFICATION PROGRAM). The theory is there when the
+THE PROBLEM, MAPPED. The Millennium problem asks for a quantum Yang-Mills theory on R^4, for every
+compact simple group, that obeys the Wightman axioms and has a mass gap. It treats fields on a
+continuum as the basic objects. The framework treats records as the basic objects and asks which of
+them close. Each part of the problem has a counterpart here.
+  The theory. Gauge forces are collective motions of the confined phase, not fields put in by hand (interference/__init__.py,
+     THE GAUGE FIELDS). The theory is there when the
      colour record closes (P2, P3).
-  The group. It is not chosen. SU(3) appears when G2 breaks (Coherence
-     Gate paper, Sec. III), and the other levels are tested and fail (Y2).
-  The state space and the vacuum. Records come first, not Hilbert space
-     rays (interference/__init__.py, THE ONTOLOGY). The vacuum is the
-     empty field.
-  The axioms. The lattice requirement R1 gives locality and rules out
-     negative norms (Sec. II). Three space dimensions and one time follow
-     from closure (dimension_by_closure.py).
-  The continuum limit. It is not needed. The substrate is the medium,
-     and running it is the verification (THE GENERATIVE DIRECTION).
-  The mass gap. No colour record comes within a third of a turn of the
-     vacuum (Y1), at the scale of Y4.
-The test below asks the problem in these terms. It does not build a
-continuum field.
+  The group. It is not chosen. SU(3) appears when G2 breaks (Coherence Gate paper, Sec. III), and
+     the other levels are tested and fail (Y2).
+  The state space and the vacuum. Records come first, not Hilbert space rays
+     (interference/__init__.py, THE ONTOLOGY). The vacuum is the empty field.
+  The axioms. The lattice requirement R1 gives locality and rules out negative norms (Sec. II).
+     Three space dimensions and one time follow from closure (dimension_by_closure.py).
+  The continuum limit. It is not needed. The substrate is the medium, and running it is the
+     verification (THE GENERATIVE DIRECTION).
+  The mass gap. No colour record comes within a third of a turn of the vacuum (Y1), at the scale of Y4.
+The test below asks the problem in these terms. It does not build a continuum field.
 
-THE TEST.
-
-THE QUESTION. What closes is what lasts (dimension_by_closure.py). A
-particle is a closed standing wave of the substrate whose phase turns
-at one fixed rate, and that rate is its mass (emergent_clock.py,
-lump_in_empty_field.py). The engine gives each particle one reading,
-with every echo included (masses.py), so the reading fixes the mass.
-The vacuum is the empty field, which never closes into anything
-(interference/__init__.py, WHERE THE QUESTIONS END). A strong sector
-with no gap would need colour records, closed colour patterns, whose
-readings come as close to the vacuum as one likes, with masses as close
-to zero. Does the colour record allow that? If not, where does a
+THE QUESTION. What closes is what lasts (dimension_by_closure.py). A particle is a closed standing
+wave of the substrate whose phase turns at one fixed rate, and that rate is its mass (emergent_clock.py, lump_in_empty_field.py).
+The engine gives each particle one reading, with every
+echo included (masses.py), so the reading fixes the mass. The vacuum is the empty field, which never
+closes into anything (interference/__init__.py, WHERE THE QUESTIONS END). A strong sector with no
+gap would need colour records, closed colour patterns, whose readings come as close to the vacuum as
+one likes, with masses as close to zero. Does the colour record allow that? If not, where does a
 continuum live?
 
 PREMISES.
 
-P1 (what a reading carries). A physical phase lives in a relation
-between closed records, a braid for example, and a phase shared by
-everything adds nothing physical (THE ONTOLOGY). So two readings that
-differ only by a common phase are the same reading, and what a record
-carries is its relative phases. Its distance from the vacuum is the
-smallest arc of the circle, in turns, that holds all its phases. A
-finite group of readings keeps a smallest distance from the vacuum. An
-infinite group does not: one record, repeated, comes back as close to
-the vacuum as one likes.
+P1 (what a reading carries). A physical phase lives in a relation between closed records, a braid
+for example, and a phase shared by everything adds nothing physical (THE ONTOLOGY). So two readings
+that differ only by a common phase are the same reading, and what a record carries is its relative phases.
+Its distance from the vacuum is the smallest arc of the circle, in turns, that holds all its phases.
+A finite group of readings keeps a smallest distance from the vacuum. An infinite group does not:
+one record, repeated, comes back as close to the vacuum as one likes.
 
-P2 (the data are fixed on their own). The SU(3)_3 data follow from the
-three requirements R1 to R3 on the one embedding E8(1) > G2(1) x F4(1)
-(Coherence Gate paper, Secs. II, III and IX). Confinement plays no part
-in fixing them. They are topological, so they do not depend on the
-number of dimensions. Nothing two dimensional is carried into four, and
-no conformal weight is used as an energy.
+P2 (the data are fixed on their own). The SU(3)_3 data follow from the three requirements R1 to R3
+on the one embedding E8(1) > G2(1) x F4(1) (Coherence Gate paper, Secs. II, III and IX). Confinement
+plays no part in fixing them. They are topological, so they do not depend on the number of dimensions.
+Nothing two dimensional is carried into four, and no conformal weight is used as an energy.
 
-P3 (the colour record). The colour record is SU(3) at level 3. The level
-is fixed by h(J) = 1 (Sec. VI), and the record has ten states with
-quantum dimensions 1, 2 and 3 (Secs. VII and X, root.py). Its centre is
-Z3, the three simple currents {1, J, J^2} (wiring.py). The mass
-operator commutes with the Z3 shift, so it treats the three centre
-labels alike by itself, and no wall or choice of modular invariant is
-needed (Sec. XI, masses.py). The colour braids are the ones mixing.py
-solves on the engine's graph of colour states, the same operators the
-CKM matrix is read from.
+P3 (the colour record). The colour record is SU(3) at level 3. The level is fixed by h(J) = 1 (Sec. VI),
+and the record has ten states with quantum dimensions 1, 2 and 3 (Secs. VII and X, root.py).
+Its centre is Z3, the three simple currents {1, J, J^2} (wiring.py). The mass operator commutes with
+the Z3 shift, so it treats the three centre labels alike by itself, and no wall or choice of modular
+invariant is needed (Sec. XI, masses.py). The colour braids are the ones mixing.py solves on the
+engine's graph of colour states, the same operators the CKM matrix is read from.
 
-P4 (the bridge). Only one channel crosses a confining boundary: the
-bridge B = (7,26) between the G2 and F4 faces (Sec. XI,
-wiring_theorem_probe.py PART B). Both faces are Fibonacci and confined.
-The engine reads the bridge as an amount with no identity (boundary.py,
-THE BRIDGE).
+P4 (the bridge). Only one channel crosses a confining boundary: the bridge B = (7,26) between the G2
+and F4 faces (Sec. XI,
+wiring_theorem_probe.py PART B). Both faces are Fibonacci and confined. The engine reads the bridge
+as an amount with no identity (boundary.py, THE BRIDGE).
 
 P5 (the emergence ladder). Each part sits on one rung of the ladder
-(tests/audit/emergence_ladder.py). The closure algebra rung is held by
-integrality: the braid image is finite, so the menu is discrete. A
-discrete menu has no readings crowding toward the vacuum, and that is
-the gap. Scales sit a factor e^-S apart and do not mix. Hadrons are
-read from QCD with the engine's coupling and quark masses.
+(tests/audit/emergence_ladder.py). The closure algebra rung is held by integrality: the braid image
+is finite, so the menu is discrete. A discrete menu has no readings crowding toward the vacuum, and
+that is the gap. Scales sit a factor e^-S apart and do not mix. Hadrons are read from QCD with the
+engine's coupling and quark masses.
 
 THE CANDIDATES. SU(3) at levels k = 1 to 6, and the bridge.
 
 STATEMENTS (each is computed below and checked in run()).
 
-  Y1 (the colour floor). The engine's colour braids form finite groups,
-     of order 144 on three steps and 3888 at depth four. Every colour
-     record other than the vacuum sits at least a third of a turn from
-     it. A third of a turn is the Z3 phase.
-  Y2 (the other levels). The engine has braids only at its own level,
-     so the probe builds the others from the standard Hecke algebra
-     representations at q = exp(2 pi i/(k + 3)). At k = 3 they give the
-     engine's floor again. At k = 2, 4, 5 and 6 a short braid never
-     returns to where it started, and its powers come within 1e-4 turn
-     of the vacuum. k = 1 is finite too, but R3 rules it out (P3).
-     Single strands are enough: every state is built from them, and
-     crossing two bundles of strands is a braid of the strands inside.
-     On the engine's braids two crossing pairs stay in the depth four
-     group, half a turn from the vacuum. Known theorems agree: dense
-     for r of 5 and above except r = 6, finite at r = 6 (Freedman,
-     Larsen, Wang, arXiv math/0103200), and finite for every state of
-     SU(3)_3 (Etingof, Nikshych, Ostrik, arXiv 0809.3031, and Green,
-     Nikshych, arXiv 1911.02633).
-  Y3 (the bridge). The bridge braids as the product of its two faces,
-     with weights 2/5 and 3/5 (wiring_theorem_probe.py PART A). Its
-     group is infinite, and its powers come within 1e-4 turn of the
-     vacuum.
-  Y4 (the scale). The confined layer sets its own scale. Its coupling
-     at the Planck scale, 1/(24 pi) (Sec. XI), runs with b0 = 32/3 to
-     the action S_0 = 9 pi^2/2, which does not depend on conventions
-     (root.py). With the fundamental channel weight C_EFF = 1/2 in front
-     (root.py), Lambda_conf = C_EFF M_Pl e^-S_0 = 314.2 MeV
-     (higgs_ew.py). SU(3) stays unbroken, because the condensate sits in
-     the singlet of 7 -> 1 + 3 + 3bar (couplings.py). How heavy the
-     lightest hadron is in units of Lambda_conf belongs to the hadron
-     rung (P5).
-  Y5 (the other phases do not close). With six quark flavours, a free
-     Coulomb phase would need 17 flavours or more, and an infrared fixed
-     point (Banks-Zaks) 9 or more (couplings.py). The centre cannot
-     break partly, because 3 is prime. A broken centre keeps a label,
-     and an operator that keeps one, diag(1, -1/2, -1/2), does not
-     commute with the Z3 shift, while the lepton circulant does
-     (interference/__init__.py, Gate 4). At theta = pi the vacuum would
-     split in two (Gaiotto, Kapustin, Komargodski, Seiberg, JHEP 05
+  Y1 (the colour floor). The engine's colour braids form finite groups, of order 144 on three steps
+     and 3888 at depth four. Every colour record other than the vacuum sits at least a third of a
+     turn from it. A third of a turn is the Z3 phase.
+  Y2 (the other levels). The engine has braids only at its own level, so the probe builds the others
+     from the standard Hecke algebra representations at q = exp(2 pi i/(k + 3)). At k = 3 they give
+     the engine's floor again. At k = 2, 4, 5 and 6 a short braid never returns to where it started,
+     and its powers come within 1e-4 turn of the vacuum. k = 1 is finite too, but R3 rules it out (P3).
+     Single strands are enough: every state is built from them, and crossing two bundles of
+     strands is a braid of the strands inside. On the engine's braids two crossing pairs stay in the
+     depth four group, half a turn from the vacuum. Known theorems agree: dense for r of 5 and above
+     except r = 6, finite at r = 6 (Freedman, Larsen, Wang, arXiv math/0103200), and finite for
+     every state of SU(3)_3 (Etingof, Nikshych, Ostrik, arXiv 0809.3031, and Green, Nikshych, arXiv 1911.02633).
+  Y3 (the bridge). The bridge braids as the product of its two faces, with weights 2/5 and 3/5
+     (wiring_theorem_probe.py PART A). Its group is infinite, and its powers come within 1e-4 turn
+     of the vacuum.
+  Y4 (the scale). The confined layer sets its own scale. Its coupling at the Planck scale, 1/(24 pi) (Sec. XI),
+     runs with b0 = 32/3 to the action S_0 = 9 pi^2/2, which does not depend on
+     conventions (root.py). With the fundamental channel weight C_EFF = 1/2 in front (root.py),
+     Lambda_conf = C_EFF M_Pl e^-S_0 = 314.2 MeV
+     (higgs_ew.py). SU(3) stays unbroken, because the condensate sits in the singlet of 7 -> 1 + 3 +
+     3bar (couplings.py). How heavy the lightest hadron is in units of Lambda_conf belongs to the
+     hadron rung (P5).
+  Y5 (the other phases do not close). With six quark flavours, a free Coulomb phase would need 17
+     flavours or more, and an infrared fixed point (Banks-Zaks) 9 or more (couplings.py). The centre
+     cannot break partly, because 3 is prime. A broken centre keeps a label, and an operator that
+     keeps one, diag(1, -1/2, -1/2), does not commute with the Z3 shift, while the lepton circulant
+     does (interference/__init__.py, Gate 4). At theta = pi the vacuum would split in two (Gaiotto, Kapustin, Komargodski, Seiberg,
+     JHEP 05
      (2017) 091), and the engine gives theta = 0 (couplings.py). Every
      quark mass is positive (masses.py), so there are no massless pions.
 
-RESULT. The colour menu is finite, so there are finitely many readings
-and finitely many masses. Every colour record other than the vacuum
-turns by at least a third of a turn, so none is massless, and the
-masses above the vacuum have a smallest value. The strong sector closes
-with a gap and its centre unbroken, at Lambda_conf. The continuum lives
-on the bridge, the one channel with no identity. Running the substrate
-in this phase is the framework's outstanding dynamical verification
-(THE GENERATIVE DIRECTION). Its classical signature, measured on the
-gas sign, is the area law of confined_phase.py.
+RESULT. The colour menu is finite, so there are finitely many readings and finitely many masses.
+Every colour record other than the vacuum turns by at least a third of a turn, so none is massless,
+and the masses above the vacuum have a smallest value. The strong sector closes with a gap and its
+centre unbroken, at Lambda_conf. The continuum lives on the bridge, the one channel with no identity.
+Running the substrate in this phase is the generative direction (interference/__init__.py,
+THE GENERATIVE DIRECTION). Its classical signature, measured on the gas sign, is the area law of confined_phase.py.
 
-KILLED BY. A colour braid of the engine of infinite order, a finite
-group for the bridge, or a massless strong state in nature.
+KILLED BY. A colour braid of the engine of infinite order, a finite group for the bridge, or a
+massless strong state in nature.
 
 Usage: python3 tests/probes/yang_mills.py     (a few seconds)
 """
@@ -178,8 +142,8 @@ key = lambda M: tuple(np.round(M.ravel(), 6).tolist())
 
 
 def image(gens, cap=6000):
-    """The order of the generated group, its floor (the least arc of a
-    nonscalar element) and its elements. None if it passes the cap."""
+    """The order of the generated group, its floor (the least arc of a nonscalar element) and its elements.
+    None if it passes the cap."""
     step = list(gens) + [np.linalg.inv(T) for T in gens]
     eye = np.eye(gens[0].shape[0], dtype=complex)
     seen, frontier, floor = {key(eye)}, [eye], 1.0
@@ -198,8 +162,8 @@ def image(gens, cap=6000):
 
 
 def accumulation(gens, max_len=4, n_max=20000):
-    """Closest approach to the vacuum among the powers of a short word of
-    infinite order (an eigenvalue no root of unity of order <= 2000)."""
+    """Closest approach to the vacuum among the powers of a short word of infinite order (an eigenvalue
+    no root of unity of order <= 2000)."""
     step = list(gens) + [np.linalg.inv(T) for T in gens]
     words = [np.eye(gens[0].shape[0], dtype=complex)]
     for _ in range(max_len):
@@ -242,8 +206,8 @@ def tableaux(shape):
 
 
 def hecke_irrep(shape, q):
-    """Young's seminormal T_i, (T - q)(T + 1) = 0. Off the row and column cases
-    (t, s_i t) has diagonal f(+-d), f(d) = (q - 1)/(1 - q^-d), d the content gap."""
+    """Young's seminormal T_i, (T - q)(T + 1) = 0. Off the row and column cases (t, s_i t) has diagonal f(+-d),
+    f(d) = (q - 1)/(1 - q^-d), d the content gap."""
     tabs = tableaux(shape)
     index = {tuple(sorted(t.items())): a for a, t in enumerate(tabs)}
     f = lambda d: (q - 1) / (1 - q ** (-d))
@@ -283,9 +247,8 @@ def level(N, k):
 # ── Y3: the bridge from its two Fibonacci faces ──────────────────────
 
 def face_braids(h, d):
-    """B_3 on the tau x tau x tau -> tau space of a Fibonacci face with
-    weight h and dimension d. R has phases exp(-2 pi i h) and
-    eps exp(-i pi h), F is the Fibonacci F matrix, and the braid relation
+    """B_3 on the tau x tau x tau -> tau space of a Fibonacci face with weight h and dimension d. R has
+    phases exp(-2 pi i h) and eps exp(-i pi h), F is the Fibonacci F matrix, and the braid relation
     closes on exactly one sign eps."""
     F = np.array([[1 / d, d ** -0.5], [d ** -0.5, -1 / d]])
     Rs = [np.diag([cmath.exp(-2j * math.pi * h), e * cmath.exp(-1j * math.pi * h)])
@@ -315,9 +278,9 @@ def run(report=print, chain=None):
     said = lambda doc, *quotes: all(q in " ".join(doc.split()) for q in quotes)
     assert said(interference.__doc__, "never closes into anything further",
                 "does not add a physical line", "not postulated fields",
-                "outstanding dynamical verification")
+                "THE GENERATIVE DIRECTION", "absorption program")
     assert said(boundary.__doc__, "amount without identity") and said(
-        masses.__doc__, "one Web reading, including every echo") and said(
+        masses.__doc__, "one Web reading per fermion, with every echo") and said(
         open(os.path.join(_here, "emergent_clock.py")).read(), "Mass is a rate (E = ħω)")
     rungs = {r["key"]: r for r in emergence_ladder.RUNGS}
     assert said(rungs["algebra"]["keeps"], "braid image is finite") and rungs[

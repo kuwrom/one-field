@@ -1,69 +1,45 @@
 """The spinning clock lump: a closed circulation of the common phase.
 
-knot_in_lump.py shows the self-bound clock lump holds no pi_3 knot: with
-g1 != 0 the only continuous symmetry is the common U(1), and the relative
-populations drain. The engine's own knot is a closure, "a single knot
-circulating in ONE channel" (interference/words.py). This probe asks
-whether the field holds that object: a lump whose common phase winds m
-times around a closed loop. Its two Noether charges come from the common
-U(1) and from rotations: N and L_z = m N.
+knot_in_lump.py shows the self-bound clock lump holds no pi_3 knot: with g1 != 0 the only continuous
+symmetry is the common U(1), and the relative populations drain. The engine's own knot is a closure,
+"a single knot circulating in ONE channel" (interference/words.py). This probe asks whether the
+field holds that object: a lump whose common phase winds m times around a closed loop. Its two
+Noether charges come from the common U(1) and from rotations: N and L_z = m N.
 
-PREMISES. The nonrelativistic carrier on the self-bound sign,
-g0 = -1, g1 = 1/sqrt 2, kappa = 1, in three dimensions. Its clock
-reduction is the cubic quintic equation with a = g0/2 - g1/6 < 0. The
-flat top (zero pressure) chemical potential is mu_co = -3 a^2/(4 kappa)
-= mu0 (lump_in_empty_field.py).
+PREMISES. The nonrelativistic carrier on the self-bound sign, g0 = -1, g1 = 1/sqrt 2, kappa = 1, in
+three dimensions. Its clock reduction is the cubic quintic equation with a = g0/2 - g1/6 < 0. The
+flat top (zero pressure) chemical potential is mu_co = -3 a^2/(4 kappa) = mu0
+(lump_in_empty_field.py).
 
 STATEMENTS (the numbers below check each one).
 
-  S1 (existence). Stationary states psi_a = F(rho, z) e^{i m phi}
-     w^a / sqrt 3 found by axisymmetric gradient flow at fixed N: the
-     m = 1 torus is bound (E < 0) for N >= 500, with its density peak on
-     a ring of radius 4.1, 4.9, 6.1 at N = 500, 1000, 2000 and
-     mu/mu_co = 0.59, 0.70, 0.77; m = 2 is bound from N = 500.
-  S2 (the stability rule, cited). For the cubic quintic equation in
-     three dimensions the m = 1 torus is stable above
-     mu/mu_co = 0.69, and no m >= 2 torus is stable. The dangerous
-     perturbation splits the ring in two (Mihalache et al., PRL 88,
-     073902 (2002); Malomed arXiv:1904.12081 Eq. 19). Multicomponent
-     vorticity survives only in the common phase (Kartashov, Malomed,
-     Tarruell and Torner, PRA 98, 013612 (2018)).
-  S3 (the full three component dynamics). Real time, all three
-     components seeded with noise 1e-3 and the ring with 2% n = 2, 3
-     dents, absorbing layer, 48^3. RECORD (t = 300, not rerun here):
+  S1 (existence). Stationary states psi_a = F(rho, z) e^{i m phi} w^a / sqrt 3 found by axisymmetric
+     gradient flow at fixed N: the m = 1 torus is bound (E < 0) for N >= 500, with its density peak
+     on a ring of radius 4.1, 4.9, 6.1 at N = 500, 1000, 2000 and mu/mu_co = 0.59, 0.70, 0.77; m = 2
+     is bound from N = 500.
+  S2 (the stability rule, cited). For the cubic quintic equation in three dimensions the m = 1 torus
+     is stable above
+     mu/mu_co = 0.69, and no m >= 2 torus is stable. The dangerous perturbation splits the ring in
+     two (Mihalache et al., PRL 88, 073902 (2002); Malomed arXiv:1904.12081 Eq. 19). Multicomponent
+     vorticity survives only in the common phase (Kartashov, Malomed, Tarruell and Torner, PRA 98,
+     013612 (2018)).
+  S3 (the full three component dynamics). Real time, all three components seeded with noise 1e-3 and
+     the ring with 2% n = 2, 3 dents, absorbing layer, 48^3. RECORD (t = 300, a long run outside the suite:
+     evolve(*seeded_3d(torus(N, m)), T=300.0), not asserted):
          m = 1, N = 500:   n = 2 grows to 0.93, the ring splits and
                            sheds 59% of its charge;
-         m = 1, N = 1000:  harmonics stay below 0.013, L_z/N = 0.9998,
-                           lock 1.0000;
-         m = 1, N = 2000:  harmonics below 0.013, L_z/N = 0.9999,
-                           lock 1.0000;
+         m = 1, N = 1000:  harmonics stay below 0.013, L_z/N = 0.9998, lock 1.0000;
+         m = 1, N = 2000:  harmonics below 0.013, L_z/N = 0.9999, lock 1.0000;
          m = 2, N = 2000:  n = 2 grows to 0.55, L_z/N falls to 0.88.
-     The rule of S2 holds in the three component field, and the clock
-     inside the spinning lump stays locked: the relative sector adds no
-     instability.
+     The rule of S2 holds in the three component field, and the clock inside the spinning lump stays locked:
+     the relative sector adds no instability.
 
-  S4 (what mergers make, RECORD). Two lumps of opposite clock
-     orientation colliding head on (scratchpad/collisions/collide.py,
-     64^3, closing speed 0.2) merge into one lump. At equal charge (460
-     each, a configuration symmetric under exchanging the orientations)
-     the two orientation domains persist to t = 300 (cell fractions
-     0.45/0.55, lock 0.88 to 0.91). At unequal charge (630 against 180)
-     the larger orientation takes the whole lump by t = 240 (minority
-     share 0.22 -> 0.02, lock 0.90). Two lumps of one orientation
-     merging off centre with L/N = 1.05 (two of charge 1075, 72^3) form
-     one lump within t = 40 that carries its angular momentum without a
-     vortex, as a rotating deformed lump, and sheds it slowly (L/N 0.89
-     at t = 400, lock 1.000). The closed circulation is stable once
-     present; a merger at L/N near one does not create it on this
-     horizon.
 
-RESULT. The field holds a closed circulation: one quantum of the common
-phase winding around a ring, inside a lump above a threshold charge,
-with the clock locked inside it. More winding, or too little charge,
-splits it into lumps that carry the charge away. Knotted vortex lines
-untie by reconnection into separate rings (Kleckner, Scheeler and
-Irvine, Phys. Fluids 26, 091105 (2014)): what persists is the single
-closed loop.
+RESULT. The field holds a closed circulation: one quantum of the common phase winding around a ring,
+inside a lump above a threshold charge, with the clock locked inside it. More winding, or too little charge,
+splits it into lumps that carry the charge away. Knotted vortex lines untie by reconnection
+into separate rings (Kleckner, Scheeler and Irvine, Phys. Fluids 26, 091105 (2014)): what persists
+is the single closed loop.
 
 Usage: python3 tests/probes/spinning_lump.py     (S1 in under a minute;
 run(three_d=True) adds two 3D runs, about ten minutes)

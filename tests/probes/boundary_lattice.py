@@ -1,98 +1,72 @@
 """The boundary reading c on the whole lattice of shares: the one reading that uses no label.
 
-THE QUESTION. boundary_whole.py fixes c = 1 on a menu of twelve: the
-pointed orbit or the whole, the local response, its remainder or the
-whole, one relative channel or both. The gates as wired allow c between
-0.656 and 4.11 with no measured G (tests/audit/g_path_trials.py G10),
-and the menu does not fill that window. Does the engine's coupling
-definition leave a continuum for c, and what selects one reading on the
-full lattice with no measured G?
+THE QUESTION. boundary_whole.py fixes c = 1 on a menu of twelve: the pointed orbit or the whole, the
+local response, its remainder or the whole, one relative channel or both. The gates as wired allow c
+between 0.656 and 4.11 with no measured G (tests/audit/g_path_trials.py G10), and the menu does not
+fill that window. Does the engine's coupling definition leave a continuum for c, and what selects
+one reading on the full lattice with no measured G?
 
-PREMISES. P1 the engine's channel coupling: "closure probability times
-the normalized dimension one current response" (interference/wiring.py),
-with the second moment of the harmonic where the common mode enters
-(boundary_whole.py P2). P2 each factor is a partial sum of a list: the
-squares of the S-matrix's first row over the ten primaries, the two
-parts of the unit response, the powers of the two relative channels.
-P3 the lane's premise T1: "The common mode past the horizon carries no
-names" (notes/open_derivation_tasks.md). P4 the gates S and M on the
-one list (interference/boundary.py), which use no measured G.
+PREMISES. P1 the engine's channel coupling: "closure probability times the normalized dimension one
+current response" (interference/wiring.py), with the second moment of the harmonic where the common
+mode enters (boundary_whole.py P2). P2 each factor is a partial sum of a list: the squares of the
+S-matrix's first row over the ten primaries, the two parts of the unit response, the powers of the
+two relative channels. P3 the horizon: the common mode past it carries no names
+(interference/__init__.py, THE HORIZON). P4 the gates S and M on the one list
+(interference/boundary.py), which use no measured G.
 
 STATEMENTS (the numbers below check each one).
 
-  L1 (the lattice, the reading's zero edge term). A reading is a
-     nonempty subset of each list. The 1023 subsets of the primaries
-     give 36 probabilities, k/36. With the three response readings and
-     the two moment readings, the coefficient G M_b^2 has 216 readings
-     and 162 values. Each factor is at most one, so every zero edge
-     reading has c >= 1, and c = 1 is attained once. The window the
-     gates leave below one contains no zero edge reading. The carrier
-     edge of L7 adds to the reading and is not an entry of the lists.
-  L2 (no continuum). The reading next to c = 1 is 36/35, with one
-     simple current left out. It gives G lower by 2.8 percent, 1236
-     standard deviations from the recommended value. So the zero edge
+  L1 (the lattice, the reading's zero edge term). A reading is a nonempty subset of each list. The
+     1023 subsets of the primaries give 36 probabilities, k/36. With the three response readings and
+     the two moment readings, the coefficient G M_b^2 has 216 readings and 162 values. Each factor
+     is at most one, so every zero edge reading has c >= 1, and c = 1 is attained once. The window
+     the gates leave below one contains no zero edge reading. The carrier edge of L7 adds to the
+     reading and is not an entry of the lists.
+  L2 (no continuum). The reading next to c = 1 is 36/35, with one simple current left out. It gives
+     G lower by 2.8 percent, 1236 standard deviations from the recommended value. So the zero edge
      term is discrete.
-  L3 (the gates do not select). 71 of the 162 values pass S and M as
-     wired at every contact, and four pass S under all six of its
-     conventions: c = 1, 36/35, 18/17 and 12/11.
-  L4 (symmetry does not select). The permutations of the ten primaries
-     that keep the S-matrix and the conformal weights are two, the
-     identity and charge conjugation. Conjugation keeps 22 values of
-     c, and all four that pass S under every convention are among
-     them: 1, 36/35, 18/17 and 12/11.
-  L5 (the closures the common mode reads are closed under fusion).
-     Closures compose by fusion, so a set of closures that the common
-     mode reads contains the vacuum and every fusion product of its
-     members. There are four fusion closed sets: the vacuum alone, the
-     pointed orbit, the triality zero primaries and the whole, with
-     c = 36, 12, 3 and 1. The whole without the pointed orbit contains
-     no vacuum and is none of them. Every closure reads one common
-     mode (the step table, notes/open_derivation_tasks.md step 3). The
-     fundamental, the lightest triality changer, which sets theta
-     (masses.py Step 3), is a closure. Of the four sets, only the whole
-     contains it. FAILS for the other three: c = 36 and 12 fail S and
-     M, and c = 3 passes them as wired but contains no triality
-     changer.
-  L5b (the input is step 3). The engine's closures sit in channels by
-     their weights. The leptons' phase theta = h10 and the (s, c, b)
-     backreaction h10/K^3 belong to the fundamental, and the (c, b, t)
-     backreaction h11/K^3 belongs to the adjoint. The triality zero set
-     contains the adjoint and not the fundamental. A common mode that
-     read only that set would read the (c, b, t) triplet and neither
-     the leptons nor (s, c, b). A closure that the common mode does not
-     read would not move by any fraction of a bias. The ratio of its
-     clock to the clock of a read closure would record this, which is
-     the failure gate U names (gates_as_records.py U). The statement
-     that every closure reads the one common mode is step 3 of the
-     step table, and the exclusion of c = 3 rests on it. Of the four
-     fusion closed sets, only the whole contains every channel the
-     engine's closures sit in. The selection is an identification,
-     made with no measured G.
-  L6 (the third factor). Without the second moment as a factor, the
-     lattice has 108 probability response readings. The whole of each
-     list is one, with or without that factor.
-  L7 (depth four). The engine's common mode is this whole on the
-     searchlight's circulant. On the depth four web the engine reads
-     this whole as the count of the lepton circulant, G M_b^2 =
-     3 Q_l - 1 = 1 - 7.50 (alpha/2 pi)^2 (root.py, THE COMMON MODE;
-     common_mode_count.py). The carrier is a node of the web and not an
-     entry of the three lists.
+  L3 (the gates do not select). 71 of the 162 values pass S and M as wired at every contact, and
+     four pass S under all six of its conventions: c = 1, 36/35, 18/17 and 12/11.
+  L4 (symmetry does not select). The permutations of the ten primaries that keep the S-matrix and
+     the conformal weights are two, the identity and charge conjugation. Conjugation keeps 22 values
+     of c, and all four that pass S under every convention are among them: 1, 36/35, 18/17 and 12/11.
+  L5 (the closures the common mode reads are closed under fusion). Closures compose by fusion, so a
+     set of closures that the common mode reads contains the vacuum and every fusion product of its members.
+     There are four fusion closed sets: the vacuum alone, the pointed orbit, the triality
+     zero primaries and the whole, with c = 36, 12, 3 and 1. The whole without the pointed orbit
+     contains no vacuum and is none of them. Every closure reads one common mode (root.py, THE
+     COMMON MODE). The
+     fundamental, the lightest triality changer, which sets theta (masses.py Step 3), is a closure.
+     Of the four sets, only the whole contains it. FAILS for the other three: c = 36 and 12 fail S
+     and M, and c = 3 passes them as wired but contains no triality changer.
+  L5b (the input is step 3). The engine's closures sit in channels by their weights. The leptons'
+     phase theta = h10 and the (s, c, b) backreaction h10/K^3 belong to the fundamental, and the (c, b, t)
+     backreaction h11/K^3 belongs to the adjoint. The triality zero set contains the adjoint
+     and not the fundamental. A common mode that read only that set would read the (c, b, t) triplet
+     and neither the leptons nor (s, c, b). A closure that the common mode does not read would not
+     move by any fraction of a bias. The ratio of its clock to the clock of a read closure would
+     record this, which is the failure gate U names (gates_as_records.py U). The statement that
+     every closure reads the one common mode is step 3 of the step table, and the exclusion of c = 3
+     rests on it. Of the four fusion closed sets, only the whole contains every channel the engine's
+     closures sit in. The selection is an identification, made with no measured G.
+  L6 (the third factor). Without the second moment as a factor, the lattice has 108 probability
+     response readings. The whole of each list is one, with or without that factor.
+  L7 (depth four). The engine's common mode is this whole on the searchlight's circulant. On the
+     depth four web the engine reads this whole as the count of the lepton circulant, G M_b^2 = 3
+     Q_l - 1 = 1 - 7.50 (alpha/2 pi)^2 (root.py, THE COMMON MODE; common_mode_count.py). The carrier
+     is a node of the web and not an entry of the three lists.
 
-RESULT. The coupling definition leaves c on a lattice, bounded below
-by one, with no continuum. On this lattice the gates pass 71 values
-with no measured G. Charge conjugation, the one nontrivial symmetry of
-the modular data, keeps all four values that pass every convention.
-The selection comes from fusion and universality. The closures the
-common mode reads form a fusion closed set. Step 3 (every closure
-reads the one common mode) requires that set to contain every channel
-the engine's closures sit in. Only the whole does, so c = 1. This is
-an identification made with no measured G. The boundary reading is the
-coupling definition applied to a set of closures every one of which
-the common mode reads, and G tests it.
+RESULT. The coupling definition leaves c on a lattice, bounded below by one, with no continuum. On
+this lattice the gates pass 71 values with no measured G. Charge conjugation, the one nontrivial
+symmetry of the modular data, keeps all four values that pass every convention. The selection comes
+from fusion and universality. The closures the common mode reads form a fusion closed set. Step 3
+(every closure reads the one common mode) requires that set to contain every channel the engine's
+closures sit in. Only the whole does, so c = 1. This is an identification made with no measured G.
+The boundary reading is the coupling definition applied to a set of closures every one of which the
+common mode reads, and G tests it.
 
-Scope: the three lists of P2 at the boundary. The statement that the
-common mode's coefficient is G M_b^2 is the framework's account of
-what gravity is. No exchange dynamics at the boundary is computed.
+Scope: the three lists of P2 at the boundary. The statement that the common mode's coefficient is G
+M_b^2 is the framework's account of what gravity is. No exchange dynamics at the boundary is computed.
 
 Usage: python3 tests/probes/boundary_lattice.py
 """

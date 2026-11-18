@@ -14,8 +14,7 @@ def _silent(*args, **kwargs):
 ## The spectrum at the MTC layer, and theta's uniqueness ##
 
 def test_mtc_spectrum():
-    """The three line spectrum exists at the MTC layer, assembled
-    entirely from computed data."""
+    """The three line spectrum exists at the MTC layer, assembled entirely from computed data."""
     from probes import mtc_spectrum
     r = mtc_spectrum.run(report=_silent)
     assert abs(r["Q"] - 2.0 / 3.0) < 1e-12
@@ -35,10 +34,9 @@ def test_theta_menu_permits_only_2_9():
 
 def test_edge_derivations():
     """The two derived mass edges. m_d is the exact on menu
-    identity (aa + h10) = 83/9. The strange bridge is the norm
-    conversion 32/27, unique by Schur. Its Albert gap is constructed on
-    an antiassociative triple, and the isotropic share is the only one
-    in the scan."""
+    identity (aa + h10) = 83/9. The strange bridge is the norm conversion 32/27, unique by Schur.
+    Its Albert gap is constructed on an antiassociative triple, and the isotropic share is the only
+    one in the scan."""
     from probes import edge_derivations
     r = edge_derivations.run(report=_silent)
     assert r["m_d"] == "83/9" and r["bridge_sq"] == "32/27"
@@ -46,23 +44,22 @@ def test_edge_derivations():
     assert r["anti_associative"] == 28
 
 
-def test_lambda_assignment_forced():
-    """The Koide representation assignment (the insertion rule) is
-    derived. Given the neutral lane premise, adjoint -> Q(c,b,t) and
-    fundamental -> Q(s,c,b) are forced by two canon lemmas. The swapped
-    assignment is excluded."""
+def test_koide_assignment_forced():
+    """The Koide representation assignment (the insertion rule) is derived. Given the neutral lane premise,
+    adjoint -> Q(c,b,t) and fundamental -> Q(s,c,b) are forced by two canon lemmas. The
+    swapped assignment is excluded."""
     from fractions import Fraction
-    from probes import lambda_assignment
-    r = lambda_assignment.run(report=_silent)
+    from probes import koide_assignment
+    r = koide_assignment.run(report=_silent)
     assert r["Q_cbt"] == Fraction(289, 432)
     assert r["Q_scb"] == Fraction(649, 972)
     assert r["neutral_stepper"] == (1, 1)
-    assert r["mb_swap"] - r["mb_canon"] > 70.0     # swap ~ +13 sigma
+    assert r["mb_swap"] - r["mb_canon"] > 70.0     # swap ~ +21 sigma
 
 
 def test_vertex_pinning_locks():
-    """Each depth-4 response is pinned by its own observable. Each
-    has a unique 2-sigma survivor (2, 16, 27/2) over the 29-value menu."""
+    """Each depth 4 response is pinned by its own observable. Each has a unique 2-sigma survivor (2, 16, 27/2)
+    over the 29-value menu."""
     from fractions import Fraction
     from probes import vertex_pinning
     r = vertex_pinning.run(report=_silent)
@@ -71,9 +68,9 @@ def test_vertex_pinning_locks():
 
 
 def test_echo_naturality_regenerates():
-    """The response rule. A web with zero per node depth-4
-    declarations (one loop object read through channel responses)
-    regenerates the canonical precision block exactly."""
+    """The response rule. A web with zero per node depth 4
+    declarations (one loop object read through channel responses) regenerates the canonical
+    precision block exactly."""
     from probes import echo_naturality
     r = echo_naturality.run(report=_silent)
     assert set(r["regenerated"]) == {"inv_alpha", "m_mu", "m_tau",
@@ -86,29 +83,23 @@ def test_circulant_normalization():
     """Three claimants to the mass circulant slot, adjudicated.
 
     Freezes five facts.
-    (a) Q = 1/3 + (B/A)^2/6 is exact and blind to theta. The Koide
-        value pins the AMPLITUDE alone, and no normalisation can fix
-        the phase.
-    (b) The total and per mode second moments differ by the factor 2
-        of the two Z3 channels (Pv2P = 2*E[v2]). This is why the web's
-        E_v2 = 1/2 sits alongside Pv2P = 1.
-    (c) theta = 0 forces exact two fold degeneracy at every amplitude.
-        This excludes the (1,-1/2,-1/2) harmonic.
-    (d) At alpha = 0 the substrate's uniform BdG circulant has
-        B/A = 2(1 + 3r/2)/(1 - r) with r = g1/g0 (14.07 at
-        r = 1/sqrt 2, and >= 2 for every r in [0, 1)). There the
-        positive gap branch and the modulational instability are
-        DISJOINT.
-    (e) A complex Z3 phase is admissible. It reaches (sqrt 2, 2/9) at a
-        SINGLE physical point, which is modulationally stable (full
-        6x6 BdG, PART F; direct dynamics arbitration, PART G). Its 'two
-        inverse images' are one theory under the exact redundancy
-        (g1, alpha) -> (-g1, alpha - pi). The disjointness holds for
-        every admissible (r, alpha), and the canonical point is a
+    (a) Q = 1/3 + (B/A)^2/6 is exact and blind to theta. The Koide value pins the AMPLITUDE alone,
+        and no normalisation can fix the phase.
+    (b) The total and per mode second moments differ by the factor 2 of the two Z3 channels (Pv2P = 2*E[v2]).
+        This is why the web's E_v2 = 1/2 sits alongside Pv2P = 1.
+    (c) theta = 0 forces exact two fold degeneracy at every amplitude. This excludes the
+        (1,-1/2,-1/2) harmonic.
+    (d) At alpha = 0 the substrate's uniform BdG circulant has B/A = 2(1 + 3r/2)/(1 - r) with r =
+        g1/g0 (14.07 at
+        r = 1/sqrt 2, and >= 2 for every r in [0, 1)). There the positive gap branch and the
+        modulational instability are DISJOINT.
+    (e) A complex Z3 phase is admissible. It reaches (sqrt 2, 2/9) at a SINGLE physical point, which
+        is modulationally stable (full 6x6 BdG, PART F; direct dynamics arbitration, PART G). Its
+        'two inverse images' are one theory under the exact redundancy (g1, alpha) -> (-g1, alpha - pi).
+        The disjointness holds for every admissible (r, alpha), and the canonical point is a
         stable uniform phase carrying the Koide circulant.
-    A per channel pairing reading reports coexistence instead. That is
-    an artifact of the pairing, valid only at alpha = 0. The effective
-    coupling route has no implementation."""
+    A per channel pairing reading reports coexistence instead. That is an artifact of the pairing,
+    valid only at alpha = 0. The effective coupling route has no implementation."""
     from probes import circulant_normalization as cn
     r = cn.run(report=_silent)
     assert r["identity_max_dev"] < 1e-12
@@ -139,12 +130,10 @@ def test_circulant_normalization():
 
 
 def test_harmonic_single_source():
-    """The canonical harmonic (B, theta) is defined in ONE place:
-    root.py. protected_forgetting.py carries its own copies of the
-    values so it runs without the engine. This test checks that the
-    copies cannot drift. They equal root's canonical values, and the
-    module carries a drift assertion at module level, which runs when
-    the module is imported with the engine on the path."""
+    """The canonical harmonic (B, theta) is defined in ONE place: root.py. protected_forgetting.py
+    carries its own copies of the values so it runs without the engine. This test checks that the
+    copies cannot drift. They equal root's canonical values, and the module carries a drift
+    assertion at module level, which runs when the module is imported with the engine on the path."""
     import root
     import protected_forgetting as pf
     assert pf.B_CANON == root.BA_ratio

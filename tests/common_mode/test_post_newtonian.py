@@ -2,7 +2,7 @@
 
 import pytest
 
-pytest.importorskip("sympy")
+pytest.importorskip("sympy", reason="needs sympy (pip install -r requirements.txt)")
 
 
 def _silent(*args, **kwargs):
@@ -10,12 +10,10 @@ def _silent(*args, **kwargs):
 
 
 def test_post_newtonian_gamma_beta_and_one_stiffness():
-    """The vacuum equations of the Einstein action fix gamma = 1 at
-    first order and beta = delta = 1 at second. The kernel's
-    F0/F2 = -2 is gamma = 1, and its q^2 term is local only at that
-    ratio (composite_pole.py K9). The kernel's stiffness is approached
-    with equal and opposite slopes from spacelike and timelike
-    momenta."""
+    """The vacuum equations of the Einstein action fix gamma = 1 at first order and beta = delta = 1 at second.
+    The kernel's F0/F2 = -2 is gamma = 1, and its q^2 term is local only at that ratio
+    (composite_pole.py K9). The kernel's stiffness is approached with equal and opposite slopes from
+    spacelike and timelike momenta."""
     from probes import post_newtonian as pn
 
     r = pn.run(report=_silent)

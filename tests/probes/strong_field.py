@@ -1,62 +1,49 @@
 """Static strong fields of the traceless equations: the solution, its horizon, and where it holds.
 
-THE QUESTION.  Outside a static spherical source the induced action
-gives gamma = beta = 1, "the expansion of the Schwarzschild metric" to
-second order (post_newtonian.py N2).  What are the exact static
-spherical vacuum solutions of the lane's traceless equations, what
-does their horizon carry, and down to what mass does the
+THE QUESTION.  Outside a static spherical source the induced action gives gamma = beta = 1, "the
+expansion of the Schwarzschild metric" to second order (post_newtonian.py N2).  What are the exact
+static spherical vacuum solutions of the lane's traceless equations, what does their horizon carry,
+and down to what mass does the
 two derivative action that gives them hold?
 
-PREMISES.  P1 the vacuum traceless equations R_mn - (1/4) g_mn R = 0.
-P2 the metric -f(r) dt^2 + dr^2/h(r) + r^2 dOmega^2.  P3 the entropy of
-a horizon of area A on the one list, "A/(4G) = A Sigma/(8 pi t0)", with
-the G of the anchor (horizon_entropy.py).  P4 the kernel's departures
-from the Einstein value, 10 and 50 percent at q = 0.130 and 0.432 M_b
-(horizon_amount.py A4), and G = M_b^-2 (root.py).
+PREMISES.  P1 the vacuum traceless equations R_mn - (1/4) g_mn R = 0. P2 the metric -f(r) dt^2 +
+dr^2/h(r) + r^2 dOmega^2.  P3 the entropy of a horizon of area A on the one list, "A/(4G) = A
+Sigma/(8 pi t0)", with the G of the anchor (horizon_entropy.py).  P4 the kernel's departures from
+the Einstein value, 10 and 50 percent at q = 0.129 and 0.430 M_b (horizon_amount.py A4), and G =
+M_b^-2 (root.py).
 
 STATEMENTS (the numbers below check each one).
 
-  F1 (h = f).  The combination h E_rr + E_tt/f of P1 is proportional
-     to f h' - h f': the equations force h = k f, and a rescaling of t
-     sets k = 1.
-  F2 (one equation, two constants).  With h = f every component of P1
-     is proportional to r^2 f'' - 2 f + 2, whose general solution is
-     f = 1 + A/r + B r^2.  The curvature scalar on it is -12 B, so
+  F1 (h = f).  The combination h E_rr + E_tt/f of P1 is proportional to f h' - h f': the equations
+     force h = k f, and a rescaling of t sets k = 1.
+  F2 (one equation, two constants).  With h = f every component of P1 is proportional to r^2 f'' - 2
+     f + 2, whose general solution is f = 1 + A/r + B r^2.  The curvature scalar on it is -12 B, so
      B = -Lambda/3 with R = 4 Lambda, the constant of
-     expansion_form.py E2, and the Newtonian limit sets A = -2 G M:
-         f = 1 - 2 G M/r - Lambda r^2/3.
+     expansion_form.py E2, and the Newtonian limit sets A = -2 G M: f = 1 - 2 G M/r - Lambda r^2/3.
      The vacuum equations fix neither constant.
-  F3 (the horizon's temperature).  Near a zero r_h of f the Euclidean
-     metric is rho^2 (f'(r_h)/2)^2 dtau^2 + d rho^2, regular for the
-     period 4 pi/f'(r_h): T = f'(r_h)/(4 pi) = (1 - Lambda r_h^2)/
+  F3 (the horizon's temperature).  Near a zero r_h of f the Euclidean metric is rho^2 (f'(r_h)/2)^2
+     dtau^2 + d rho^2, regular for the period 4 pi/f'(r_h): T = f'(r_h)/(4 pi) = (1 - Lambda r_h^2)/
      (4 pi r_h), and 1/(8 pi G M) at Lambda = 0.
-  F4 (the first law, with one G).  With P3's entropy pi r_h^2/G and
-     M(r_h) = r_h (1 - Lambda r_h^2/3)/(2 G), dM = T dS holds
-     identically in r_h at fixed Lambda: the G of the horizon's
+  F4 (the first law, with one G).  With P3's entropy pi r_h^2/G and M(r_h) = r_h (1 - Lambda
+     r_h^2/3)/(2 G), dM = T dS holds identically in r_h at fixed Lambda: the G of the horizon's
      entropy is the G of the metric's mass term.
-  F5 (where it holds).  At Lambda = 0 the Kretschmann scalar at the
-     horizon is 3/(4 G^4 M^4). Its fourth root, 0.931 M_b^2/M, reaches
-     the kernel's 10 and 50 percent departures at M = 7.2 and 2.2 M_b.
-     Above about seven boundary masses the horizon lies where the
-     action matches Einstein's to within a tenth; a horizon of one solar mass sits
-     at 1.0e-38 M_b, 8e-38 of the 10 percent scale.
-  F6 (what fails).  A linear term gamma r added to f, the potential of
-     conformal gravity (Mannheim and Kazanas, Astrophys. J. 342, 635),
-     leaves a residual in P1.  So does the screened Poisson potential
-     f = 1 - 2 G M exp(-r/xi0)/r with the healing length
+  F5 (where it holds).  At Lambda = 0 the Kretschmann scalar at the horizon is 3/(4 G^4 M^4). Its
+     fourth root, 0.931 M_b^2/M, reaches the kernel's 10 and 50 percent departures at M = 7.2 and
+     2.2 M_b. Above about seven boundary masses the horizon lies where the action matches Einstein's
+     to within a tenth; a horizon of one solar mass sits at 1.0e-38 M_b, 8e-38 of the 10 percent scale.
+  F6 (what fails).  A linear term gamma r added to f, the potential of conformal gravity (Mannheim
+     and Kazanas, Astrophys. J. 342, 635), leaves a residual in P1.  So does the screened Poisson
+     potential f = 1 - 2 G M exp(-r/xi0)/r with the healing length
      xi0 = l_Pl/d10 (sakharov_normalisation.py, carrier_sakharov.py).
 
-RESULT.  The static spherical vacuum solutions of the traceless
-equations are the Schwarzschild de Sitter family, with the mass and
-Lambda its two integration constants.  The horizon has the temperature
-its Euclidean regularity gives, and with the one list's area term the
-first law holds with one G.  The two derivative action that yields the
-solution holds at the horizon for masses above about seven boundary
-masses.
+RESULT.  The static spherical vacuum solutions of the traceless equations are the Schwarzschild de
+Sitter family, with the mass and Lambda its two integration constants.  The horizon has the
+temperature its Euclidean regularity gives, and with the one list's area term the first law holds
+with one G.  The two derivative action that yields the solution holds at the horizon for masses
+above about seven boundary masses.
 
-Scope: static, spherical, vacuum, the two derivative action.  Rotation,
-collapse, evaporation, the phases of a horizon and the region below a
-few boundary masses lie outside this probe.
+Scope: static, spherical, vacuum, the two derivative action.  Rotation, collapse, evaporation, the
+phases of a horizon and the region below a few boundary masses lie outside this probe.
 
 Usage: python3 tests/probes/strong_field.py     (about 10 s)
 """
@@ -70,7 +57,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import _bootstrap  # noqa: E402,F401
 from interference import root as r_  # noqa: E402
 
-DEPARTURES = (0.130, 0.432)                # horizon_amount.py A4, in M_b (its test freezes them)
+DEPARTURES = (0.129, 0.430)                # horizon_amount.py A4, in M_b (its test freezes them)
 SOLAR_IN_PLANCK = 1.98841e30 / 2.176434e-8  # one solar mass in Planck masses (IAU nominal over CODATA)
 
 t, r, th, ph = sp.symbols("t r theta phi", positive=True)
@@ -183,7 +170,7 @@ def run(report=print):
     scale = 0.75**0.25                                      # K^(1/4) M / M_b^2 at the horizon, G = M_b^-2
     floors = tuple(scale / q for q in DEPARTURES)
     solar = scale / SOLAR_IN_PLANCK
-    assert abs(scale - 0.9306) < 1e-4 and abs(floors[0] - 7.16) < 0.01 and abs(floors[1] - 2.15) < 0.01
+    assert abs(scale - 0.9306) < 1e-4 and abs(floors[0] - 7.21) < 0.01 and abs(floors[1] - 2.16) < 0.01
     assert 1.0e-38 < solar < 1.1e-38 and solar / DEPARTURES[0] < 1e-37
     out.update(horizon_scale=scale, mass_floors=floors, solar_scale=solar, solar_ratio=solar / DEPARTURES[0])
     report(f"F5 regime: K^(1/4) at the horizon is {scale:.3f} M_b^2/M. It reaches the kernel's 10 and 50 percent "

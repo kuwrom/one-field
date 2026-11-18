@@ -5,15 +5,13 @@ THE LEVEL. Three complex scalars phi_a (a in Z3), hbar = 1, c explicit,
     V = (G0/2)(sum_a |phi_a|^2)^2 + G1 sum_k |phi_k|^2 Re(phi*_{k+1} phi_{k+2}),
 symmetric under global U(1), Z3 and the S3 reflection (alpha = 0).
 
-PREMISES. P1 locality (the framework's axiom: a density in the fields and
-finitely many derivatives at one point). P2 the two derivative truncation.
-P3 isotropy. P4 second order in time (a carrier has both frequency signs;
-envelope_universality.py uses such a carrier). P5 one kinetic
-normalization for the three components (the NLS's own diagonal kinetic
-term; Z3 x S3 allow circulant kinetic matrices with c_0 != c_1 = c_2).
-P6 the two invariant V (the NLS's own posit, carried over unchanged).
-Given P1-P5, Lorentz invariance is not a further posit. With U(1), a
-first order term i b (phi* d_t phi - c.c.) is a chemical potential that a
+PREMISES. P1 locality (the framework's axiom: a density in the fields and finitely many derivatives
+at one point). P2 the two derivative truncation. P3 isotropy. P4 second order in time (a carrier has
+both frequency signs; envelope_universality.py uses such a carrier). P5 one kinetic normalization
+for the three components (the NLS's own diagonal kinetic term; Z3 x S3 allow circulant kinetic
+matrices with c_0 != c_1 = c_2). P6 the two invariant V (the NLS's own posit, carried over unchanged).
+Given P1-P5, Lorentz invariance is not a further posit. With U(1), a first order term i
+b (phi* d_t phi - c.c.) is a chemical potential that a
 time dependent phase removes. And K|phi'|^2 - C|grad phi|^2 - M|phi|^2 - V
 is boost invariant with c^2 = C/K. P1 supplies locality only.
 
@@ -22,55 +20,57 @@ is boost invariant with c^2 = C/K. P1 supplies locality only.
     w = (g0/2) rho^2 + g1 sum_k rho_k Re(psi*_{k+1} psi_{k+2}),
     g_i = G_i / (4 m^2 c^4)   (g_i = G_i/(4 m^2) at c = 1),  g1/g0 = G1/G0,
     i psi' = -grad^2 psi/(2m) + dw/dpsi* + psi''/(2 m c^2).
-V is U(1) invariant, so V(exp(-i theta) phi) = V(phi) identically: no
-harmonic, no averaging, no generated invariant. The one correction is
-psi''/(2mc^2). A REAL carrier u_a = (psi_a e^{-i theta} + c.c.)/sqrt(2m)
-needs the rotating wave average, which sends a real quartic T_abcd u^4 to
-the fully symmetric tensor 6 T_abcd psi_a psi_b psi*_c psi*_d/(4m^2):
+V is U(1) invariant, so V(exp(-i theta) phi) = V(phi) identically: no harmonic, no averaging, no
+generated invariant. The one added term is psi''/(2mc^2). A REAL carrier u_a = (psi_a e^{-i theta} + c.c.)/sqrt(2m)
+needs the rotating wave average, which sends a real quartic T_abcd u^4 to the fully
+symmetric tensor 6 T_abcd psi_a psi_b psi*_c psi*_d/(4m^2):
     <(sum u^2)^2>          = [4 rho^2 + 2 |sum psi_a^2|^2] / (4m^2),
     <sum_k u_k^2 u_k+1 u_k+2> = [4 W1 + 2 sum_k Re(psi_k^2 psi*_k+1 psi*_k+2)] / (4m^2).
-The U(1) x S3 x C quartics form a 6-dimensional space. The real carrier
-image is its 4-dimensional fully symmetric part, and the NLS plane
-{rho^2, W1} is complementary to it: no real quartic carrier yields the
-Z3-NLS. Complex carrier fields are forced by the NLS, not chosen.
+The U(1) x S3 x C quartics form a 6-dimensional space. The real carrier image is its 4-dimensional
+fully symmetric part, and the NLS plane {rho^2, W1} is complementary to it: no real quartic carrier
+yields the Z3-NLS. Complex carrier fields are forced by the NLS, not chosen.
 
 2. CONDENSATE. psi = Psi exp(-i mu_NR t), Psi_a = sqrt(rho) w^a (the clock),
-mu_tot = m c^2 + mu_NR, mu_tot^2 = m^2 c^4 + 2 m c^2 mu_w, mu_w = (3g0 - g1) rho.
-In the aligned frame (gravity_tensor.py: A = diag(mu_w, 2r, r/2), B_00 =
-mu_w, B_12 = r/2) each channel (a, d, b) obeys, with s = c^2 p^2,
-    [(omega + mu_tot)^2 - s - M_a^2] [(omega - mu_tot)^2 - s - M_d^2] = beta^2,
-    M_x^2 = mu_tot^2 + 2 m c^2 x = m^2 c^4 + 2 m c^2 (mu_w + x),  beta = 2 m c^2 b:
-a particle Klein-Gordon shell and an antiparticle shell, split by 2 mu_tot,
-coupled by the anomalous term. Channels (mu_w, mu_w, mu_w), (2r, r/2, r/2),
-(r/2, 2r, r/2): 6 positive branches, 3 particle like (E = omega + mu_tot),
-3 antiparticle like near omega = 2 m c^2 (E = omega - mu_tot).
- (i) phonon: (s - w^2)(s - w^2 + 2(mu_tot^2 - m^2c^4)) = 4 mu_tot^2 w^2,
-     c_s^2 = c^2 (mu_tot^2 - m^2c^4)/(3 mu_tot^2 - m^2c^4) = c^2 kappa/(1 + 3 kappa),
-     kappa = mu_w/(m c^2): c_s = c_ph/sqrt(1 + 3 kappa) -> sqrt(mu_w/m) (NR),
-     -> c/sqrt(3) (ultra relativistic); Fagnocchi et al. arXiv:1001.1044
-     eq. (46), c_s^2 = c^2 b/(1+b), with b = (mu_tot^2 - m^2c^4)/(2 mu_tot^2).
+mu_tot = m c^2 + mu_NR, mu_tot^2 = m^2 c^4 + 2 m c^2 mu_w, mu_w = (3g0 - g1) rho. In the aligned
+frame (gravity_tensor.py: A = diag(mu_w, 2r, r/2), B_00 = mu_w, B_12 = r/2) each channel (a, d, b) obeys,
+with s = c^2 p^2,
+    [(omega + mu_tot)^2 - s - M_a^2] [(omega - mu_tot)^2 - s - M_d^2] = beta^2, M_x^2 = mu_tot^2 + 2
+    m c^2 x = m^2 c^4 + 2 m c^2 (mu_w + x),  beta = 2 m c^2 b:
+a particle Klein-Gordon shell and an antiparticle shell, split by 2 mu_tot, coupled by the anomalous term.
+Channels (mu_w, mu_w, mu_w), (2r, r/2, r/2), (r/2, 2r, r/2): 6 positive branches, 3 particle
+like (E = omega + mu_tot), 3 antiparticle like near omega = 2 m c^2 (E = omega - mu_tot).
+ (i) phonon: (s - w^2)(s - w^2 + 2(mu_tot^2 - m^2c^4)) = 4 mu_tot^2 w^2, c_s^2 = c^2 (mu_tot^2 -
+     m^2c^4)/(3 mu_tot^2 - m^2c^4) = c^2 kappa/(1 + 3 kappa), kappa = mu_w/(m c^2): c_s =
+     c_ph/sqrt(1 + 3 kappa) -> sqrt(mu_w/m) (NR), -> c/sqrt(3) (ultra relativistic); Fagnocchi et al.
+     arXiv:1001.1044 eq. (46), c_s^2 = c^2 b/(1+b), with b = (mu_tot^2 - m^2c^4)/(2 mu_tot^2).
  (ii) as c -> infinity the channel equation becomes (eps + a - w)(eps + d + w)
-     = b^2, which is one_cone.py's Omega^2 = E0^2 + (5r/4) p^2 + p^4/4,
-     Omega = omega -/+ 3r/4. The residual is O(kappa) (checked below).
+     = b^2, which is one_cone.py's Omega^2 = E0^2 + (5r/4) p^2 + p^4/4, Omega = omega -/+ 3r/4. The
+     residual is O(kappa) (checked below).
  (iii) at p >> mc every branch reads E^2 = c^2 p^2 + M_x^2 -/+ beta^2/(4 mu_tot c p)
      + ... (particle -, antiparticle +): one cone, with medium masses M_x
      (Hartree plus exchange), crossover |v/c - 1| < delta at p ~ M_x/(c sqrt(2 delta)).
 
 3. GATE C AT THIS LEVEL. The principal symbol is (omega^2 - c^2 p^2) I_3 in
-every background (V has no derivatives), so fronts of any disturbance,
-knot or quasiparticle, move at exactly c: one causal cone. A localized,
-stationary knot's excess four momentum (von Laue) transforms under carrier
-boosts together with its condensate. A knot comoving with its condensate
-has E = gamma M c^2 exactly. A knot moving THROUGH the condensate is a
-different solution, and the condensate sets its dispersion. c_s and c_rel are internal
-speeds of the medium, not the light cone. In the empty field the
-carrier's cone is the only cone (interference/gravity.py, gate C). In a
-condensate the only gapless mode is the phonon, capped at c/sqrt(3) < c.
-If light were the phonon, every carrier quantum at p >> mc would outrun it.
+every background (V has no derivatives), so fronts of any disturbance, knot or quasiparticle, move
+at exactly c: one causal cone. A localized, stationary knot's excess four momentum (von Laue)
+transforms under carrier boosts together with its condensate. A knot comoving with its condensate
+has E = gamma M c^2 exactly. A knot moving THROUGH the condensate is a different solution, and the
+condensate sets its dispersion. c_s and c_rel are internal speeds of the medium, not the light cone.
+In the empty field the carrier's cone is the only cone (interference/gravity.py, gate C). In a
+condensate the only gapless mode is the phonon, capped at c/sqrt(3) < c. If light were the phonon,
+every carrier quantum at p >> mc would outrun it.
 
 Units in the code: hbar = m = 1, g0 rho = 1, g1 = g0/sqrt(2) (NLS units of
-gravity_tensor.clock_background). Nu = mu_NR/(m c^2) sets c^2 = mu_w/kappa,
-kappa = nu + nu^2/2. Nothing is fitted. Nu is a scanned input.
+gravity_tensor.clock_background). Nu = mu_NR/(m c^2) sets c^2 = mu_w/kappa, kappa = nu + nu^2/2.
+Nothing is fitted. Nu is a scanned input.
+
+RESULT. Given P1 to P5 the carrier is Lorentz invariant (argued from the boost invariance of the two
+derivative form), its rescaled Lagrangian is
+the Z3-NLS up to |psi'|^2/(2mc^2), and complex carrier fields are
+forced. About the gas sign clock condensate every branch ends on E^2 = c^2 p^2 + M_x^2 with group
+velocity below c, and the phonon obeys c_s^2 = c^2 kappa/(1 + 3 kappa). c_s and c_rel are internal
+speeds of that condensate, and the principal symbol (omega^2 - c^2 p^2) I_3 makes the carrier cone
+the one causal cone.
 
 Usage: python3 tests/probes/relativistic_carrier.py     (a few seconds)
 """
@@ -128,8 +128,8 @@ def wirtinger_check(rng, g0=1.0, g1=1 / math.sqrt(2), h=1e-6):
 
 
 def rotating_wave(rng, m=1.3, n=32):
-    """Complex carrier: V(e^{-i th} phi) is constant. Real carrier: the
-    average of its quartics carries the extra invariants."""
+    """Complex carrier: V(e^{-i th} phi) is constant. Real carrier: the average of its quartics carries
+    the extra invariants."""
     psi = rng.normal(size=3) + 1j * rng.normal(size=3)
     th = 2 * np.pi * np.arange(n) / n
     vc = [potential(np.exp(-1j * x) * psi, 1.0, 0.7) for x in th]
@@ -146,8 +146,8 @@ def rotating_wave(rng, m=1.3, n=32):
 
 
 def invariant_spaces():
-    """Dimensions of the U(1) x S3 x C quartic space, its fully symmetric
-    (real carrier) part, and the rank of that part joined with the NLS plane."""
+    """Dimensions of the U(1) x S3 x C quartic space, its fully symmetric (real carrier) part, and the
+    rank of that part joined with the NLS plane."""
     def pair_sym(t):
         t = (t + t.transpose(1, 0, 2, 3)) / 2
         t = (t + t.transpose(0, 1, 3, 2)) / 2
@@ -192,8 +192,8 @@ def parameters(nu, mu_w):
 
 
 def carrier_operator(A, B, p, c2, mu_tot):
-    """Linearized quadratic problem [K - omega Lam - omega^2/(2c^2)] v = 0 as
-    a 12 x 12 first order operator on (v, omega v). Raw component basis."""
+    """Linearized quadratic problem [K - omega Lam - omega^2/(2c^2)] v = 0 as a 12 x 12 first order
+    operator on (v, omega v). Raw component basis."""
     eye = np.eye(3)
     K = np.block([[A + p * p / 2 * eye, B], [B.conj(), A.conj() + p * p / 2 * eye]])
     Lam = mu_tot / c2 * np.diag([1.0, 1, 1, -1, -1, -1])
@@ -214,8 +214,8 @@ def channel_parts(w, p, c2, mu_tot, a, d, b):
 
 
 def channel_roots(p, c2, mu_tot, a, d, b):
-    """Positive roots (particle, antiparticle) of one channel, Newton polished.
-    The phase channel (a = d = b) is even in omega: closed form, rationalized."""
+    """Positive roots (particle, antiparticle) of one channel, Newton polished. The phase channel (a =
+    d = b) is even in omega: closed form, rationalized."""
     s = c2 * p * p
     if a == d == b:
         D = 3 * mu_tot**2 - c2 * c2

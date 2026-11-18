@@ -1,61 +1,50 @@
 """Two lumps and the induced kernel: the force between them.
 
-THE QUESTION. lump_in_empty_field.py L3 reads a lump's weight from the
-flat space integral of its stress, with the metric's response as a
-premise. Here the response is the kernel: two lumps of different
-binding exchange the one list's induced kernel (one_list_kernel.py),
-each sourcing it with its own energy momentum tensor, the tensor
-T = 2 dS/dh through which a row couples (saddle_stabilizer.py Z8). What is
-the potential between them, and what does each lump weigh in it?
+THE QUESTION. lump_in_empty_field.py L3 reads a lump's weight from the flat space integral of its stress,
+with the metric's response as a premise. Here the response is the kernel: two lumps of
+different binding exchange the one list's induced kernel (one_list_kernel.py), each sourcing it with
+its own energy momentum tensor, the tensor T = 2 dS/dh through which a row couples
+(saddle_stabilizer.py Z8). What is the potential between them, and what does each lump weigh in it?
 
-PREMISES. P1 the lump of lump_in_empty_field.py, Phi = sigma(r)
-exp(-i Omega t), m = c = 1, f = sqrt 2 sigma, potential
-V = a f^4 + kappa f^6 / 3. P2 its energy momentum tensor, static and
-spherical:
+PREMISES. P1 the lump of lump_in_empty_field.py, Phi = sigma(r) exp(-i Omega t), m = c = 1, f = sqrt
+2 sigma, potential
+V = a f^4 + kappa f^6 / 3. P2 its energy momentum tensor, static and spherical:
     T_00 = (Omega^2 + 1) f^2/2 + f'^2/2 + V,
     T_rr = mu f^2 + f'^2/2 - V,   T_tt = mu f^2 - f'^2/2 - V (tangential).
 P3 the one list's kernel at its anchored regulator, K = F2 x (spin 2)
 + F0 x (spin 0), and the exchange between conserved sources
     W(q) = -(1/8) [S2(T1, T2)/F2 + S0(T1, T2)/F0]
-(composite_pole.py K5), with the sources' time components continued to
-the kernel's Euclidean signature. P4 the carrier's mass in units of the
-regulator, eps = m sqrt(t0): the lump's size against the kernel's.
+(composite_pole.py K5), with the sources' time components continued to the kernel's Euclidean signature.
+P4 the carrier's mass in units of the regulator, eps = m sqrt(t0): the lump's size
+against the kernel's.
 
 STATEMENTS (the numbers below check each one).
 
-  W1 (the sources). The profile's own fields give int T_00 = E, the
-     energy of lump_in_empty_field.py L2 with binding and clock energy
-     included. The stress is conserved, T_rr' + 2 (T_rr - T_tt)/r = 0,
-     so its transform is transverse, T_ij(q) = (delta_ij - q_i q_j/q^2)
-     s(q), and s(0) = int T_kk / 2 = 0 (von Laue).
-  W2 (the potential). V(r) = (1/2 pi^2) int q^2 dq j0(q r) W(q). For
-     two lumps whose binding energies are +0.25 and -25 percent of
-     their rest mass, V r / (G E1 E2) = -1 at separations of 60, 120
-     and 240 carrier lengths: Newton's law, attractive, with each
-     lump's total energy as its weight. In units of the charges' rest
-     mass, m Q for each, the same potential is -0.752: the binding
-     energy gravitates.
-  W3 (the stress does not weigh). The cross terms of energy density
-     and stress, the pressure's share of the active mass, change the
-     potential by less than 1e-6 at those separations: a static lump's
-     stress has no monopole.
-  W4 (the kernel is read). With the spin-0 form factor moved by ten
-     percent, F0/F2 = -2.2, the same sources give -1.0303, the value
-     2 (2/3 - 1/(6 x 1.1)): the coefficient is the kernel's, and the
+  W1 (the sources). The profile's own fields give int T_00 = E, the energy of lump_in_empty_field.py
+     L2 with binding and clock energy included. The stress is conserved, T_rr' + 2 (T_rr - T_tt)/r = 0,
+     so its transform is transverse, T_ij(q) = (delta_ij - q_i q_j/q^2) s(q), and s(0) = int T_kk
+     / 2 = 0 (von Laue).
+  W2 (the potential). V(r) = (1/2 pi^2) int q^2 dq j0(q r) W(q). For two lumps whose binding
+     energies are +0.25 and -25 percent of their rest mass, V r / (G E1 E2) = -1 at separations of 60,
+     120 and 240 carrier lengths: Newton's law, attractive, with each lump's total energy as its weight.
+     In units of the charges' rest mass, m Q for each, the same potential is -0.752: the
+     binding energy gravitates.
+  W3 (the stress does not weigh). The cross terms of energy density and stress, the pressure's share
+     of the active mass, change the potential by less than 1e-6 at those separations: a static
+     lump's stress has no monopole.
+  W4 (the kernel is read). With the spin-0 form factor moved by ten percent, F0/F2 = -2.2, the same
+     sources give -1.0303, the value 2 (2/3 - 1/(6 x 1.1)): the coefficient is the kernel's, and the
      -1 of W2 is its F0/F2 = -2.
-  W5 (the regulator's reach). With the kernel's full form factors, at
-     eps = 0.01 and 0.1, the potential at those separations moves by
-     less than 1e-4. The regulator changes the force only where the
-     lumps overlap the regulator scale. F2 and F0 have no zero on the
-     lumps' momenta.
+  W5 (the regulator's reach). With the kernel's full form factors, at eps = 0.01 and 0.1, the
+     potential at those separations moves by less than 1e-4. The regulator changes the force only
+     where the lumps overlap the regulator scale. F2 and F0 have no zero on the lumps' momenta.
 
-RESULT. Two lumps attract with the potential -G E1 E2 / r, E the
-lump's whole energy, binding included, and the coefficient is the
-induced kernel's own. No value of G is read here: the potential is
-quoted in units of G = 1/(16 pi x stiffness).
+RESULT. Two lumps attract with the potential -G E1 E2 / r, E the lump's whole energy, binding included,
+and the coefficient is the induced kernel's own. No value of G is read here: the potential
+is quoted in units of G = 1/(16 pi x stiffness).
 
-Scope: static sources at linear order in the kernel, spherical lumps on
-the clock orientation, separations beyond the lumps' overlap.
+Scope: static sources at linear order in the kernel, spherical lumps on the clock orientation,
+separations beyond the lumps' overlap.
 
 Usage: python3 tests/probes/two_lumps.py     (about ten seconds)
 """

@@ -1,48 +1,39 @@
 """A knot inside the self-bound clock lump.
 
-In the gravity lane, the closure's empty field realization is a
-self-trapped lump with the clock inside it, on the self-bound sign
-(lump_in_empty_field.py). In the matter probes, the knot is a unit pi_3
-winding of the relative spinor. It is set up over the uniform symmetric
-background on the gas sign (knot_charge.py, winding_texture.py). There
-the relative instability keeps the relative sector populated. This probe
-asks whether the two pictures describe one object: does a knotted state
-exist inside the clock lump?
+In the gravity lane, the closure's empty field realization is a self-trapped lump with the clock
+inside it, on the self-bound sign (lump_in_empty_field.py). In the matter probes, the knot is a unit
+pi_3 winding of the relative spinor. It is set up over the uniform symmetric background on the gas
+sign (knot_charge.py, winding_texture.py). There the relative instability keeps the relative sector populated.
+This probe asks whether the two pictures describe one object: does a knotted state exist
+inside the clock lump?
 
-PREMISES. The nonrelativistic carrier on the self-bound sign,
-g0 = -1, g1 = 1/sqrt 2, kappa = 1, in three dimensions. The 3D clock
-lump at mu = mu0/2 (N = 121.34). The clock occupies the Z3 Fourier mode
-q = 1. The relative spinor is the pair of the other two modes
-(psi_hat_0, psi_hat_2), and its winding is read by the estimator of
-knot_charge.py.
+PREMISES. The nonrelativistic carrier on the self-bound sign, g0 = -1, g1 = 1/sqrt 2, kappa = 1, in
+three dimensions. The 3D clock lump at mu = mu0/2 (N = 121.34). The clock occupies the Z3 Fourier
+mode q = 1. The relative spinor is the pair of the other two modes (psi_hat_0, psi_hat_2), and its
+winding is read by the estimator of knot_charge.py.
 
 STATEMENTS (the numbers below check each one).
 
-  K1 (no vacuum topology). With g1 != 0 the symmetry of the potential is
-     the common U(1) alone (arena_rulers.py), so the lump's internal
-     vacuum manifold is a circle times the two clock orientations
-     q = 1, 2, and pi_3 of it is trivial. A knot needs a nonzero
-     relative spinor over its core. The clock lump does not carry one.
-  K2 (the seeded knot drains). Write a unit hedgehog texture into the
-     relative spinor, at amplitude 0.5 of the lump's (winding estimate
-     -0.84 at 48^3, -0.90 at 64^3), and at amplitude 0.9 with width 2.5
-     (-0.91). At fixed N each flows to the plain clock lump. The
-     relative population falls below 1e-3 of its start, the winding
-     estimate goes to zero, and the energy ends at the clock lump's
-     value, -7.8873, starting from +4.4 and +28.3. The winding is lost
-     while the relative population is still finite, so the texture
-     unwinds before it drains. No knotted stationary state exists
-     inside the lump.
-  K3 (what the Faddeev-Skyrme term cannot do). The induced quartic of
-     effective_action.py stiffens the director of a relative spinor of
-     fixed norm. Here the downhill direction is the norm itself. At
-     g1 != 0 the populations of the Z3 modes do not conserve the norm,
-     so no term in the director can block this direction.
+  K1 (no vacuum topology). With g1 != 0 the symmetry of the potential is the common U(1) alone (arena_rulers.py),
+     so the lump's internal vacuum manifold is a circle times the two clock
+     orientations q = 1, 2, and pi_3 of it is trivial. A knot needs a nonzero relative spinor over
+     its core. The clock lump does not carry one.
+  K2 (the seeded knot drains). Write a unit hedgehog texture into the relative spinor, at amplitude
+     0.5 of the lump's (winding estimate -0.84 at 48^3, -0.90 at 64^3), and at amplitude 0.9 with
+     width 2.5 (-0.91). At fixed N each flows to the plain clock lump. The relative population falls
+     below 1e-3 of its start, the winding estimate goes to zero, and the energy ends at the clock
+     lump's value, -7.8873, starting from +4.4 and +28.3. The winding is lost while the relative
+     population is still finite, so the texture unwinds before it drains. No knotted stationary
+     state exists inside the lump.
+  K3 (what the Faddeev-Skyrme term cannot do). The induced quartic of effective_action.py stiffens
+     the director of a relative spinor of fixed norm. Here the downhill direction is the norm itself.
+     At g1 != 0 the populations of the Z3 modes do not conserve the norm, so no term in the
+     director can block this direction.
 
-RESULT. On the self-bound sign the clock lump holds no knot. The
-knot based statements of the matter probes rest on a populated relative
-sector over a uniform background on the gas sign. The particle of the
-gravity lane does not carry such a sector.
+RESULT. On the self-bound sign the clock lump holds no knot: a texture written into it flows to the
+plain clock lump. The knot based statements of the gas sign probes read a populated relative sector
+over a uniform background, which the particle of the gravity lane does not carry. Its persistence is
+its circulation (spinning_lump.py).
 
 Usage: python3 tests/probes/knot_in_lump.py     (about a minute and a half)
 """

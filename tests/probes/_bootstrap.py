@@ -1,8 +1,7 @@
 """Path bootstrap for standalone probes.
 
-Adds the repository and test roots to the path, imports the canonical
-``interference.*`` modules, and registers each module under the short
-name the probes import it by.
+Adds the repository and test roots to the path, imports the canonical ``interference.*`` modules,
+and registers each module under the short name the probes import it by.
 """
 import os as _os
 import sys as _sys

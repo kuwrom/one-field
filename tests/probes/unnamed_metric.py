@@ -1,49 +1,40 @@
 """What an unnamed sector can build a metric from.
 
-THE QUESTION.  The metric is the common mode of the field, and the
-sector past the searchlight's horizon is amount without identity: its
-channels carry no names, so any construction built from them is
-invariant under every relabelling of the channels, odd ones included.
-With no background metric, which first derivative fields can such a
-sector use to build a symmetric rank-2 tensor?
+THE QUESTION.  The metric is the common mode of the field, and the sector past the searchlight's
+horizon is amount without identity: its channels carry no names, so any construction built from them
+is invariant under every relabelling of the channels, odd ones included. With no background metric,
+which first derivative fields can such a sector use to build a symmetric rank-2 tensor?
 
-THE CONTRACTIONS.  Without a metric the only index tool is the
-Levi-Civita density.  From p-form field strengths in D = 4:
-  scalars (p = 1):  h = sum_a dphi_a (x) dphi_a, needing only delta_ab.
-  one forms (p = 2): chains F *G F *G ... F of odd length, *G the dual
+THE CONTRACTIONS.  Without a metric the only index tool is the Levi-Civita density.  From p-form
+field strengths in D = 4:
+  scalars (p = 1):  h = sum_a dphi_a (x) dphi_a, needing only delta_ab. one forms (p = 2): chains F
+  *G F *G ... F of odd length, *G the dual
     of a 2-form. Even chains carry one upper and one lower index.
-  two form potentials (p = 3): H_mu.. eps H_nu.., the wedge of the
-    2-forms H_mu and H_nu.
+  two form potentials (p = 3): H_mu.. eps H_nu.., the wedge of the 2-forms H_mu and H_nu.
   three form potentials (p = 4): a density, no free index.
 
 U1 (2-forms).  Every factor of a chain is an antisymmetric matrix, so
-   the transpose of an odd chain is minus the reversed chain.  A label
-   coefficient even under reversal gives a purely antisymmetric
-   tensor. The symmetric part needs a coefficient odd under reversal,
-   an orientation of the labels.  Repeated labels collapse at once,
-   F^i *F^i = -(1/4)(F^i.*F^i) delta.  The surviving construction is
-   Urbantke's, eps_ijk on an oriented triple: a named structure.
-   Checked numerically for unlabelled sums at chain length three and
-   five, and for eps_ijk at length three.
+   the transpose of an odd chain is minus the reversed chain.  A label coefficient even under
+   reversal gives a purely antisymmetric tensor. The symmetric part needs a coefficient odd under reversal,
+   an orientation of the labels.  Repeated labels collapse at once, F^i *F^i =
+   -(1/4)(F^i.*F^i) delta.  The surviving construction is Urbantke's, eps_ijk on an oriented triple:
+   a named structure. Checked numerically for unlabelled sums at chain length three and five, and
+   for eps_ijk at length three.
 U2 (3-forms).  H_mu.. eps H_nu.. vanishes identically, for one field
    and for every pair.
 U3 (scalars).  h from six unlabelled real components is a full rank
    symmetric tensor.
 U4 (spinors).  Wetterich's metric free fermion form needs Clifford
-   matrices, an internal frame: a named structure.  Stated, not
-   computed.
+   matrices, an internal frame: a named structure.  Stated, not computed.
 
-RESULT.  A sector with no names builds a metric free symmetric tensor
-from scalars alone.  This is the field level reason (the territory,
-not the ledger's map) that the amount enters the stiffness with the
-scalar weight: any metric built without names is scalar.  An oriented
-triple can build one from 2-forms (the chiral connection route). But
-an oriented triple is a name, so that structure belongs to the
-nameable side, not to the amount.
+RESULT.  A sector with no names builds a metric free symmetric tensor from scalars alone.  This is
+the field level reason (the territory, not the ledger's map) that the amount enters the stiffness
+with the scalar weight: any metric built without names is scalar.  An oriented triple can build one
+from 2-forms (the chiral connection route). But an oriented triple is a name, so that structure
+belongs to the nameable side, not to the amount.
 
-Scope: first derivative fields, contractions with the Levi-Civita
-density alone, chain length up to five for 2-forms.  The numbers are
-random configuration checks, to 1e-12.
+Scope: first derivative fields, contractions with the Levi-Civita density alone, chain length up to
+five for 2-forms.  The numbers are random configuration checks, to 1e-12.
 
 Usage: python3 tests/probes/unnamed_metric.py     (under a second)
 """

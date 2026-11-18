@@ -1,87 +1,67 @@
 """The stabilizer of the saddle: why every row reads one cone.
 
 THE QUESTION. The summed kernel of ledger_kernel.py and
-one_list_kernel.py expands every row about one flat metric, so one
-metric for all rows is their premise P1, and an induced gravity needs
-it: "all the linearized background fields must see the 'same'
-Lorentzian metric", while "multiple Lorentzian metrics (and worse)
-seems generic" (Barcelo, Liberati, Visser arXiv:gr-qc/0111059 Sec.
-VII). With no background metric the
-vacuum holds one index carrying datum, the constant saddle h_vac of
-signature (1,3) (signature_of_the_saddle.py S2, S3). What can a row's
-kinetic operator, a second composite metric or a regulator be built
-from there, and do scalar, Weyl and vector rows share a cone?
+one_list_kernel.py expands every row about one flat metric, so one metric for all rows is their
+premise P1, and an induced gravity needs it: "all the linearized background fields must see the
+'same' Lorentzian metric", while "multiple Lorentzian metrics (and worse) seems generic" (Barcelo, Liberati,
+Visser arXiv:gr-qc/0111059 Sec. VII). With no background metric the
+vacuum holds one index carrying datum, the constant saddle h_vac of signature (1,3)
+(signature_of_the_saddle.py S2, S3). What can a row's kinetic operator, a second composite metric or
+a regulator be built from there, and do scalar, Weyl and vector rows share a cone?
 
 PREMISES. P1 the vacuum is the empty field on the saddle
-h_vac = diag(a0, -a1, -a1, -a1): it carries no other tensor, so its
-symmetry is the stabilizer of h_vac in gl(4). P2 a row's quadratic
-operator, a composite rank-2 tensor's vacuum value and a regulator's
-weight are invariant under that symmetry.
+h_vac = diag(a0, -a1, -a1, -a1): it carries no other tensor, so its symmetry is the stabilizer of
+h_vac in gl(4). P2 a row's quadratic operator, a composite rank-2 tensor's vacuum value and a
+regulator's weight are invariant under that symmetry.
 
 STATEMENTS (the numbers below check each one).
 
-  Z1 (the stabilizer). {X : X^T h + h X = 0} has dimension 6 for every
-     nondegenerate saddle, so(1,3) on the passing one. Its invariant
-     tensors: no vector, one rank-2 tensor (h_vac itself, symmetric; no
-     antisymmetric one), none of rank 3, four of rank 4 (three products
-     of h_vac and the Levi-Civita density).
-  Z2 (scalar rows). The second order symbol K^{mu nu} p_mu p_nu has
-     K = k h_vac^-1: every scalar row vanishes on h_vac^-1(p, p) = 0.
-  Z3 (vector rows). The symbol K^{mu nu alpha beta} p_alpha p_beta is
-     a p^2 h^-1 + b p p, the Levi-Civita term dropping against p p:
-     its determinant is a^3 (a + b) (p^2)^4 / det h_vac, zero only on
-     the same cone.
-  Z4 (Weyl rows). The first order symbol M^mu p_mu between the two
-     spinor representations of the stabilizer has one invariant, and
-     its determinant is c p^2: the same cone. Z2 to Z4 are the
-     condition of mono metricity, "the Fresnel equation must be some
-     integer power of some single quadratic expression" (Barcelo,
-     Liberati, Visser arXiv:gr-qc/0505065 Sec. 7.2).
-  Z5 (a second composite metric). Any symmetric rank-2 vacuum value is
-     a multiple of h_vac, so a metric built from other fields (a spinor
-     bilinear's vierbein, Wetterich hep-th/0307145) has the cone of
-     h_vac. The multiple is a field normalization.
-  Z6 (the regulator). A weight invariant under the stabilizer is a
-     function of h_vac^-1(p, p) alone and holds no frame vector (Z1),
-     so the frame part D of signature_of_the_saddle.py S4 vanishes.
-  Z7 (what a frame would do). Add one vector u to the vacuum: the
-     stabilizer falls to so(3), dimension 3, with one invariant vector
-     and two symmetric rank-2 tensors. A scalar row's symbol is then
-     a h^-1 + b u u and a Weyl row's has two invariants: each row
-     carries its own speed, sqrt(a1/a0) no longer shared. This is the
-     case of a uniform clock filling space (carrier_sakharov.py: order
-     one in c_T, 5/7 under a spatial cutoff) and of a preferred frame
-     at the cutoff, where "different fields have different values of
-     c, with fractional differences around 0.1% to 10%" (Collins,
-     Perez, Sudarsky, Urrutia, Vucetich arXiv:gr-qc/0403053). Running
-     does not repair it for the amount: "the running of the limiting
-     velocities only happens due to the interactions that couple one
-     type of particle to another" (Anber and Donoghue
-     arXiv:1102.0789), and the amount has none. Its cone is the
-     common one by Z2 alone.
-  Z8 (weight is energy). A row couples to the vacuum only through h, so
-     its response to a change of h, the tensor T = 2 dS/dh that the kernel's
-     pole couples to, is its whole kinetic form. For a wave of a scalar
-     row, at rest and moving, the period average of T^0_0 equals the
-     canonical energy density, and T^0_x the canonical momentum
-     density: what gravitates is what resists. With the frame term of
-     Z7 the ratio is a h^00/(a h^00 + b), below one and different for
-     each row: an Eotvos signal of order b. The Weyl row, a wave of
-     its one invariant symbol, and the vector row, a wave of Maxwell's
-     form on the saddle, give the same: ratio one and the saddle's
-     speed with no frame term, and with it a e^0/(a e^0 + b) and
-     1 - b/(2 c_E), c_E the coefficient of the electric term.
+  Z1 (the stabilizer). {X : X^T h + h X = 0} has dimension 6 for every nondegenerate saddle, so(1,3)
+     on the passing one. Its invariant tensors: no vector, one rank-2 tensor (h_vac itself, symmetric;
+     no antisymmetric one), none of rank 3, four of rank 4 (three products of h_vac and
+     the Levi-Civita density).
+  Z2 (scalar rows). The second order symbol K^{mu nu} p_mu p_nu has K = k h_vac^-1: every scalar row
+     vanishes on h_vac^-1(p, p) = 0.
+  Z3 (vector rows). The symbol K^{mu nu alpha beta} p_alpha p_beta is a p^2 h^-1 + b p p, the
+     Levi-Civita term dropping against p p: its determinant is a^3 (a + b) (p^2)^4 / det h_vac, zero
+     only on the same cone.
+  Z4 (Weyl rows). The first order symbol M^mu p_mu between the two spinor representations of the
+     stabilizer has one invariant, and its determinant is c p^2: the same cone. Z2 to Z4 are the
+     condition of mono metricity, "the Fresnel equation must be some integer power of some single
+     quadratic expression" (Barcelo, Liberati, Visser arXiv:gr-qc/0505065 Sec. 7.2).
+  Z5 (a second composite metric). Any symmetric rank-2 vacuum value is a multiple of h_vac, so a
+     metric built from other fields (a spinor bilinear's vierbein, Wetterich hep-th/0307145) has the
+     cone of h_vac. The multiple is a field normalization.
+  Z6 (the regulator). A weight invariant under the stabilizer is a function of h_vac^-1(p, p) alone
+     and holds no frame vector (Z1), so the frame part D of signature_of_the_saddle.py S4 vanishes.
+  Z7 (what a frame would do). Add one vector u to the vacuum: the stabilizer falls to so(3),
+     dimension 3, with one invariant vector and two symmetric rank-2 tensors. A scalar row's symbol
+     is then a h^-1 + b u u and a Weyl row's has two invariants: each row carries its own speed,
+     sqrt(a1/a0) no longer shared. This is the case of a uniform clock filling space (carrier_sakharov.py:
+     order one in c_T, 5/7 under a spatial cutoff) and of a preferred frame at
+     the cutoff, where "different fields have different values of c, with fractional differences
+     around 0.1% to 10%" (Collins, Perez, Sudarsky, Urrutia, Vucetich arXiv:gr-qc/0403053). Running
+     does not repair it for the amount: "the running of the limiting velocities only happens due to
+     the interactions that couple one type of particle to another" (Anber and Donoghue arXiv:1102.0789),
+     and the amount has none. Its cone is the common one by Z2 alone.
+  Z8 (weight is energy). A row couples to the vacuum only through h, so its response to a change of h,
+     the tensor T = 2 dS/dh that the kernel's pole couples to, is its whole kinetic form. For a
+     wave of a scalar row, at rest and moving, the period average of T^0_0 equals the canonical
+     energy density, and T^0_x the canonical momentum density: what gravitates is what resists. With
+     the frame term of Z7 the ratio is a h^00/(a h^00 + b), below one and different for each row: an
+     Eotvos signal of order b. The Weyl row, a wave of its one invariant symbol, and the vector row,
+     a wave of Maxwell's form on the saddle, give the same: ratio one and the saddle's speed with no
+     frame term, and with it a e^0/(a e^0 + b) and 1 - b/(2 c_E), c_E the coefficient of the
+     electric term.
 
-RESULT. On the empty field's saddle the rows cannot disagree about the
-cone: representation theory leaves each row's symbol one invariant, a
-multiple of h_vac^-1(p, p) or a root of it, and the tensor the metric
-couples to is then the row's energy and momentum. One cone and equal
-weight are the statement that the vacuum holds only h_vac.
+RESULT. On the empty field's saddle the rows cannot disagree about the cone: representation theory
+leaves each row's symbol one invariant, a multiple of h_vac^-1(p, p) or a root of it, and the tensor
+the metric couples to is then the row's energy and momentum. One cone and equal weight are the
+statement that the vacuum holds only h_vac.
 Both fail exactly when the vacuum, or a regulator, holds a vector.
 
-Scope: constant saddle, quadratic operators with at most two
-derivatives, the stabilizer's connected component. The counts are
-exact nullspace dimensions (singular values below 1e-10).
+Scope: constant saddle, quadratic operators with at most two derivatives, the stabilizer's connected component.
+The counts are exact nullspace dimensions (singular values below 1e-10).
 
 Usage: python3 tests/probes/saddle_stabilizer.py     (under a second)
 """
@@ -171,9 +151,8 @@ def weyl_invariants(algebra, h):
 def weight_over_energy(a, b, hinv, k, m=1.0, n=4096):
     """Period averages for the wave cos(w t - k x) of L = (1/2) K^{mu nu} d phi d phi - (1/2) m^2 phi^2.
 
-    K = a h^-1 + b u u with u = dt.  Returns (T^0_0 / canonical energy,
-    T^0_x / canonical momentum): T = 2 dS/dh varies h alone, the frame
-    term b u u does not move with it.
+    K = a h^-1 + b u u with u = dt.  Returns (T^0_0 / canonical energy, T^0_x / canonical momentum):
+    T = 2 dS/dh varies h alone, the frame term b u u does not move with it.
     """
     Ktt, Kxx = a * hinv[0, 0] + b, a * hinv[1, 1]
     w = np.sqrt((m * m - Kxx * k * k) / Ktt)                    # K(p, p) = m^2 with p = (w, -k)
@@ -190,8 +169,8 @@ def weight_over_energy(a, b, hinv, k, m=1.0, n=4096):
 def weyl_wave(a, b, hinv, kvec):
     """A Weyl wave of M^0 = (a e0 + b) 1, M^i = a e1 sigma^i: (speed, T^0_0 / canonical energy).
 
-    e0, e1 are the frame's components on the diagonal saddle. The frame
-    term b does not move with h, so T^0_0 = a e0 psi^dagger psi w.
+    e0, e1 are the frame's components on the diagonal saddle. The frame term b does not move with h,
+    so T^0_0 = a e0 psi^dagger psi w.
     """
     e0, e1 = np.sqrt(hinv[0, 0]), np.sqrt(-hinv[1, 1])
     sk = sum(k * s for k, s in zip(kvec, SIGMA[1:]))

@@ -1,5 +1,5 @@
-"""Freezes tests/probes/quadrupole_radiation.py: a conserved slow source
-radiates the quadrupole power through the kernel's pole, with Newton's G."""
+"""Freezes tests/probes/quadrupole_radiation.py: a conserved slow source radiates the quadrupole power
+through the kernel's pole, with Newton's G."""
 
 import numpy as np
 import pytest
@@ -10,11 +10,10 @@ def _silent(*args, **kwargs):
 
 
 def test_quadrupole_radiation_two_polarizations_and_the_quadrupole_coefficient():
-    """The kernel's F0/F2 = -2 makes the on shell exchange of a conserved
-    source the squared transverse traceless part of its stress. Its
-    angular integral keeps the traceless quadrupole alone. With the
-    constant fixed by Newton's law the power is (G/5) <Q''' Q'''>, and
-    32/5 G mu^2 d^4 W^6 for a circular binary."""
+    """The kernel's F0/F2 = -2 makes the on shell exchange of a conserved source the squared transverse
+    traceless part of its stress. Its angular integral keeps the traceless quadrupole alone. With
+    the constant fixed by Newton's law the power is (G/5) <Q''' Q'''>, and 32/5 G mu^2 d^4 W^6 for a
+    circular binary."""
     from probes import quadrupole_radiation as qr
 
     r = qr.run(report=_silent)
@@ -25,9 +24,8 @@ def test_quadrupole_radiation_two_polarizations_and_the_quadrupole_coefficient()
 
 
 def test_quadrupole_radiation_a_source_not_conserved_reads_no_power():
-    """A source that is not conserved gives the exchange both signs, so
-    no power can be read. The power scales as the square of the source,
-    and at F0/F2 = -2 a breathing sphere sends nothing."""
+    """A source that is not conserved gives the exchange both signs, so no power can be read. The power
+    scales as the square of the source, and at F0/F2 = -2 a breathing sphere sends nothing."""
     from probes import quadrupole_radiation as qr
 
     r = qr.run(report=_silent)

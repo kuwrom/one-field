@@ -1,51 +1,49 @@
-"""Why the mixing sector cannot close as a relative diagonalizer, and
-where its premise fails.
+"""Mixing is not a relative diagonalizer: the Z3 dichotomy, in six exact facts.
 
-The mixing sector asks for CKM and PMNS as RELATIVE DIAGONALIZERS of four
-derived sector transports (u, d, e, nu), each a response operator on a
-three dimensional generation carrier.  This probe records six exact facts
-about that question: the four below, the modular menu and the braiding
-phase (run(), items 4 and 5).  It consults no mixing data until the last
-section, which only counts how many independent numbers the CKM scorecard
-actually contains.
+The mixing sector asks for CKM and PMNS as RELATIVE DIAGONALIZERS of four derived sector transports (u, d, e, nu),
+each a response operator on a three dimensional generation carrier.  This probe
+records six exact facts about that question: the four below, the modular menu and the braiding phase (run(),
+items 4 and 5).  It consults no mixing data until the last section, which only counts how
+many independent numbers the CKM scorecard actually contains.
 
-  1. DICHOTOMY.  The engine's closure axiom is forgetting: the confined
-     sector admits only Z3-invariant operators, [Delta, S] = 0 (the
-     closure theorem, test_coverage.py).  Every such operator is a
-     circulant, hence diagonal in the Z3 Fourier frame.  Two circulants
-     therefore share one eigenframe: the relative diagonalizer of any two
-     sector transports built this way is the identity, exactly.  A
-     Z3-equivariant engine predicts V = 1 and cannot predict anything else.
+  1. DICHOTOMY.  The engine's closure axiom is forgetting: the confined sector admits only
+     Z3-invariant operators, [Delta, S] = 0 (the closure theorem, test_coverage.py).  Every such
+     operator is a circulant, hence diagonal in the Z3 Fourier frame.  Two circulants therefore
+     share one eigenframe: the relative diagonalizer of any two sector transports built this way is
+     the identity, exactly.  A Z3-equivariant engine predicts V = 1 and cannot predict anything else.
 
-  2. RIGIDITY.  The one escape route is the Ocneanu algebra of quantum
-     symmetries, whose M3(C) block carries the Delta(27) clock/shift pair.
-     Delta(27) has thirteen subgroups of order 3, one of them its centre.
-     Modulo the centre it is Z3 x Z3, with four Z3 subgroups and hence
-     four eigenbases.  Those eigenbases are pairwise MUTUALLY UNBIASED,
-     exactly: every overlap is 1/sqrt(3).  So the
-     relative diagonalizer of two Delta(27) frames is either the identity
-     (same subgroup) or exactly democratic (different subgroup).  There is
-     no interpolation, and no breaking INSIDE Delta(27) can reach a
-     hierarchy.  The escape is not a leading order answer awaiting a
-     correction. It is rigid.
+  2. RIGIDITY.  The one escape route is the Ocneanu algebra of quantum symmetries, whose M3(C) block
+     carries the Delta(27) clock/shift pair. Delta(27) has thirteen subgroups of order 3, one of
+     them its centre. Modulo the centre it is Z3 x Z3, with four Z3 subgroups and hence four eigenbases.
+     Those eigenbases are pairwise MUTUALLY UNBIASED, exactly: every overlap is
+     1/sqrt(3).  So the
+     relative diagonalizer of two Delta(27) frames is either the identity (same subgroup) or exactly
+     democratic (different subgroup).  There is no interpolation, and no breaking INSIDE Delta(27)
+     can reach a hierarchy.  The escape is not a leading order answer awaiting a next order. It is rigid.
 
   3. PREMISE.  The engine's own mass sector contradicts the question.  The
      circulant amplitude is DERIVED, |B/A| = sqrt(d10), equivalently the
-     Koide value Q0 = 1/3 + d10/6 = d10/d11.  Any three masses can be
-     written as A + B cos(theta + 2 pi k / 3). What carries content is that
-     amplitude.  It holds for (e, mu, tau) and for the two ISOSPIN CROSSING
-     triplets the engine uses to derive m_b and m_s, and it fails for the
-     same charge triplets (u, c, t) and (d, s, b) in every sign branch.
-     The engine's Z3 does not sit on per sector carriers. So the four
-     sector transports that the mixing sector asks to diagonalize are not
-     objects the engine builds.
+     Koide value Q0 = 1/3 + d10/6 = d10/d11.  Any three masses can be written as A + B cos(theta + 2
+     pi k / 3). What carries content is that amplitude.  It holds for (e, mu, tau) and for the two
+     ISOSPIN CROSSING triplets the engine uses to derive m_b and m_s, and it fails for the same
+     charge triplets (u, c, t) and (d, s, b) in every sign branch. The engine's Z3 does not sit on
+     per sector carriers. So the four sector transports that the mixing sector asks to diagonalize
+     are not objects the engine builds.
 
   4. COUNTING.  The 9 |V_ij| of a unitary 3x3 matrix are a function of
-     exactly four real parameters.  The CKM scorecard's 15 entries are
-     therefore a four dimensional parameter manifold. The fifteen listed
-     coordinates are correlated checks, not fifteen independent measurements.
+     exactly four real parameters.  The CKM scorecard's 15 entries are therefore a four dimensional
+     parameter manifold. The fifteen listed coordinates are correlated checks, not fifteen
+     independent measurements.
 
 This probe records those facts only.  It proposes no replacement map.
+
+RESULT. Two Z3 equivariant sector transports commute, so V = 1 exactly, while the four mutually
+unbiased Delta(27) eigenbases give exact
+democracy, |V_ij| = 1/sqrt(3), with no reading between the two. The
+engine's circulant amplitude |B/A| = sqrt(d10) holds on (e, mu, tau) and
+the two isospin crossing triplets to within 1% and misses the same charge triplets. The menu out of
+the up channel is {0, 1, 2}, and the
+nine |V_ij| have parameter rank 4.
 """
 
 import os
@@ -105,8 +103,8 @@ def same_z3_dichotomy(trials=400, seed=0):
 
 
 def delta27_rigidity():
-    """The four eigenbases of Delta(27), one per Z3 subgroup of its
-    Z3 x Z3 quotient by the centre, are exactly mutually unbiased."""
+    """The four eigenbases of Delta(27), one per Z3 subgroup of its Z3 x Z3 quotient by the centre, are
+    exactly mutually unbiased."""
     generators = {
         "S": _SHIFT.astype(complex),
         "C": _CLOCK,
@@ -147,8 +145,8 @@ def _circulant_amplitude(masses, signs):
 def engine_triplet_amplitudes(engine_masses):
     """Which triplets carry the DERIVED amplitude |B/A| = sqrt(d10)?
 
-    engine_masses: dict of the engine's own mass readings, plus the raw
-    strange root the Koide solve actually uses (m_s before the bridge).
+    engine_masses: dict of the engine's own mass readings, plus the raw strange root the Koide solve
+    actually uses (m_s before the bridge).
     """
     derived = math.sqrt(float(d10))
     triplets = {
@@ -184,15 +182,12 @@ def engine_triplet_amplitudes(engine_masses):
 def modular_transition_menu():
     """Every canonical transition amplitude of SU(3)_3 is 0, 1 or 2.
 
-    Two facts, both exact.  (a) The down channel (1,1) is the FIXED POINT
-    of the Z3 simple current (3,0), and a simple current fixed point has
-    S_fb = 0 for every b of nonzero triality.  The engine's
-    up/down assignment therefore puts the two sectors in exactly
-    noncommunicating superselection sectors: the up to down modular
-    amplitude is not small, it is zero.  (b) The whole normalized menu
-    S_ab/S_0b out of the up channel takes only the values 0, 1, 2,
-    because SU(3)_3 has integer quantum dimensions.  A mixing hierarchy
-    needs 0.22, 0.04, 0.004.  No transport in this theory is small.
+    Two facts, both exact.  (a) The down channel (1,1) is the FIXED POINT of the Z3 simple current (3,0),
+    and a simple current fixed point has S_fb = 0 for every b of nonzero triality.  The engine's
+    up/down assignment therefore puts the two sectors in exactly noncommunicating superselection sectors:
+    the up to down modular amplitude is not small, it is zero.  (b) The whole normalized
+    menu S_ab/S_0b out of the up channel takes only the values 0, 1, 2, because SU(3)_3 has integer
+    quantum dimensions.  A mixing hierarchy needs 0.22, 0.04, 0.004.  No transport in this theory is small.
     """
     import mixing  # local: the probe must not import it at module load
 
@@ -217,23 +212,19 @@ def modular_transition_menu():
 
 
 def braiding_phase():
-    """pi/d11^2 has a source: it is the R-matrix eigenvalue phase (the
-    half monodromy; the monodromy R^2 is 2 pi/9), read three ways that
-    are ONE datum.
+    """pi/d11^2 has a source: it is the R-matrix eigenvalue phase (the half monodromy; the monodromy
+    R^2 is 2 pi/9), read three ways that are ONE datum.
 
-    The R-matrix eigenvalue of two fundamentals in the symmetric channel,
-    the diagonal modular element arg S_ff, and the identity part of the
-    D6* connection q^(2/3) at q = exp(i pi / 6) all equal pi/9.  They are
-    NOT three independent witnesses: T_ll = exp(2 pi i (h_l - c/24)), so
-    all three are functions of the same conformal weights h_3 = 2/9
-    (the fundamental, the bare Sugawara weight of mixing.py) and
-    h_6 = 5/9 (the symmetric square), and pi/9 = pi (h_6 - 2 h_3)
-    exactly, as the code below computes.  Their agreement is a
-    consistency check of the modular data, a good one, and not triple
-    confirmation. pi/9 itself is computed from the modular data. Its
-    attachment to eta_bar is an identification, like the attachments of A and rho_bar
-    (mixing.py module docstring).  What the engine scores against PDG
-    is eta_bar, the Wolfenstein APEX COORDINATE, which is magnitude like.
+    The R-matrix eigenvalue of two fundamentals in the symmetric channel, the diagonal modular
+    element arg S_ff, and the identity part of the D6* connection q^(2/3) at q = exp(i pi / 6) all
+    equal pi/9.  They are NOT three independent witnesses: T_ll = exp(2 pi i (h_l - c/24)), so all
+    three are functions of the same conformal weights h_3 = 2/9 (the fundamental, the Sugawara
+    weight of mixing.py) and
+    h_6 = 5/9 (the symmetric square), and pi/9 = pi (h_6 - 2 h_3) exactly, as the code below computes.
+    Their agreement is a consistency check of the modular data, a good one, and not
+    triple confirmation. pi/9 itself is computed from the modular data. Its attachment to eta_bar is
+    an identification, like the attachments of A and rho_bar (mixing.py module docstring).  What the
+    engine scores against PDG is eta_bar, the Wolfenstein APEX COORDINATE, which is magnitude like.
     """
     import mixing
 

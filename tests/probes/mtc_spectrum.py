@@ -1,9 +1,8 @@
 """
-mtc_spectrum.py: the mass spectrum assembled at the MTC layer.
+The mass spectrum assembled at the MTC layer.
 
-The superselection argument fixes the layer. Three masses need three
-conserved labels, and these exist only where Z3 is a fusion category
-charge. This probe runs the full chain AT THAT LAYER:
+The superselection argument fixes the layer. Three masses need three conserved labels, and these
+exist only where Z3 is a fusion category charge. This probe runs the full chain AT THAT LAYER:
 
     Kac-Peterson S-matrix of SU(3)_3      -> d10 = 2 (computed)
     Sugawara weights                      -> h10 = 2/9 (computed)
@@ -11,13 +10,12 @@ charge. This probe runs the full chain AT THAT LAYER:
     Fano CG + MTC trace + orientations    -> B/A = sqrt(2) (channel map)
     Z3-equivariant (circulant) closure    -> Delta_k spectrum
     m_k = Delta_k^2                       -> Koide Q = 2/3 (identity)
-                                          -> m_mu/m_e = 206.77
-                                          -> m_tau/m_e = 3477.5
+                                          -> m_mu/m_e = 206.77 -> m_tau/m_e = 3477.5
 
-The mass phase and channel to circulant maps are model identifications.
-This probe evaluates the complete map without inserting measured masses.
+The mass phase and channel to circulant maps are model identifications. This probe evaluates the
+complete map without inserting measured masses.
 
-Usage: python3 mtc_spectrum.py
+Usage: python3 tests/probes/mtc_spectrum.py
 """
 
 import math
@@ -29,8 +27,8 @@ sys.path.insert(0, os.path.abspath(os.path.join(
 import _bootstrap  # noqa: E402,F401
 
 def su3_qdims(k):
-    """Quantum dimensions of SU(3)_k primaries from the Kac-Peterson
-    S-matrix (computed in mixing._compute_wzw, not typed):
+    """Quantum dimensions of SU(3)_k primaries from the Kac-Peterson S-matrix (computed in mixing._compute_wzw,
+    not typed):
     d(lambda) = S[0, lambda] / S[0, 0]."""
     import mixing
     assert k == 3, "mixing computes the SU(3)_3 S-matrix"
@@ -41,8 +39,7 @@ def su3_qdims(k):
 
 
 def octonion_cg():
-    """Fano CG (computed): the octonions module's derivation, run
-    silently. Returns C1, C3bar, BA_ratio, Q0."""
+    """Fano CG (computed): the octonions module's derivation, run silently. Returns C1, C3bar, BA_ratio, Q0."""
     import io
     import contextlib
     import octonions

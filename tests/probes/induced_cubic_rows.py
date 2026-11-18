@@ -1,44 +1,37 @@
 """The cubic term for the Weyl and vector rows.
 
-THE QUESTION. induced_cubic.py finds the scalar row's two derivative
-term to be (1/6 - xi) sqrt g R beyond quadratic order. The fermion and
-vector rows enter the ledger with weights 1/12 and 1/6 - c/2 per state,
-read from their heat traces at quadratic order (ledger_kernel.py). On
-backgrounds that are not small, do their heat traces carry the Einstein
-density with those weights?
+THE QUESTION. induced_cubic.py finds the scalar row's two derivative term to be (1/6 - xi) sqrt g R
+beyond quadratic order. The fermion and vector rows enter the ledger with weights 1/12 and 1/6 - c/2
+per state, read from their heat traces at quadratic order (ledger_kernel.py). On backgrounds that
+are not small, do their heat traces carry the Einstein density with those weights?
 
 PREMISES. P1 the backgrounds of induced_cubic.py P2,
-ds^2 = dx^2 + exp(2 b1) dy1^2 + exp(2 b2)(dy2^2 + dy3^2), with the
-orthonormal frame e^i = exp(b_i) dy_i: the only connection components
-are the rotations in the (i, x) planes, at rate b_i' exp(b_i) along
-y_i. P2 for a field in a representation with generators T_i of those
-rotations, the Laplace type operator on a Fourier mode k along y is
+ds^2 = dx^2 + exp(2 b1) dy1^2 + exp(2 b2)(dy2^2 + dy3^2), with the orthonormal frame e^i = exp(b_i) dy_i:
+the only connection components are the rotations in the (i, x) planes, at rate b_i' exp(b_i)
+along y_i. P2 for a field in a representation with generators T_i of those rotations, the Laplace
+type operator on a Fourier mode k along y is
     D = [-(1/sqrt g) d sqrt g d + sum k_i^2 exp(-2 b_i)]
         - 2i sum k_i b_i' exp(-b_i) T_i - sum b_i'^2 T_i^2 + E,
-with T_i = gamma_i gamma_x / 2 and E = R/4 for the squared Dirac
-operator (Lichnerowicz), and T_i the vector rotation and E the Ricci
-tensor, R_xx = -sum (b_i'' + b_i'^2), R_ii = -b_i'' - b_i' sigma', for
-the vector's Hodge operator. P3 the spectral method of
+with T_i = gamma_i gamma_x / 2 and E = R/4 for the squared Dirac operator (Lichnerowicz), and T_i
+the vector rotation and E the Ricci tensor, R_xx = -sum (b_i'' + b_i'^2), R_ii = -b_i'' - b_i' sigma',
+for the vector's Hodge operator. P3 the spectral method of
 induced_cubic.py, on a coarser grid.
 
 STATEMENTS (the numbers below check each one).
 
-  Y1 (the squared Dirac operator). (4 pi s)^2 Tr exp(-s D) is
-     4 c0 + c1 s + ... with c1 = (4/6 - 1) int sqrt g R: the fitted
-     value agrees to 1e-6 at lam = +1 and -1, the odd part included.
-     With the fermion loop's sign and the half of the square root the
-     Dirac field weighs 1/3, four states at 1/12.
+  Y1 (the squared Dirac operator). (4 pi s)^2 Tr exp(-s D) is 4 c0 + c1 s + ... with c1 = (4/6 - 1)
+     int sqrt g R: the fitted value agrees to 1e-6 at lam = +1 and -1, the odd part included. With
+     the fermion loop's sign and the half of the square root the Dirac field weighs 1/3, four states
+     at 1/12.
   Y2 (the vector). The Hodge operator's trace has
-     c1 = (4/6 - 1) int sqrt g R at the same accuracy. Less two ghost
-     scalars the gauge field weighs -2/3, two states at 1/6 - 1/2, the
-     covariant contact.
+     c1 = (4/6 - 1) int sqrt g R at the same accuracy. Less two ghost scalars the gauge field weighs -2/3,
+     two states at 1/6 - 1/2, the covariant contact.
 
-RESULT. The Weyl and vector rows induce the Einstein density beyond
-quadratic order with the weights the ledger uses.  The cubic term of
-the whole list is Einstein's with the stiffness Sigma.
+RESULT. The Weyl and vector rows induce the Einstein density beyond quadratic order with the weights
+the ledger uses.  The cubic term of the whole list is Einstein's with the stiffness Sigma.
 
-Scope: the term with two derivatives. Backgrounds depending on one
-coordinate. The covariant contact for the vector.
+Scope: the term with two derivatives. Backgrounds depending on one coordinate. The covariant contact
+for the vector.
 
 Usage: python3 tests/probes/induced_cubic_rows.py     (about fifteen seconds)
 """

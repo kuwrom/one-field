@@ -2,72 +2,57 @@
 wiring.py: the wiring, found rather than stated.
 
 A closure residual scan over the CLASSIFIED candidate menus
-(lattices, conformal pairs, levels).  The closure demand is to exist
-with zero free parameters.  It is evaluated as a residual function on
-each finite, preclassified menu in turn, and the dictionary is then
-COMPUTED from the winner.  Nothing is searched against data.  The
-residuals are structural closure conditions.  Each menu is a complete
-classification, not a tuned pool of candidates:
+(lattices, conformal pairs, levels).  The closure demand is to exist with zero free parameters.  It
+is evaluated as a residual function on each finite, preclassified menu in turn, and the dictionary
+is then COMPUTED from the winner.  Nothing is searched against data.  The residuals are structural
+closure conditions.  Each menu is a complete classification, not a tuned pool of candidates:
 
     stage W1: lattice        -> E8            (unique zero residual)
     stage W2: subalgebra    -> G2(1) x F4(1) (unique zero residual)
     stage W3: level          -> k = 3         (unique zero residual)
     stage W4: constants      -> n7, n26 from the winner's fundamental
-              representations (Lie data of the attractor). d10, d11
-              from the Kac-Peterson S-matrix of the emergent SU(3)_3
-              (quantum dimensions d(lambda) = S[0,lambda]/S[0,0]).
+              representations (Lie data of the attractor). d10, d11 from the Kac-Peterson S-matrix
+              of the emergent SU(3)_3 (quantum dimensions d(lambda) = S[0,lambda]/S[0,0]).
     stage W5: coupling       -> the selected h_J = 1 current's pointed
               sector probability times its normalized response h_J/2pi.
-    stage W6: bridge moment  -> the G2/Z3 harmonic tensored with the
-              identity on the irreducible F4 factor. Normalized trace
+    stage W6: bridge moment  -> the G2/Z3 harmonic tensored with the identity on the irreducible F4 factor.
+              Normalized trace
               over 7*26 modes gives |v_hat_1|^2 = 1/2.
     stage W7: vertex trace   -> the normalized Cartan current operator
-              on one representative of every E8 root pair has quadratic
-              trace 30 = h_dual(E8), independently of current direction.
+              on one representative of every E8 root pair has quadratic trace 30 = h_dual(E8),
+              independently of current direction.
 
-No integer is entered as a target anywhere.  d10 and d11 are computed
-from the surviving level's S-matrix.  n7 and n26 are read from the Lie
-table of the surviving pair.  The W2 flags are classification data
-(centre, pointedness).  The scan never mentions octonions.  Asked what
-the winning structure (the attractor) is, a mathematician would name
-Aut(O) and Aut(J3(O)).  That is the attractor's NAME, not this
-program's premise.
+No integer is entered as a target anywhere.  d10 and d11 are computed from the surviving level's S-matrix.
+n7 and n26 are read from the Lie table of the surviving pair.  The W2 flags are
+classification data (centre, pointedness).  The scan never mentions octonions.  Asked what the
+winning structure (the attractor) is, a mathematician would name Aut(O) and Aut(J3(O)).  That is the
+attractor's NAME, not this program's premise.
 
 The candidate spaces:
 
-  1. LATTICES (rank <= 16): integrality, evenness, unimodularity,
-     positive definiteness, irreducibility, minimal rank.  These are R1,
-     "the definition of what 'zero free parameters' means for a lattice
-     vertex operator algebra" (Octavian Coherence Gate paper).
-     Integrality ensures well defined structure constants.  Evenness
-     ensures locality (integral operator dimensions).  Unimodularity
-     ensures every coherence channel has a partner.  Positive
-     definiteness excludes negative norm states.  Minimality excludes
-     reducible lattices, whose relative OPE normalizations would be
-     free parameters.  (Rank-8 candidates are checked by direct
-     computation on Gram matrices.  At rank 16, E8+E8 and D16+ are the
-     only even unimodular lattices (Witt/Milnor).  That classification
-     enters only through the minimal rank axiom.)
+  1. LATTICES (rank <= 16): integrality, evenness, unimodularity, positive definiteness, irreducibility,
+     minimal rank.  These are R1, "the definition of what 'zero free parameters'
+     means for a lattice vertex operator algebra" (Octavian Coherence Gate paper). Integrality
+     ensures well defined structure constants.  Evenness ensures locality (integral operator dimensions).
+     Unimodularity ensures every coherence channel has a partner.  Positive
+     definiteness excludes negative norm states.  Minimality excludes reducible lattices, whose
+     relative OPE normalizations would be free parameters.  (Rank-8 candidates are checked by direct
+     computation on Gram matrices.  At rank 16, E8+E8 and D16+ are the only even unimodular lattices (Witt/Milnor).
+     That classification enters only through the minimal rank axiom.)
 
-  2. CONFORMAL SUBALGEBRA PAIRS of E8(1): the classified maximal
-     conformal subalgebras (Schellekens-Warner, Bais-Bouwknegt), the
-     six regular level one pairs and the two S-subalgebra embeddings
-     A2(6) x A1(16) and B2(12), all at c = 8.  Conditions: an EMERGENT Z3
-     (a maximal SU(3) inside a factor with trivial centre, since a factor
-     with its own centre inherits the label instead of producing it),
-     and a nonpointed topological sector to carry quantum dimensions.
+  2. CONFORMAL SUBALGEBRA PAIRS of E8(1): the classified maximal conformal subalgebras (Schellekens-Warner, Bais-Bouwknegt),
+     the six regular level one pairs and the two S-subalgebra
+     embeddings A2(6) x A1(16) and B2(12), all at c = 8.  Conditions: an EMERGENT Z3 (a maximal
+     SU(3) inside a factor with trivial centre, since a factor with its own centre inherits the
+     label instead of producing it), and a nonpointed topological sector to carry quantum dimensions.
 
-  3. WZW LEVEL for the emergent Z3: the simple current J = (k,0) has
-     h_J = k/3.  A modular extension needs h_J to be an integer.  It
-     also needs a CURRENT (Lie algebra, h = 1) extension rather than a
-     W-algebra generator (h >= 2), because a W-algebra generator brings
-     in a free normalisation, which is a parameter.  Zero parameter
-     closure therefore demands h_J = 1.
+  3. WZW LEVEL for the emergent Z3: the simple current J = (k,0) has h_J = k/3.  A modular extension
+     needs h_J to be an integer.  It also needs a CURRENT (Lie algebra, h = 1) extension rather than
+     a W-algebra generator (h >= 2), because a W-algebra generator brings in a free normalisation,
+     which is a parameter.  Zero parameter closure therefore demands h_J = 1.
 
-This complements embedding_uniqueness.py, which scans all rank-8
-parents through the six coherence gates.  This file scans E8's own
-conformal pairs and the level, and reads the dictionary off the
-winner.
+This complements embedding_uniqueness.py, which scans all rank-8 parents through the six coherence gates.
+This file scans E8's own conformal pairs and the level, and reads the dictionary off the winner.
 
 Usage: python3 interference/wiring.py
 """
@@ -189,29 +174,24 @@ def pair_residual(cand):
 def level_residual(k):
     """h_J = k/3 must be exactly 1 (a current, not a W-generator).
 
-    h_J not integer -> no modular extension at all (2 violations).
-    h_J integer but >= 2 -> W-algebra extension, imports a free
-    normalisation (1 violation). h_J = 1 -> closes (0).
+    h_J not integer -> no modular extension at all (2 violations). h_J integer but >= 2 -> W-algebra extension,
+    imports a free normalisation (1 violation). h_J = 1 -> closes (0).
 
-    R3-FROM-R1 (why k = 3 is a LEMMA, not a hypothesis).  The only
-    axiom in play is R1, zero free parameters.  The simple current
-    J = (k,0) of SU(3)_k has h_J = k/3.  A modular extension needs
-    h_J to be an integer, so k = 3, 6, 9, ....  For k > 3 the extending
-    field has h_J >= 2, so it is a W-algebra generator.  A W-algebra
-    extension brings back a free normalisation, because current
-    algebra does not fix the generator's coupling.  The zero parameter
-    demand being scanned excludes exactly that.  k = 3 is therefore the
-    unique zero residual output of R1, not an independent input.  The
-    assertion in run() freezes this: exactly {3} survives for k in
+    R3-FROM-R1 (why k = 3 is a lemma).  The only
+    axiom in play is R1, zero free parameters.  The simple current J = (k,0) of SU(3)_k has h_J = k/3.
+    A modular extension needs h_J to be an integer, so k = 3, 6, 9, ....  For k > 3 the
+    extending field has h_J >= 2, so it is a W-algebra generator.  A W-algebra extension brings back
+    a free normalisation, because current algebra does not fix the generator's coupling.  The zero
+    parameter demand being scanned excludes exactly that.  k = 3 is therefore the unique zero
+    residual output of R1, not an independent input.  The assertion in run() freezes this: exactly
+    {3} survives for k in
     1..12.
 
-    WHERE FIBONACCI LIVES IN THIS WIRING.  The Fibonacci category
-    sits in the level one factors G2(1) and F4(1) (quantum dimension
-    phi, wiring_theorem_probe PART A), not in the SU(3)_3 level: the
-    SU(3)_3 quantum dimensions are 1, 2 and 3.  The Z3 Read-Rezayi
-    state at nu = 12/5 is an SU(2)_3 parafermion construction.  It
-    realizes the Fibonacci category and is not a consequence of k = 3
-    here.  The wiring makes no prediction about the 12/5 plateau.
+    WHERE FIBONACCI LIVES IN THIS WIRING.  The Fibonacci category sits in the level one factors
+    G2(1) and F4(1) (quantum dimension phi, wiring_theorem_probe PART A), not in the SU(3)_3 level:
+    the SU(3)_3 quantum dimensions are 1, 2 and 3.  The Z3 Read-Rezayi state at nu = 12/5 is an
+    SU(2)_3 parafermion construction.  It realizes the Fibonacci category and is not a consequence
+    of k = 3 here.  The wiring makes no prediction about the 12/5 plateau.
     """
     if (k % 3) != 0:
         return 2
@@ -219,7 +199,7 @@ def level_residual(k):
     return 0 if h_J == 1 else 1
 
 
-# # Kac-Peterson S-matrix for SU(3)_k (computed, not cited) ####
+# # Kac-Peterson S-matrix for SU(3)_k (computed) ####
 
 def su3_qdims(k):
     """Quantum dimensions of SU(3)_k primaries from the S-matrix."""
@@ -249,12 +229,11 @@ def su3_qdims(k):
 
 
 def survivors(candidates, residual):
-    """The discrete closure test: the candidates with ZERO residual
-    against the closure demand.  Returns the scored list and the
-    survivors.
+    """The discrete closure test: the candidates with ZERO residual against the closure demand.
+    Returns the scored list and the survivors.
 
-    (A zero parameter theory cannot 'almost' close.  The residual
-    counts violated closure conditions, and existence means residual 0.)
+    (A zero parameter theory cannot 'almost' close.  The residual counts violated closure conditions,
+    and existence means residual 0.)
     """
     scored = [(residual(c), c) for c in candidates]
     zero = [c for r, c in scored if r == 0]
@@ -264,13 +243,11 @@ def survivors(candidates, residual):
 def normalized_current_response(h):
     """Canonical closed loop response of a normalized dimension one current.
 
-    Each caller supplies ``h = 1`` through an exact identity.  The
-    extension current has h_J = k/3 with the stage-W3 level k = 3.  The
-    (7,26) bridge has h_bridge = h(7,G₂) + h(26,F₄) = 2/5 + 3/5.  In the
-    framework's chosen basis of unit normalized currents, the response
-    is defined once as ``h/(2π)``, with ``2π`` the angular period.  It
-    is not the raw integral of the singular two point kernel at
-    separated points, and it is not a coefficient chosen per caller.
+    Each caller supplies ``h = 1`` through an exact identity.  The extension current has h_J = k/3
+    with the stage-W3 level k = 3.  The (7,26) bridge has h_bridge = h(7,G₂) + h(26,F₄) = 2/5 + 3/5.
+    In the framework's chosen basis of unit normalized currents, the response is defined once as ``h/(2π)``,
+    with ``2π`` the angular period.  It is not the raw integral of the singular two
+    point kernel at separated points, and it is not a coefficient chosen per caller.
     """
     if not math.isclose(float(h), 1.0, rel_tol=0.0, abs_tol=1e-12):
         raise ValueError("the current response rule requires h = 1")
@@ -280,10 +257,9 @@ def normalized_current_response(h):
 def bridge_mode_second_moment(amplitude, theta, n_g2, n_f4):
     """Normalized bridge trace of the single Z3-channel response.
 
-    The selected Z3 is inside the G2 factor.  An F4-invariant operator
-    on the unique (7,26) connector is scalar on the irreducible 26 by
-    Schur, so its response is the G2 harmonic tensored with identity.
-    The identity multiplicity cancels in the normalized trace.
+    The selected Z3 is inside the G2 factor.  An F4-invariant operator on the unique (7,26)
+    connector is scalar on the irreducible 26 by Schur, so its response is the G2 harmonic tensored
+    with identity. The identity multiplicity cancels in the normalized trace.
     """
     if n_g2 <= 0 or n_f4 <= 0:
         raise ValueError("bridge factor dimensions must be positive")
@@ -322,10 +298,9 @@ def e8_roots():
 def e8_positive_root_current_form():
     """Quadratic current form on one root from every conjugate pair.
 
-    For a normalized Cartan current q, the positive root mode E_alpha has
-    charge alpha.q.  Choosing the root whose first nonzero coordinate is
-    positive selects one representative of each complex conjugate pair.
-    The returned matrix M obeys q.T M q = sum_(alpha>0)(alpha.q)^2.
+    For a normalized Cartan current q, the positive root mode E_alpha has charge alpha.q.  Choosing
+    the root whose first nonzero coordinate is positive selects one representative of each complex
+    conjugate pair. The returned matrix M obeys q.T M q = sum_(alpha>0)(alpha.q)^2.
     """
     positive = []
     for root in e8_roots():
@@ -378,7 +353,7 @@ def run(report=print):
         "(k > 3 extends by a W-generator, reimporting a free " \
         "normalisation. Excluded by the zero parameter demand itself)"
     report("    -> unique survivor: k = 3 (a lemma of the "
-           "zero parameter demand, not a hypothesis)")
+           "zero parameter demand)")
 
     n7, n26 = FUND_DIM["G2"], FUND_DIM["F4"]
     d = su3_qdims(3)

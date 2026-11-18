@@ -1,9 +1,8 @@
-"""Freezes the Lambda routes of notes/lambda_plan.md.  Route B
-(lambda_unit.py): the metric's unit cannot absorb V0, so V0 = -rho_vac
-is a tuning, and off it the vacuum is de Sitter with no graviton mass.
-Route A (composite_volume.py): the carrier's volume element is nonzero
-only where its metric is Euclidean and vanishes in expectation in every
-vacuum with a symmetric gradient correlator."""
+"""Freezes the Lambda routes A, B and C.  Route B
+(lambda_unit.py): the metric's unit cannot absorb V0, so V0 = -rho_vac is a tuning, and off it the
+vacuum is de Sitter with no graviton mass. Route A (composite_volume.py): the carrier's volume
+element is nonzero only where its metric is Euclidean and vanishes in expectation in every vacuum
+with a symmetric gradient correlator."""
 
 
 def _silent(*args, **kwargs):
@@ -19,7 +18,7 @@ def test_lambda_route_b_the_vacuum_constant_is_a_tuning():
     assert out["b3"]["second_order"] < 1e-12
 
 
-def test_lambda_route_a_the_carrier_volume_element_closes():
+def test_lambda_route_a_the_carrier_volume_element_is_excluded():
     from probes import composite_volume as cv
 
     out = cv.run(report=_silent)
@@ -31,9 +30,8 @@ def test_lambda_route_a_the_carrier_volume_element_closes():
 
 
 def test_lambda_route_c_the_grain_is_a_unit():
-    """Route C (composite_q.py): the one candidate that passes the form
-    tests is the regulator's grain.  It is the empty field's only scale.
-    A q-reading of it would leave the dimension two moment."""
+    """Route C (composite_q.py): the one candidate that passes the form tests is the regulator's grain.
+    It is the empty field's only scale. A q-reading of it would leave the dimension two moment."""
     from probes import composite_q as cq
 
     out = cq.run(report=_silent)
@@ -43,8 +41,8 @@ def test_lambda_route_c_the_grain_is_a_unit():
 
 
 def test_lambda_d3_record_count_overshoots_the_window():
-    """everpresent_grain.py: a record count at the anchor's grain gives a
-    fluctuation amplitude above the 0.01-0.02 window in every convention."""
+    """everpresent_grain.py: a record count at the anchor's grain gives a fluctuation amplitude above
+    the 0.01-0.02 window in every convention."""
     from probes import everpresent_grain as eg
 
     out = eg.run(report=_silent)
@@ -53,11 +51,10 @@ def test_lambda_d3_record_count_overshoots_the_window():
 
 
 def test_lambda_lane_the_trace_free_form_is_the_one_that_closes():
-    """lambda_lane.py: under the axiom (a constant in the potential weighs
-    no history) the vacuum term's density has three options: zero, a
-    closed form built from the field, or fixed.  The first has no lump.
-    The second has no Lorentzian vacuum.  The third is the traceless
-    form, which keeps the full form's saddle structure."""
+    """lambda_lane.py: under the axiom (a constant in the potential weighs no history) the vacuum
+    term's density has three options: zero, a closed form built from the field, or fixed.  The first
+    has no lump. The second has no Lorentzian vacuum.  The third is the traceless form, which keeps
+    the full form's saddle structure."""
     from probes import lambda_lane as ll
 
     out = ll.run(report=_silent)
@@ -70,9 +67,9 @@ def test_lambda_lane_the_trace_free_form_is_the_one_that_closes():
 
 
 def test_lambda_scope_reduces_to_the_lanes_premises():
-    """lambda_scope.py: a null Lagrangian is a divergence built from the
-    field plus its value on the empty field. The divergence averages to zero in a
-    translation invariant vacuum and not on a ruler profile."""
+    """lambda_scope.py: a null Lagrangian is a divergence built from the field plus its value on the
+    empty field. The divergence averages to zero in a translation invariant vacuum and not on a
+    ruler profile."""
     from probes import lambda_scope as ls
 
     out = ls.run(report=_silent)

@@ -1,62 +1,48 @@
 """The PMNS sign as two framework bits, both fixed by data blind gates.
 
-THE QUESTION. The sign of the matter excess only decides which kind is
-called matter, because one orientation bit flips every CP-odd sign
-together.  The physical content is the
-RELATIVE sign of the lepton and quark CP phases.  This probe computes
-which framework readings fix it without data.
+THE QUESTION. The sign of the matter excess only decides which kind is called matter, because one
+orientation bit flips every CP-odd sign together.  The physical content is the
+RELATIVE sign of the lepton and quark CP phases.  This probe computes which framework readings fix
+it without data.
 
-THE TWO BITS. The Standard Model writes V_CKM = U_u^dag U_d and
-U_PMNS = U_e^dag U_nu.  The engine builds V_CKM directly from its
-four readings (mixing.py), with e^{-i delta_q} at (1,3) for the
-orientation that gives eta bar = +pi/9 = arg S[(1,0),(1,0)].  The
-lepton phase sits in U_e (U_TBM is real).
-  q  which quark rotation carries the phase: U_d carries e^{-i delta}
-     at (1,3); U_u, entering daggered, carries e^{+i delta}.  CKM
-     observables read only V, so q is read from the charges (P4).
-  p  which pairing the lepton sector reads its orientation through:
-     the diagonal pairing (fundamental, fundamental), arg S = +pi/9, or
-     its own conjugation invariant Z_C (fundamental, antifundamental),
+THE TWO BITS. The Standard Model writes V_CKM = U_u^dag U_d and U_PMNS = U_e^dag U_nu.  The engine
+builds V_CKM directly from its four readings (mixing.py), with e^{-i delta_q} at (1,3) for the
+orientation that gives eta bar = +pi/9 = arg S[(1,0),(1,0)].  The lepton phase sits in U_e (U_TBM is real).
+  q  which quark rotation carries the phase: U_d carries e^{-i delta} at (1,3); U_u, entering daggered,
+     carries e^{+i delta}.  CKM observables read only V, so q is read from the charges (P4).
+  p  which pairing the lepton sector reads its orientation through: the diagonal pairing (fundamental, fundamental),
+     arg S = +pi/9, or its own conjugation invariant Z_C (fundamental, antifundamental),
      arg S[(1,0),(0,1)] = -pi/9 = conj, since S[a, b*] = conj S[a, b].
-Take the phase carrying rotation of each sector to carry the same
-orientation in the same slot, up to p's conjugation. Then U_e carries
-e^{s_q s_p i a} at (1,3), a = arccos(-lambda). This matching rule is
-a reading, stated here.
+Take the phase carrying rotation of each sector to carry the same orientation in the same slot, up
+to p's conjugation. Then U_e carries e^{s_q s_p i a} at (1,3), a = arccos(-lambda). This matching
+rule is a reading, stated here.
 
 P1. S[a, b*] = conj S[a, b] for every primary of SU(3)_3.
-P2. The invariant delta for the four (q, p) rows: 275.74 deg for
-    (U_d, diagonal) and (U_u, Z_C); 84.26 deg for the other two.  Only
-    the product of the two bits is physical.
-P3. The lepton sector reads Z_C for its angles (the conjugation orbit
-    TBM block, mixing.py). One sector reads one invariant, so this
-    forces p = Z_C.  gates() builds mixing.py's generation block under each
-    pairing: Z_C gives d11 carriers with a democratic adjoint block,
-    the diagonal pairing gives no paired orbit and no block.  With
-    p = Z_C the two remaining rows split by q: 275.74 deg for U_u,
-    84.26 deg for U_d.
-P4. The charge dictionary (README, Quantum numbers; root.py) reads
-    Q_u = d10/d11 with d10 = S[0,(1,0)]/S[0,0] = 2, the quantum
-    dimension of the fundamental primary, and Q_d = 1/d11, which reads
-    no (1,0) datum.  The fundamental primary carries the up-type
-    sector.  eta bar is arg S[(1,0),(1,0)], the same primary's
-    oriented phase, so the up-type rotation carries the CP phase:
-    q = U_u. This is the charge dictionary reading (IH). The dictionary
-    is made for the charges. gates() takes the phase carrying rotation
-    from it: the only sector whose charge depends on (1,0).
+P2. The invariant delta for the four (q, p) rows: 275.74 deg for (U_d, diagonal) and (U_u, Z_C);
+    84.26 deg for the other two.  Only the product of the two bits is physical.
+P3. The lepton sector reads Z_C for its angles (the conjugation orbit TBM block, mixing.py). One
+    sector reads one invariant, so this forces p = Z_C.  gates() builds mixing.py's generation block
+    under each pairing: Z_C gives d11 carriers with a democratic adjoint block, the diagonal pairing
+    gives no paired orbit and no block.  With p = Z_C the two remaining rows split by q: 275.74 deg
+    for U_u, 84.26 deg for U_d.
+P4. The charge dictionary (root.py) reads
+    Q_u = d10/d11 with d10 = S[0,(1,0)]/S[0,0] = 2, the quantum dimension of the fundamental primary,
+    and Q_d = 1/d11, which reads no (1,0) datum.  The fundamental primary carries the
+    up-type sector.  eta bar is arg S[(1,0),(1,0)], the same primary's oriented phase, so the
+    up-type rotation carries the CP phase: q = U_u. This is the charge dictionary reading (IH). The
+    dictionary is made for the charges. gates() takes the phase carrying rotation from it: the only
+    sector whose charge depends on (1,0).
 
-GATES. gates() computes P3 and P4 from the modular data alone: of the
-four rows exactly one passes both, (U_u, Z_C), delta = 275.74 deg.
-The NuFIT 3-sigma range checks it (sign_exhaustion_theorem.py reaches
-the same row from the data).
+GATES. gates() computes P3 and P4 from the modular data alone: of the four rows exactly one passes both, (U_u, Z_C),
+delta = 275.74 deg. The NuFIT 3-sigma range checks it (sign_exhaustion_theorem.py
+reaches the same row from the data).
 
-RESULT. P1 gives the conjugation of the pairing phase.  P3 fixes
-p = Z_C from the lepton sector's own invariant.  P4 fixes q = U_u
-from the charge dictionary (IH). The matching rule places the phase.
-The four rows of P2 reduce to one, delta = 275.74 deg, and the NuFIT
-range is the check. Every CKM observable depends on V alone. So the
-relative CP sign is the only observable that depends on q, just as G
-is the only observable that depends on the boundary reading. P4 has
-the same form as P3: one primary, one sector.
+RESULT. P1 gives the conjugation of the pairing phase.  P3 fixes p = Z_C from the lepton sector's
+own invariant.  P4 fixes q = U_u from the charge dictionary (IH). The matching rule places the phase.
+The four rows of P2 reduce to one, delta = 275.74 deg, and the NuFIT range is the check.
+Every CKM observable depends on V alone. So the relative CP sign is the only observable that depends
+on q, just as G is the only observable that depends on the boundary reading. P4 has the same form as
+P3: one primary, one sector.
 
 Usage: python3 tests/probes/pmns_sign_bits.py     (instant)
 """
@@ -135,21 +121,20 @@ def gates():
     """P3 and P4 as data blind gates on the four (q, p) rows.
 
     P3: the pairing the lepton sector reads its angles through.  The
-    generation block of mixing.py is built from the orbits of a pairing.
-    Under Z_C, (a, a*), three conjugate pairs carry a democratic adjoint
-    block, the TBM block.  Under the diagonal pairing, (a, a), no orbit
-    is a pair and no generation block forms.  Only Z_C gives d11 carriers.
+    generation block of mixing.py is built from the orbits of a pairing. Under Z_C, (a, a*), three
+    conjugate pairs carry a democratic adjoint block, the TBM block.  Under the diagonal pairing, (a, a),
+    no orbit is a pair and no generation block forms.  Only Z_C gives d11 carriers.
     P4: the rotation that carries the CP phase.  eta bar is the phase of
-    S[(1,0),(1,0)], so the phase rides the sector whose charge reads the
-    primary (1,0): Q_u = d(1,0)/d(1,1) reads it, Q_d = 1/d(1,1) does not.
+    S[(1,0),(1,0)], so the phase rides the sector whose charge reads the primary (1,0): Q_u =
+    d(1,0)/d(1,1) reads it, Q_d = 1/d(1,1) does not.
     """
     w = mixing._compute_wzw()
     S, I, P, N = w["S_mat"], w["IDX"], w["PRIMARIES"], w["N_fus"]
     qdim = {x: float(np.real(S[0, I[x]] / S[0, 0])) for x in P}
 
     def generation_block(pair_map):
-        """mixing.py's construction under a pairing: orbits of the map, the
-        noninvertible paired orbits as carriers, the adjoint's folded block."""
+        """mixing.py's construction under a pairing: orbits of the map, the noninvertible paired orbits
+        as carriers, the adjoint's folded block."""
         orbits, seen = [], set()
         for x in P:
             if x not in seen:

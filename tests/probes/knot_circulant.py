@@ -1,70 +1,63 @@
 """
-knot_circulant.py: the knot generates the anomalous phase
-(stage zero and the first reading of the two phase bridge).
+The knot generates the anomalous phase
+(the saturated start and the first reading of the two phase bridge).
 
-CONTEXT.  The Koide readable and knot forming phases of the substrate
-are disjoint for every admissible uniform coupling (r, alpha)
-(circulant_normalization PARTS D-G). At alpha = 0 the off diagonal
-entries of the interaction matrix are density weighted and REAL for
-every field configuration. So no state can generate the Koide phase in
-the NORMAL channel.  The remaining mechanism is the ANOMALOUS (pair)
-channel. Its BdG couplings go as psi psi, so they carry the phases of a
-nonuniform state.  This probe constructs a certified stationary knot
-and takes the first reading of that channel.
+CONTEXT.  The Koide readable and knot forming phases of the substrate are disjoint for every
+admissible uniform coupling (r, alpha) (circulant_normalization PARTS D-G). At alpha = 0 the off
+diagonal entries of the interaction matrix are density weighted and REAL for every field configuration.
+So no state can generate the Koide phase in the NORMAL channel.  The remaining
+mechanism is the ANOMALOUS (pair) channel. Its BdG couplings go as psi psi, so they carry the phases
+of a nonuniform state.  This probe constructs a certified stationary knot and takes the first
+reading of that channel.
 
-STAGE ZERO (stationary knot, sponge free).  At the knot forming
-coupling the uniform state is an energy saddle, so imaginary time
-relaxation with norm projection cannot fall back to it.  Start from a
-seed saturated in real time. Split step imaginary time evolution then
-converges to a nonuniform stationary state (relative RMS 0.25). The
+STAGE ZERO (stationary knot, sponge free).  At the knot forming coupling the uniform state is an
+energy saddle, so imaginary time relaxation with norm projection cannot fall back to it.  Start from
+a seed saturated in real time. Split step imaginary time evolution then converges to a nonuniform
+stationary state (relative RMS 0.25). The
 eigenvalue residual ||H psi - mu psi|| / ||psi|| certifies it.
 
-THE READING.  The anomalous block B(x) = dF/dpsi_bar of the local
-nonlinear map is computed by Wirtinger finite differences. Its q = 1
-Z3 Fourier row component b1(x) transforms as e^{2i phi} under the
-global U(1), so the GAUGE INVARIANT phase is
+THE READING.  The anomalous block B(x) = dF/dpsi_bar of the local nonlinear map is computed by
+Wirtinger finite differences. Its q = 1 Z3 Fourier row component b1(x) transforms as e^{2i phi}
+under the global U(1), so the GAUGE INVARIANT phase is
 beta(x) = arg(b1(x) e^{-2i arg p0(x)}) with p0 the local common mode.
 
 MEASURED (seed 11, N = 256, L = 40, residual ~1e-3).
   The invariant that detects a genuinely complex value is |sin beta|
-  (a real anomalous value gives beta in {0, pi}).  Uniform control at
-  alpha = 0: sin beta = 0 exactly (the identity).  The uniform state at
-  the CANONICAL coupling also has sin beta = 0 (there the phase lives
+  (a real anomalous value gives beta in {0, pi}).  Uniform control at alpha = 0: sin beta = 0
+  exactly (the identity).  The uniform state at the CANONICAL coupling also has sin beta = 0 (there
+  the phase lives
   in the normal channel).  The stationary knot has |sin beta| = 0.70
-  at the core and 0.57 as the density weighted mean. This is a
-  genuinely complex anomalous channel that NO uniform state carries.
-  The circular mean is beta = +0.171. It lies between the canonical
-  alpha class (0.145) and 2/9 (0.222) and is identified with neither.
-  ONE SEED. The existence facts are frozen. No quantitative
+  at the core and 0.57 as the density weighted mean. This is a genuinely complex anomalous channel
+  that NO uniform state carries. The circular mean is beta = +0.171, identified with no target. ONE SEED.
+  The existence facts are frozen. No quantitative
   identification is pinned.
 
 ENSEMBLE (4 seeds x 2 boxes, all certified ~1e-3).  The existence
 fact is UNIVERSAL: the density weighted mean |sin beta| lies in
-[0.19, 0.67] in all runs. The value is NOT universal: the circular mean
-beta spans [-0.71, +0.30] with sign flips. So this crude scalar matches
-no target. Any identification would have to come from the spectrum.
+[0.19, 0.67] in all runs. The value is NOT universal: the circular mean beta spans [-0.71, +0.30]
+with sign flips. So this crude scalar matches no target. Any identification would have to come from
+the spectrum.
 
-BDG SPECTRUM (bdg() below).  The full 6N x 6N BdG on the certified
-background, with a spectral Laplacian and Wirtinger blocks.
-Validated: two exact zero modes (phase, translation), and stability at
-the residual scale (max Im omega ~ 1e-2).  MEASURED: the knot
-HYBRIDIZES the relative channels. Its low modes carry mixed q1/q2
-weight (~0.40/0.44). By contrast, every uniform alpha = 0 medium has
-exact q eigenmodes with exact q1/q2 degeneracy.  The knot lifts that
-degeneracy at the level of the eigenbasis.  No sharply localized
-internal triplet exists on this broad saturated texture (IPR ~ 1-2).
-The interpretation and its falsifier are the LAYER SCOPING statement
-in circulant_normalization.py. The classical layer provides the slots,
-the ratios are set at the deeper foldings, and a classical measurement
-of Q = 2/3 would falsify that scoping.
+BDG SPECTRUM (bdg() below).  The full 6N x 6N BdG on the certified background, with a spectral
+Laplacian and Wirtinger blocks.
+Validated: two exact zero modes (phase, translation), and stability at the residual scale (max Im
+omega ~ 1e-2).  MEASURED: the knot HYBRIDIZES the relative channels. Its low modes carry mixed q1/q2
+weight (~0.40/0.44). By contrast, every uniform alpha = 0 medium has exact q eigenmodes with exact
+q1/q2 degeneracy.  The knot lifts that degeneracy at the level of the eigenbasis.  No sharply
+localized internal triplet exists on this broad saturated texture (IPR ~ 1-2). The interpretation
+and its falsifier are the LAYER SCOPING statement in circulant_normalization.py. The classical layer
+provides the slots, the ratios are set at the deeper foldings, and a classical measurement of Q =
+2/3 would falsify that scoping.
 
-SIGN.  This probe runs the gas sign g0 > 0 over a held uniform
-background (tests/substrate/nls_soliton.py, THE SIGN).  The committed
-self-bound sign holds the clock lump, which carries no pi_3 texture
-(knot_in_lump.py). At that sign the closure is the spinning lump
-(spinning_lump.py).
+SCOPE.  The gas sign g0 > 0 over a held uniform background
+(tests/substrate/nls_soliton.py, THE SIGN).  On the committed sign the particle is the spinning lump (spinning_lump.py).
 
-Usage: python3 knot_circulant.py     (~2 min, mark slow)
+RESULT. On the gas sign the certified stationary knot carries a genuinely complex anomalous phase,
+against sin beta = 0 to 1e-9 on the uniform alpha = 0 control, and the value of beta is identified
+with no target. bdg() finds the two zero modes and low modes that mix the q = 1 and q = 2 channels.
+The asserts are internal to run() and bdg(), only run() executes, and no pytest test freezes either.
+
+Usage: python3 tests/probes/knot_circulant.py     (~2 min, mark slow)
 """
 import os
 import sys
@@ -109,8 +102,8 @@ def _relax(psi, n0, dtau, n_iter):
 def _beta(psi, g1=G1, alpha=0.0):
     """Gauge invariant anomalous phase field beta(x).
 
-    A REAL anomalous value gives beta in {0, pi} (time reversal
-    symmetric). Genuinely complex structure is sin(beta) != 0."""
+    A REAL anomalous value gives beta in {0, pi} (time reversal symmetric). Genuinely complex
+    structure is sin(beta) != 0."""
     h = 1e-7
     bloc = np.zeros((3, 3, N), dtype=complex)
 

@@ -1,6 +1,5 @@
-"""Freezes tests/probes/unnamed_metric.py: with no names, a metric free
-symmetric tensor is built from scalars alone; 2-forms need an oriented
-triple (Urbantke), 3-forms give nothing."""
+"""Freezes tests/probes/unnamed_metric.py: with no names, a metric free symmetric tensor is built from
+scalars alone; 2-forms need an oriented triple (Urbantke), 3-forms give nothing."""
 
 
 def _silent(*args, **kwargs):

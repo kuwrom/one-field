@@ -1,11 +1,10 @@
 """g_lane_exhaustion.py: every lane of the G path, crossed, against every observable that reads it.
 
-WHAT THIS MODULE COMPUTES.  g_path_trials.py varies one menu at a time
-with the others held at their canonical values. Its G_F lock crosses
-(c2, N, w16). A closure claim needs more than that: the canonical lane
-must be the only lane in the full product of the menus that closes. This module takes the full product of every menu on the G path.
-It counts the lanes that close on each observable, and on all of them
-together.
+WHAT THIS MODULE COMPUTES.  g_path_trials.py varies one menu at a time with the others held at their
+canonical values. Its G_F lock crosses (c2, N, w16). A closure claim needs more than that: the
+canonical lane must be the only lane in the full product of the menus that closes. This module takes
+the full product of every menu on the G path. It counts the lanes that close on each observable, and
+on all of them together.
 
 THE MENUS (each as g_path_trials.py states it):
   C_EFF      4/9, 1/2, 1/4, 2/9
@@ -13,38 +12,30 @@ THE MENUS (each as g_path_trials.py states it):
              21/2 (light G2 scalars)
   alpha_G2   P h/2pi = 1/(24 pi), the D^2_eff = 12 reading (x3)
   reading    the boundary datum as the closure action, or as an MS-bar,
-             DR-bar or V-scheme coupling with the two loop Lambda (G6;
-             b1 = 232/3 held for every b0)
+             DR-bar or V-scheme coupling with the two loop Lambda (G6; b1 = 232/3 held for every b0)
   c          G = 1/(c M_b^2): 1, 4 pi, 8 pi, 16 pi, 32 pi (the factors
-             of general relativity), d11 (cutoff scale), Sigma/2 pi
-             (regulator at the boundary), 2
-  c2         the depth-2 coefficient, the rival readings of
-             frame_coefficients.py F2: c2 = -2 pi R(h) = -h over the
-             conformal weights h_bridge, h_7, h_26, h11, h10
-  w4, w16    the depth-4 weights, the 29-entry vertex menu each
-N = 30 (h-dual(E8)) and theta = 2/9 are held: each is explained
-(g_path_trials.py G5, theta_menu.py).
+             of general relativity), d11 (cutoff scale), Sigma/2 pi (regulator at the boundary), 2
+  c2         the depth 2 coefficient, the rival readings of
+             frame_coefficients.py F2: c2 = -2 pi R(h) = -h over the conformal weights h_bridge, h_7, h_26, h11, h10
+  w4, w16    the depth 4 weights, the 29-entry vertex menu each
+N = 30 (h-dual(E8)) and theta = 2/9 are held: each is explained (g_path_trials.py G5, theta_menu.py).
 
 THE OBSERVABLES AND WHAT EACH READS:
   G     every menu except w16, through the common mode:
-        G = common_mode/(c M_b^2). Window 3 sigma. The canonical lane
-        sits at -2.43 sigma.
+        G = common_mode/(c M_b^2). Window 3 sigma. The canonical lane sits at -2.43 sigma.
   G_F   v_EW/m_e. It depends on C_EFF, c2, w4 and w16, and not on the
-        exponent, the reading or c. Window 2 sigma. Every lane keeps the
-        engine's form S_quark = S - C2(26) + N (pi/512)/2pi
-        - w16 (alpha/2pi)^2, so S cancels. That form is assumed for every
-        alternative, not tested.
-  m_mu  the gap ratio and the depth-4 vent, which depends on w4 alone.
-        Window 2 sigma (vertex_pinning.py).
+        exponent, the reading or c. Window 2 sigma. Every lane keeps the engine's form S_quark = S -
+        C2(26) + N (pi/512)/2pi
+        - w16 (alpha/2pi)^2, so S cancels. Every alternative is read with
+        that form.
+  m_mu  the gap ratio and the depth 4 vent, which depends on w4 alone. Window 2 sigma (vertex_pinning.py).
 
 STATEMENTS (the numbers below check each one).
-  E1  G alone does not select a lane. Its fine coefficients (c2, w4)
-      can pull a coarse lane that comes out near the target inside
-      the window.
+  E1  G alone does not select a lane. Its fine coefficients (c2, w4) can pull a coarse lane that
+      comes out near the target inside the window.
   E2  G_F and m_mu pin C_EFF, c2, w4 and w16 without G.
-  E3  With those pinned, exactly one lane of the full product closes on
-      all three observables: the canonical one. The nearest other lane
-      that closes on G_F and m_mu misses G by the margin printed.
+  E3  With those pinned, exactly one lane of the full product closes on all three observables: the
+      canonical one. The nearest other lane that closes on G_F and m_mu misses G by the margin printed.
 
 Usage: python3 tests/audit/g_lane_exhaustion.py
 """

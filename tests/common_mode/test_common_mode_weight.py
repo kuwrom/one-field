@@ -14,11 +14,9 @@ def out():
 
 
 def test_w5_the_nodes_reading_is_the_count(out):
-    """The node has no response of its own for a vertex weight to act
-    on.  It has base 0 and two depth four edges on the lepton circulant.
-    The carrier moves its count by -7.50 L through the lepton terms, not
-    by the rule's +1 L.  G_PRED comes from the count, not from the
-    rule."""
+    """The node has no response of its own for a vertex weight to act on.  It has base 0 and two depth
+    four edges on the lepton circulant. The carrier moves its count by -7.50 L through the lepton terms,
+    not by the rule's +1 L.  G_PRED comes from the count, not from the rule."""
     from interference import root as r
 
     node = r.WEB["common_mode"]

@@ -1,54 +1,42 @@
-"""Route A of notes/lambda_plan.md: a volume element built from the carrier.
+"""Lambda route A: a volume element built from the carrier.
 
-THE CONSTRUCTION. The carrier's common phase current J = Im sum_a
-conj(phi_a) d phi_a gives the exact four form Phi = dJ ^ dJ, a density
-of weight one built from the complex structure alone. A Weyl invariant
+THE CONSTRUCTION. The carrier's common phase current J = Im sum_a conj(phi_a) d phi_a gives the
+exact four form Phi = dJ ^ dJ, a density of weight one built from the complex structure alone. A
+Weyl invariant
 metric g^ = h (Phi / sqrt det h)^(1/2) has sqrt det g^ = |Phi|, and any
-constant times Phi is a boundary term: the abelian case of the
-Pontryagin density unimodular gravity (Jirousek, arXiv:2301.01662
-Eqs. 50-58, "in the Abelian case P represents the Pfaffian of the
-matrix F"), and the measure of two measure theories (Guendelman and
-Kaganovich, gr-qc/9905029 Eq. 4).
+constant times Phi is a boundary term: the abelian case of the Pontryagin density unimodular gravity (Jirousek,
+arXiv:2301.01662 Eqs. 50-58, "in the Abelian case P represents the Pfaffian of the matrix F"),
+and the measure of two measure theories (Guendelman and Kaganovich, gr-qc/9905029 Eq. 4).
 
-ONE BILINEAR. With H_mu nu = sum_a conj(d_mu phi_a) d_nu phi_a, a
-Hermitian 4x4 matrix, the composite metric is h = 2 Re H and the
-current's curl is dJ = 2 Im H (antisymmetric). Phi = Pf(dJ) d^4x. The
-metric and the would be volume element are the real and imaginary
-parts of one object.
+ONE BILINEAR. With H_mu nu = sum_a conj(d_mu phi_a) d_nu phi_a, a Hermitian 4x4 matrix, the
+composite metric is h = 2 Re H and the current's curl is dJ = 2 Im H (antisymmetric). Phi = Pf(dJ) d^4x.
+The metric and the would be volume element are the real and imaginary parts of one object.
 
 STATEMENTS (the numbers below check each one).
 
-  A1 (the form). Phi transforms as a density of weight one under a
-     linear change of coordinates, and vanishes on every configuration
-     whose components are proportional to one complex function, the
+  A1 (the form). Phi transforms as a density of weight one under a linear change of coordinates, and
+     vanishes on every configuration whose components are proportional to one complex function, the
      clock lump included.
-  A2 (the two measure condition). The measure fields must not appear in
-     the Lagrangian coupled to Phi (gr-qc/9905029: "We assume in what
-     follows that L does not contain explicitly the measure fields").
-     Here the same fields build h and U, so the shift symmetry that
-     makes L = M a first integral is absent.  Stated from the source,
-     not computed; A3 and A4 close the route before it matters.
-  A3 (classical: no Lorentzian vacuum). The image of Im H lies in the
-     span of {Re d phi_a, Im d phi_a}, and Re H is positive with that
-     span as its image.  Phi != 0 needs Im H of rank four, so the span
-     is all of R^4 and h is positive definite.  Wherever the classical
-     volume element is nonzero the metric is Euclidean, and g^, being
-     conformal to h, is too.  Checked on random configurations, and the
-     converse: rank h < 4 gives Phi = 0.
+  A2 (the two measure condition). The measure fields must not appear in the Lagrangian coupled to
+     Phi (gr-qc/9905029: "We assume in what follows that L does not contain explicitly the measure fields").
+     Here the same fields build h and U, so the shift symmetry that makes L = M a first
+     integral is absent.  Stated from the source, not computed; A3 and A4 close the route before it matters.
+  A3 (classical: no Lorentzian vacuum). The image of Im H lies in the span of {Re d phi_a, Im d phi_a},
+     and Re H is positive with that span as its image.  Phi != 0 needs Im H of rank four, so
+     the span is all of R^4 and h is positive definite.  Wherever the classical volume element is
+     nonzero the metric is Euclidean, and g^, being conformal to h, is too.  Checked on random configurations,
+     and the converse: rank h < 4 gives Phi = 0.
   A4 (quantum: <Phi> = 0). In a Gaussian state with
-     <conj(d_mu phi_a) d_nu phi_b> = delta_ab C_mu nu, Wick's theorem
-     gives <Phi> = sum of eps contractions of C x C.  For C real
-     symmetric, the Lorentz invariant vacuum's C proportional to eta
-     included, every term vanishes: <Phi> = 0 exactly, with no parity
-     argument needed.  A nonzero <Phi> needs Im C of rank four, an
-     antisymmetric correlator that fixes a frame.
+     <conj(d_mu phi_a) d_nu phi_b> = delta_ab C_mu nu, Wick's theorem gives <Phi> = sum of eps
+     contractions of C x C.  For C real symmetric, the Lorentz invariant vacuum's C proportional to
+     eta included, every term vanishes: <Phi> = 0 exactly, with no parity argument needed.  A
+     nonzero <Phi> needs Im C of rank four, an antisymmetric correlator that fixes a frame.
 
-RESULT. Route A closes. The carrier's own volume element is nonzero
-only where its metric is Euclidean, and its expectation vanishes in
-every vacuum with a symmetric gradient correlator. The gauge field
-version (Pontryagin density of an independent Yang-Mills field) needs
-<F F~> != 0, a CP-odd condensate the vacuum of theta bar = 0 does not
-carry (interference/couplings.py, strong CP). Stated, not computed.
+RESULT. Route A is excluded. The carrier's own volume element is nonzero only where its metric is Euclidean,
+and its expectation vanishes in every vacuum with a symmetric gradient correlator. The
+gauge field version (Pontryagin density of an independent Yang-Mills field) needs <F F~> != 0, a
+CP-odd condensate the vacuum of theta bar = 0 does not carry (interference/couplings.py, strong CP). Stated,
+not computed.
 
 Usage: python3 tests/probes/composite_volume.py     (a second)
 """
@@ -136,7 +124,7 @@ def run(report=print, seed=11):
     report(f"A4 Wick <Phi>: Lorentz invariant vacuum {r4['lorentz']:.1e}, any real symmetric "
            f"correlator {r4['real_symmetric']:.1e}, a frame fixing Hermitian correlator "
            f"{r4['frame_fixing']:.3f}.")
-    report("RESULT: route A closes. The carrier's volume element is nonzero only where its "
+    report("RESULT: route A is excluded. The carrier's volume element is nonzero only where its "
            "metric is Euclidean, and vanishes in expectation in every vacuum with a symmetric "
            "gradient correlator.")
     return out

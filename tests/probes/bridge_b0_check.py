@@ -1,44 +1,38 @@
 """Does the bridge's O(g^2) piece survive? Why the amount does not enter the running.
 
-THE QUESTION. The one list's b0 = 32/3 (boundary.py) reads the bridge
-as amount: it vents at weight one and takes no share of the G2
-running. The label share is -13/3. If a second order O(g^2) matter
-gauge portal of the bridge survived at flat connection, the running
-would count it and b0 would drop to 19/3 (the light reading).
-PvP = 0 does not by itself remove a current-current response, and the
-metric free form with a gauge field (tests/probes/determinant_vectors.py)
-couples F to the composite matter metric h. So the check is this: at
-the empty field vacuum, does the bridge's F^2 piece carry a matter
-dependent (density dependent) coefficient that would make it a new
-portal?
+THE QUESTION. The one list's b0 = 32/3 (boundary.py) reads the bridge as amount: it vents at weight
+one and takes no share of the G2 running. The label share is -13/3. If a second order O(g^2) matter
+gauge portal of the bridge survived at flat connection, the running would count it and b0 would drop
+to 19/3 (the light reading). PvP = 0 does not by itself remove a current-current response, and the
+metric free form with a gauge field (tests/probes/determinant_vectors.py) couples F to the composite
+matter metric h. So the check is this: at the empty field vacuum, does the bridge's F^2 piece carry
+a matter dependent (density dependent) coefficient that would make it a new portal?
 
 THE FORM. determinant_vectors.py V2, V5: the O(F^2) density of
 sqrt|det(h + i sqrt(U) F)| / U is
     L_F2 = -(1/4) sqrt|det h| F_h^2
 with F_h^2 raised by h. At the empty field vacuum h_vac = c eta (the
 fluctuation scale c = m^2 <|phi|^2> / 2, signature_of_the_saddle S4),
-U positive, this is the bridge in the G2 connection A at the vacuum
-value it carries.
+U positive, this is the bridge in the G2 connection A at the vacuum value it carries.
 
 STATEMENTS.
   B1 (the cancellation). sqrt|det(c eta)| = c^2 and F_{c eta}^2 =
-     F_flat^2 / c^2, so L_F2 = -(1/4) F_flat^2: the c^2 and the 1/c^2
-     cancel exactly. The O(F^2) piece is the G2 field's own Maxwell
-     term. That row is already counted as the G2 gauge row (44/3
-     share), so it is not a new matter gauge portal.
-  B2 (c-independence). Numerically, the second derivative of the
-     Hermitian form in F is c-independent to order F^2 for every U
-     and c: the vector sees the conformal class of h alone (V5).
-  B3 (b0). The amount's running share is 0 on the one list, b0 = 32/3.
-     The O(g^2) piece adds no matter gauge term, so the running is
-     unchanged.
-  B4 (the counterfactual). Read as light, the label share -13/3 gives
-     b0 = 19/3, and boundary_content.py light_shift moves M_Pl by
-     x1.58e13 (the anchor fails). That is the branch a surviving portal
-     would take.
-  B5 (the flat connection). Omega = 0 puts the label in the Einstein
-     term (a2 ~ tr(1)) only, not in the running (a4 ~ tr(Omega^2)).
-     This is the flat label algebra behind B1.
+     F_flat^2 / c^2, so L_F2 = -(1/4) F_flat^2: the c^2 and the 1/c^2 cancel exactly. The O(F^2)
+     piece is the G2 field's own Maxwell term. That row is already counted as the G2 gauge row (44/3 share),
+     so it is not a new matter gauge portal.
+  B2 (c independence). Numerically, the second derivative of the Hermitian form in F is
+     c-independent to order F^2 for every U and c: the vector sees the conformal class of h alone (V5).
+  B3 (b0). The amount's running share is 0 on the one list, b0 = 32/3. The O(g^2) piece adds no
+     matter gauge term, so the running is unchanged.
+  B4 (the counterfactual). Read as light, the label share -13/3 gives b0 = 19/3, and
+     boundary_content.py light_shift moves M_Pl by x1.58e13 (the anchor fails). That is the branch a
+     surviving portal would take.
+  B5 (the flat connection). Omega = 0 puts the label in the Einstein term (a2 ~ tr(1)) only, not in
+     the running (a4 ~ tr(Omega^2)). This is the flat label algebra behind B1.
+
+RESULT. At the empty field vacuum the O(F^2) density is -(1/4) F_flat^2 for every c, the G2 field's
+own Maxwell term, so the bridge adds no matter gauge portal, consistent with b0 = 32/3 on the one list.
+The light reading, b0 = 19/3, moves M_Pl by x1.58e13 and is excluded.
 
 Usage: python3 tests/probes/bridge_b0_check.py     (a few seconds)
 """
@@ -82,7 +76,7 @@ def run(report=print):
              "own Maxwell term, already counted as the G2 gauge row, not "
              "a new matter gauge portal")
 
-    # B2 the numerical c-independence of the second F derivative.
+    # B2 the numerical c independence of the second F derivative.
     rng = np.random.default_rng(3)
     F = rng.normal(size=(4, 4))
     F = F - F.T
@@ -131,7 +125,7 @@ def run(report=print):
     report("B5 Omega = 0 puts the label in the Einstein term (a2 ~ tr(1)) "
            "only, not in the running (a4 ~ tr(Omega^2)). B1 is the O(F^2) "
            "piece of that separation, and the cancellation of B1 is the "
-           "c-independence of B2")
+           "c independence of B2")
 
     report("RESULT: the O(g^2) piece of the bridge is the G2 field's own "
            "Maxwell term, c- and U-independent to order F^2. It is already "

@@ -1,15 +1,13 @@
 """
-closure_search.py: the grammar run as a GENERATOR, blind gates first,
-data contact once, look elsewhere denominator printed.
+closure_search.py: the grammar run as a GENERATOR, blind gates first, data contact once, look
+elsewhere denominator printed.
 
-This audit holds the closed E8(1) > G2(1) x F4(1) wiring fixed.  Its 504
-hits at 1% are different realizations of the mass grammar, not
-additional closure lanes.
+This audit holds the closed E8(1) > G2(1) x F4(1) wiring fixed.  Its 504 hits at 1% are different
+realizations of the mass grammar, not additional closure lanes.
 
-WHAT THIS MODULE COMPUTES.  The scorecard compares the committed edges
-with their targets.  This module runs the search itself, mechanically,
-over the COMMITTED grammar (tests/audit/edge_grammar.py).  The gates
-are split into two strictly ordered stages:
+WHAT THIS MODULE COMPUTES.  The scorecard compares the committed edges with their targets.  This
+module runs the search itself, mechanically, over the COMMITTED grammar
+(tests/audit/edge_grammar.py).  The gates are split into two strictly ordered stages:
 
   STAGE 1 - BLIND GATES (no measured value anywhere):
     positivity      every circulant gap Δₖ > 0 (√m real)
@@ -18,80 +16,62 @@ are split into two strictly ordered stages:
     bracketing      the inverted root lies between its partners
                     (masses.py's own selection rule, stated blind)
 
-  STAGE 2 - DATA CONTACT (applied exactly once, at the end):
-    a candidate HITS if it falls within the scorecard band (1%)
-    of the observed value.  A second, tighter tier (0.1%) is also
-    reported.  At 1% the data select the word COUNT but often not
-    the correction, because all corrections are below a percent.
-    The tight tier shows what the precision claims actually resolve.
-    The down-type stages condition on the CANON upstream choices.
-    The search is staged, and the conditioning is printed, not hidden.
+  STAGE 2 - DATA CONTACT (applied exactly once, at the end): a candidate HITS if it falls within the
+    scorecard band (1%) of the observed value.  A second, tighter tier (0.1%) is also reported.  At
+    1% the data select the word COUNT but often not the echo, because all echoes are below a percent.
+    The tight tier shows what the precision claims actually resolve. The down-type stages condition
+    on the CANON upstream choices. The search is staged, and the conditioning is printed, not hidden.
 
 The printed result is the trials accounting:
 
     candidates  →  blind survivors  →  data hits
 
-per sector and jointly.  The JOINT BLIND SURVIVOR COUNT is the
-look elsewhere denominator that the scorecard owes its reader: how
-many universes could this grammar have described?  If the canon web
-were the unique data hit, that would be the uniqueness claim in
-executable form.  The hit lists print in full either way.
+per sector and jointly.  The JOINT BLIND SURVIVOR COUNT is the look elsewhere denominator that the
+scorecard owes its reader: how many universes could this grammar have described?  If the canon web
+were the unique data hit, that would be the uniqueness claim in executable form.  The hit lists
+print in full either way.
 
 THE MEASURED ANSWER, stated where the question is asked (frozen by
 tests/audit/test_closure_search.py; any drift fails CI):
 
-  * canon is NOT the unique 1% mass grammar hit.  504 of 2,370,816
-    eligible realizations hit the data at the 1% band, canon among
-    them.  The structural wiring is fixed throughout.  The uniqueness
-    that survives is narrower.  The word COUNTS are resolved
-    uniquely.  The subpercent corrections are not resolved at the
-    terminus: at count 97 all six corrections sit within 1% of each
-    other.  At lower counts they separate (1.8% at count 12), and the
-    U1/U2 stages resolve them.
-  * the joint 0.1% tier is ZERO, including canon: U1 and Db have no
-    tight hits because the u and b references themselves are coarser
-    than 0.1%.  The tight tier is decisive only where the reference
-    is precise (mu, tau, c, t).
-  * four of the six blind gates remove nothing.  Every boundary walk
-    word satisfies the up stage gate (count >= 1), so the U1/U2/U3
-    blind survivor counts EQUAL their candidate counts.  The strange
-    stage Ds passes all nine.  Only L and Db prune (Db 9 -> 8).  So
-    the joint denominator is the raw candidate count for the up and
-    strange stages, and one short of it for bottom.
-  * the strange stage has 0 hits from the menu alone, at any tier.
-    It closes ONLY through the derived bridge outside the menu
-    (DERIVED_EDGES), whose derivation lies outside the audited
-    grammar.
-  * the down stages condition on canon upstream (m_c, m_t, m_b by
-    name), so the joint product multiplies CONDITIONAL counts.  It is
-    a staged accounting, not an independent joint search.
+  * canon is NOT the unique 1% mass grammar hit.  504 of 2,370,816 eligible realizations hit the
+    data at the 1% band, canon among them.  The structural wiring is fixed throughout.  The
+    uniqueness that survives is narrower.  The word COUNTS are resolved uniquely.  The subpercent
+    echoes are not resolved at the terminus: at count 97 all six echoes sit within 1% of each other.
+    At lower counts they separate (1.8% at count 12), and the U1/U2 stages resolve them.
+  * the joint 0.1% tier is ZERO, including canon: U1 and Db have no tight hits because the u and b
+    references themselves are coarser than 0.1%.  The tight tier is decisive only where the
+    reference is precise (mu, tau, c, t).
+  * four of the six blind gates remove nothing.  Every boundary walk word satisfies the up stage
+    gate (count >= 1), so the U1/U2/U3 blind survivor counts EQUAL their candidate counts.  The
+    strange stage Ds passes all nine.  Only L and Db prune (Db 9 -> 8).  So the joint denominator is
+    the raw candidate count for the up and strange stages, and one short of it for bottom.
+  * the strange stage has 0 hits from the menu alone, at any tier. It closes ONLY through the
+    derived bridge outside the menu (DERIVED_EDGES), whose derivation lies outside the audited grammar.
+  * the down stages condition on canon upstream (m_c, m_t, m_b by name), so the joint product
+    multiplies CONDITIONAL counts.  It is a staged accounting, not an independent joint search.
   * koide_invert_s uses the opposite Brannen branch from
-    koide_invert_b.  The sign is the output of the gates, not an
-    input: the +branch has no positive root lighter than both
-    partners.  So the menus carry no branch bit (the audit in run()
-    prints both roots).
-  * the koide menu at this stage holds 9 candidates: the 8 committed
-    structures plus the declared identity insertion ("none" = Q0, the
-    structure with no vent).  The identity insertion is the zero case
-    of the committed grammar's koide_structure operation.  It is
-    stated here so that the menu is not widened silently.
+    koide_invert_b.  The sign is the output of the gates, not an input: the +branch has no positive
+    root lighter than both partners.  So the menus carry no branch bit (the audit in run() prints
+    both roots).
+  * the koide menu at this stage holds 9 candidates: the 8 committed structures plus the declared
+    identity insertion ("none" = Q0, the structure with no vent).  The identity insertion is the
+    zero case of the committed grammar's koide_structure operation.  It is stated here so that the
+    menu is not widened silently.
 
-THE TWO DERIVED EDGES.  Two canon edges enter the mass sector
-through structures outside the word/correction menus.  Both are
-derivations, not menu choices (DERIVED_EDGES below; witnesses in
-tests/probes/):
+THE TWO DERIVED EDGES.  Two canon edges enter the mass sector through structures outside the
+word/echo menus.  Both are
+derivations, not menu choices (DERIVED_EDGES below; witnesses in tests/probes/):
 
-  m_d: the exact identity d₁₁²(1 + d₁₀/d₁₁⁴) = count(aa) + h₁₀ =
-       83/9, the SAME committed word_multiplier operation as the up
-       sector, with corr(1) = h₁₀ inherited from the generation
-       ladder.  The Z₂ triality swap changes only the seed word.
-       The down-gen-1 stage is reported below (ancillary,
+  m_d: the exact identity d₁₁²(1 + d₁₀/d₁₁⁴) = count(aa) + h₁₀ = 83/9, the SAME committed
+       word_multiplier operation as the up sector, with echo(1) = h₁₀ inherited from the generation ladder.
+       The Z₂ triality swap changes only the seed word. The down-gen-1 stage is reported
+       below (ancillary,
        outside the frozen denominator).
-  m_s: the Dynkin→Albert norm conversion δ_Z₂²/δ_J²: δ_Z₂ = 2/3
-       (Dynkin fixed point), δ_J² = 3/8 constructed from a concrete
-       J₃(O) element on an antiassociative Fano triple with the
-       isotropic share 1/dim(O) (tests/probes/edge_derivations.py),
-       conversion unique by Schur's lemma on the irreducible 26.
+  m_s: the Dynkin→Albert norm conversion δ_Z₂²/δ_J²: δ_Z₂ = 2/3 (Dynkin fixed point), δ_J² = 3/8
+       constructed from a concrete J₃(O) element on an antiassociative Fano triple with the
+       isotropic share 1/dim(O) (tests/probes/edge_derivations.py), conversion unique by Schur's
+       lemma on the irreducible 26.
 
 Usage:  python3 tests/audit/closure_search.py
 Frozen: tests/audit/test_closure_search.py (survivor counts, hit identities,
@@ -139,11 +119,9 @@ DERIVED_EDGES = (
 # ═══════════════════════════════════════════════════════════════════════
 
 def lepton_candidates():
-    """One candidate per θ in the committed angle menu.  B/A = √d₁₀ is
-    a theorem edge (octonionic CG + quantum Schur), not a menu choice.
-    BLIND GATES: all three gaps positive, three distinct values.
-    A candidate is the ratio pair (m_μ/m_e, m_τ/m_e): sorted ascending,
-    smallest is the anchor slot."""
+    """One candidate per θ in the committed angle menu.  B/A = √d₁₀ is a theorem edge (octonionic CG +
+    quantum Schur), not a menu choice. BLIND GATES: all three gaps positive, three distinct values.
+    A candidate is the ratio pair (m_μ/m_e, m_τ/m_e): sorted ascending, smallest is the anchor slot."""
     out = []
     for theta in eg.theta_menu():
         gaps = sorted(1.0 + BA_ratio * math.cos(theta + 2*math.pi*k/3)
@@ -156,14 +134,12 @@ def lepton_candidates():
 
 
 def up_candidates(gen, length_words):
-    """m_q(n) = [count(w) + corr]·m_lep(n): every word of the length
-    rule's length × every correction (or none).
-    BLIND GATE: count ≥ 1 (a multiplier; count 0 = no walk closes).
-    VACUOUS IN PRACTICE: every word in the committed menus has count
-    ≥ 4.  So this gate removes nothing, and the up stage blind counts
-    equal the candidate counts.  The module docstring states this, and
-    the joint denominator inherits it."""
-    corrs = dict(eg.correction_menu())
+    """m_q(n) = [count(w) + echo]·m_lep(n): every word of the length rule's length × every echo (or none).
+    BLIND GATE: count ≥ 1 (a multiplier; count 0 = no walk closes). VACUOUS IN PRACTICE: every word
+    in the committed menus has count ≥ 4.  So this gate removes nothing, and the up stage blind
+    counts equal the candidate counts.  The module docstring states this, and the joint denominator
+    inherits it."""
+    corrs = dict(eg.echo_menu())
     corrs["none"] = 0.0
     out = []
     for w, cnt in sorted(length_words.items()):
@@ -174,9 +150,8 @@ def up_candidates(gen, length_words):
 
 
 def koide_invert_b(Q, m_c, m_t):
-    """Invert Q(c,b,t) = Q for m_b.  BLIND GATES: discriminant > 0 and
-    a root bracketed strictly between the partners (the length rule
-    orders the generations; masses.py states the same rule)."""
+    """Invert Q(c,b,t) = Q for m_b.  BLIND GATES: discriminant > 0 and a root bracketed strictly
+    between the partners (the length rule orders the generations; masses.py states the same rule)."""
     sc, st = math.sqrt(m_c), math.sqrt(m_t)
     a = Q - 1.0
     b = 2.0 * Q * (sc + st)
@@ -191,13 +166,11 @@ def koide_invert_b(Q, m_c, m_t):
 
 
 def koide_invert_s(Q, m_c, m_b, bridge):
-    """Invert Q(s,c,b) = Q for m_s on the negative Brannen branch:
-    √m_s enters the Koide sum with a minus sign (the quadratic below
-    is the +branch equation under x -> -x, so its positive root is
-    -√m_s).  Same branch as masses.py canon. The b inversion above
-    uses the +branch, which has no root surviving the same blind gates.
-    BLIND GATES: discriminant > 0, exactly one positive root, and the
-    result lighter than both partners."""
+    """Invert Q(s,c,b) = Q for m_s on the negative Brannen branch: √m_s enters the Koide sum with a
+    minus sign (the quadratic below is the +branch equation under x -> -x, so its positive root is -√m_s).
+    Same branch as masses.py canon. The b inversion above uses the +branch, which has no
+    root surviving the same blind gates. BLIND GATES: discriminant > 0, exactly one positive root,
+    and the result lighter than both partners."""
     sc, sb = math.sqrt(m_c), math.sqrt(m_b)
     a = 1.0 - Q
     b = 2.0 * Q * (sc + sb)
@@ -215,8 +188,8 @@ def koide_invert_s(Q, m_c, m_b, bridge):
 
 
 def koide_strange_positive_branch(Q, m_c, m_b):
-    """The +branch for strange: √m_s enters Q(s,c,b) with a plus sign.
-    Return its roots and those passing positivity and mass ordering."""
+    """The +branch for strange: √m_s enters Q(s,c,b) with a plus sign. Return its roots and those
+    passing positivity and mass ordering."""
     sc, sb = math.sqrt(m_c), math.sqrt(m_b)
     a = 1.0 - Q
     b = -2.0 * Q * (sc + sb)
@@ -292,7 +265,7 @@ def run(report=print):
         hit_ids[f"up_gen{gen}"] = sorted((c["word"], c["corr"])
                                          for c in hits)
         up_blind_masses[gen] = [(c, c["mult"] * m_lep[gen]) for c in blind]
-        report(f"  U{gen} word×corr:   {len(cands):4d} candidates → "
+        report(f"  U{gen} word×echo:   {len(cands):4d} candidates → "
                f"{len(blind):3d} blind survivors → {len(hits)} hit(s) @1%"
                f" → {len(tight)} @0.1%")
         for c in hits:
@@ -395,13 +368,13 @@ def run(report=print):
            f"(μ, τ, c, t)")
     report(f"  canon status: one of {joint_hits} joint hits at 1%, NOT "
            f"unique at that band (word counts resolve uniquely, "
-           f"subpercent corrections do not). Joint 0.1% tier = "
+           f"subpercent echoes do not). Joint 0.1% tier = "
            f"{joint_tight}, canon included (U1 and Db carry no tight "
            f"hits)")
     # Down-gen-1 stage (ANCILLARY: outside the frozen joint
     # denominator. Not multiplied into the accounting)
     w2 = eg.word_menu(2)
-    corrs = dict(eg.correction_menu())
+    corrs = dict(eg.echo_menu())
     corrs["none"] = 0.0
     d_uncond = [(w, cn) for w, c in sorted(w2.items())
                 for cn, cv in sorted(corrs.items())
@@ -411,10 +384,10 @@ def run(report=print):
                       PDG_MASSES["d"], TOL)]
     report(f"\n  D1 down-gen-1 (ancillary): unconditioned hits @1% = "
            f"{d_uncond}. Ladder conditioned")
-    report(f"     (corr(1) = h10, fixed at up-gen-1): unique hit = "
+    report(f"     (echo(1) = h10, fixed at up-gen-1): unique hit = "
            f"{d_cond}  (canon: aa + h10 = 83/9 exactly)")
 
-    report(f"\n  DERIVED EDGES (beyond the word/correction "
+    report(f"\n  DERIVED EDGES (beyond the word/echo "
            f"menus. Each a derivation, not a choice):")
     for name, expr, derivation in DERIVED_EDGES:
         report(f"    {name}: {expr}")

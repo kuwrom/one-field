@@ -2,21 +2,18 @@
 reference.py: the ONE home of measured reference data.
 
 Rules (enforced by tests/audit/test_blindness.py):
-  - Everything here is REFERENCE DATA (pulls, error columns), except
-    the explicitly declared entries.  These are PDG_EW['dr_hat_W'] and
-    PDG_EW['rho_hat'] (cited radiative imports), and PDG_EW['M_Z']
-    (the alpha_s evaluation coordinate, shown not to matter: a 5 sigma
-    shift moves alpha_s by < 3e-5).
-  - The quarantine test perturbs every nondeclared value at once and
-    asserts that the whole derivation chain reruns identically to 1e-12.
-  - The AST audit freezes every source location that reads these
-    dicts.  A new read anywhere fails CI until it is deliberately
-    admitted.
+  - Everything here is REFERENCE DATA (pulls, error columns), except the explicitly declared entries.
+    These are PDG_EW['dr_hat_W'] and PDG_EW['rho_hat'] (cited radiative imports), and
+    PDG_EW['M_Z'] (the alpha_s evaluation coordinate, shown not to matter: a 5 sigma shift moves
+    alpha_s by < 3e-5).
+  - The quarantine test perturbs every nondeclared value at once and asserts that the whole
+    derivation chain reruns identically to 1e-12.
+  - The AST audit freezes every source location that reads these dicts.  A new read anywhere fails
+    CI until it is deliberately admitted.
 
-The dimensional anchor m_e and the Lambda sector reference H_0 live
-in root.py, because they are declared INPUTS, not comparisons.
-root.py reexports these dicts for package users.  Both module
-attributes refer to the same dict objects.
+The anchor m_e is in root.py because it sets the unit.  H_0 is there too, as the comparison scale of
+the critical density.
+root.py reexports these dicts for package users.  Both module attributes refer to the same dict objects.
 """
 
 # External comparison labels only.  They are not framework stages.
@@ -35,6 +32,16 @@ PDG_MASSES = {
     'e': 0.51099895069, 'mu': 105.6583755, 'tau': 1776.93,
     'u': 2.16, 'c': 1273.0, 't': 172570.0,      # MeV
     'd': 4.70, 's': 93.5,  'b': 4183.0,
+}
+
+# One standard deviation of each PDG 2024 mass, in MeV (comparison side
+# only: the pull column).  For u, d, s, c and b the PDG quotes a 90%
+# confidence band (0.07, 0.07, 0.8, 4.6 and 7.0 MeV), read here as
+# 1.645 standard deviations.
+PDG_MASS_SIGMA = {
+    'mu': 0.0000023, 'tau': 0.09, 't': 290.0,
+    'u': 0.07 / 1.645, 'd': 0.07 / 1.645, 's': 0.8 / 1.645,
+    'c': 4.6 / 1.645, 'b': 7.0 / 1.645,
 }
 
 PDG_CKM = {
@@ -83,8 +90,8 @@ NUFIT_OSCILLATION = {
 # (PDG 2024 EW review, Erler-Freitas: Eq. 10.26 and the s-hat fit table)
 # Scheme invariant light quark ratios (comparison side only).
 PDG_LIGHT_RATIOS = {
-    'mu_over_md': (0.473, 0.017),        # PDG 2024
-    'ms_over_mud': (27.30, 0.08),        # PDG 2024
+    'mu_over_md': (0.473, 0.017),        # PDG 2024 review "60. Quark Masses", Eq. (60.9)
+    'ms_over_mud': (27.30, 0.08),        # PDG 2024 review "60. Quark Masses", Eq. (60.6)
     'Q_ellipse_dispersive': (22.1, 0.7), # eta -> 3 pi dispersive
     'Q_ellipse_lattice': (22.5, 0.5),    # FLAG 2024 Eq. 52, Nf = 2+1+1 (Nf = 2+1: 23.3(5), Eq. 51)
 }
@@ -94,10 +101,9 @@ PDG_EW = {
     'M_Z': 91.1876, 'M_W': 80.3625, 'M_W_err': 0.0077,
     'G_F': 1.1663788e-5, 'G_F_err': 0.0000006e-5,   # GeV^-2, PDG 2024. The one G_F in the repo
     'sin2W_MSbar': 0.23129, 'sin2W_err': 0.00004,   # global SM fit 2024
-    'm_H': 125.20, 'alpha_s_MZ': 0.1180,
+    'm_H': 125.20, 'alpha_s_MZ': 0.1180, 'alpha_s_MZ_err': 0.0009,
     # MS-bar radiative backreaction imports (DECLARED, cited).
-    # (Standard QFT: "radiative corrections". Here they are backreactions
-    # whose inputs are all rederived from the framework.)
+    # (Backreactions whose inputs are all rederived from the framework.)
     # ZERO PARAMETER DISCIPLINE: these are functions of (G_F, m_t,
     # m_H, alpha hat(M_Z)).  G_F and m_t are RECALCULATED from the
     # framework's own predictions and checked to be compatible within
@@ -108,12 +114,22 @@ PDG_EW = {
     # in higgs_ew.py).
     'dr_hat_W': 0.06937,   # ± 0.00006   PDG 2024 Eq. (10.26) text
     'rho_hat':  1.01016,   # ± 0.00009   PDG 2024 (incl. bosonic loops)
+    # comparison values of the import audit (higgs_ew.py), display only:
+    'rho_hat_err': 0.00009,       # PDG 2024 Eq. (10.26)
+    'm_t_EW_fit': 172.61,         # GeV, the m_t inside the EW fit's rho hat
+    'inv_alpha_hat_MZ': 127.929,  # dispersive 1/alpha hat(M_Z), MS-bar
+}
+
+# 1/alpha(0) determinations, comparison only: (value, standard uncertainty)
+ALPHA_INV_REF = {
+    'Cs_recoil': (137.035999046, 27e-9),   # Berkeley 2018
+    'Rb_recoil': (137.035999206, 11e-9),   # LKB 2020
+    'electron_moment': (137.035999166, 15e-9),   # Northwestern 2023
+    'CODATA':    (137.035999177, 21e-9),   # CODATA 2022 blend
 }
 
 # Cosmological comparison data (single source)
 PDG_COSMO = {
-    'eta_B': 6.12e-10,     # baryon asymmetry, Planck 2018
-    'eta_B_err': 0.04e-10, # from Omega_b h² = 0.02237(15) via eta_10 = 273.9 Omega_b h²
     'Omega_Lambda': 0.685, # dark energy fraction, Planck 2018
 }
 
@@ -138,7 +154,7 @@ PLANCK_2018 = {
     'Omega_c_h2_err': 0.0012,
     'H_0_km_s_Mpc':   67.4,        # ± 0.5 (CC scale display only)
 }
-# ACT DR6 + CMB lensing + DESI DR1 (arXiv:2503.14452, March 2025)
+# ACT DR6 + CMB lensing + DESI DR1 (arXiv:2503.14452)
 ACT_DR6 = {
     'Omega_b_h2':     0.0226,      # ± 0.0001
     'Omega_b_h2_err': 0.0001,

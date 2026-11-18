@@ -1,16 +1,15 @@
 """The carrier written without a background metric: the composite metric.
 
-THE QUESTION. The carrier level (relativistic_carrier.py) contracts its
-two derivatives with a flat eta. Written with no metric at all, the same
-fields carry a symmetric tensor of their own, the gradient bilinear
+THE QUESTION. The carrier level (relativistic_carrier.py) contracts its two derivatives with a flat eta.
+Written with no metric at all, the same fields carry a symmetric tensor of their own, the
+gradient bilinear
     h_mu nu = sum_a (d_mu conj(phi_a) d_nu phi_a + c.c.),
 and the action is a density built from h and the potential U alone.
 
 PREMISES. P1 the carrier fields of relativistic_carrier.py, three complex
 scalars, six real components, U = m^2 |phi|^2 + V. P2 no background
-metric: the action is built from the fields and their first derivatives.
-P3 for C4 only: one loop, free fields, a covariant Pauli-Villars
-regulator standing for the physical one.
+metric: the action is built from the fields and their first derivatives. P3 for C4 only: one loop,
+free fields, a covariant Pauli-Villars regulator standing for the physical one.
 
 STATEMENTS (the numbers below check each one).
 
@@ -18,47 +17,45 @@ STATEMENTS (the numbers below check each one).
      stationarity in g gives g = h / U and L = sqrt|det h| / U, and the
      energy momentum tensor T_mu nu = h_mu nu - g_mu nu (g^{ab} h_ab / 2
      - U) vanishes identically (Carone, Erlich, Vaman arXiv:1610.08521,
-     Eqs. 2.1, 2.5, 2.6; without clock and ruler fields Carone
-     arXiv:1911.13166 Eq. 4.1 and Batz, Erlich, Mrini arXiv:2011.06541
-     Eqs. 1.1, 2.1, 2.2). A metric with no action of its own and no
+     Eqs. 2.1, 2.5, 2.6; without clock and ruler fields Carone arXiv:1911.13166 Eq. 4.1 and Batz, Erlich,
+     Mrini arXiv:2011.06541 Eqs. 1.1, 2.1, 2.2). A metric with no action of its own and no
      metric at all are one theory.
   C2 (traceless form). With det g held fixed the same step gives
      g = h / |det h|^(1/4) and L = 2 |det h|^(1/4) - U: homogeneous of
-     degree two in the gradients, invariant under volume preserving
-     maps, and blind to a constant in U.
-  C3 (matter). About h = c eta + s, s the gradient bilinear of the
-     fluctuations, the full form is V0 + eta.s/2 - dV - T.Pi.T/(4 V0)
+     degree two in the gradients, invariant under volume preserving maps, and blind to a constant in U.
+  C3 (matter). About h = c eta + s, s the gradient bilinear of the fluctuations, the full form is V0
+     + eta.s/2 - dV - T.Pi.T/(4 V0)
      + O(1/V0^2), T the flat energy momentum tensor and
-     Pi = (eta eta + eta eta - eta eta)/2 (arXiv:1610.08521 Eqs. 3.5,
-     3.8). The traceless form is 2c + eta.s/2 - U - (s.s - (eta.s)^2/4)
-     /(4c): the free carrier plus one contact term, of the traceless
-     part alone in the second case.
-  C4 (the tensor term at one loop). For a traceless transverse h the
-     induced quadratic action is W2 = [w0 + kappa q^2 + ...] h.h. With
-     I1 = <d phi . d phi>, I2 = int p^4 G^2 and rho the vacuum term,
+     Pi = (eta eta + eta eta - eta eta)/2 (arXiv:1610.08521 Eqs. 3.5, 3.8). The traceless form is 2c
+     + eta.s/2 - U - (s.s - (eta.s)^2/4) /(4c): the free carrier plus one contact term, of the
+     traceless part alone in the second case.
+  C4 (the tensor term at one loop). For a traceless transverse h the induced quadratic action is W2
+     = [w0 + kappa q^2 + ...] h.h. With I1 = <d phi . d phi>, I2 = int p^4 G^2 and rho the vacuum term,
      the regulator gives I2 = 3 I1 and I1 = -4 rho, so that
          full form:        w0 = -rho_total / 4, the vacuum term times
                            the second order part of sqrt g (g = 1 + h),
          traceless form:  w0 = I1/16 - I2/48 = 0 identically (det g = 1),
-     and kappa = (1/4) (1/6) sum_j c_j M_j^2 ln M_j^2 / (32 pi^2) per
-     real component: the heat kernel weight a1 = 1/6 is the stiffness
-     of the tensor mode (arXiv:2011.06541 Eqs. 2.27-2.31).
+     and kappa = (1/4) (1/6) sum_j c_j M_j^2 ln M_j^2 / (32 pi^2) per real component: the heat
+     kernel weight a1 = 1/6 is the stiffness of the tensor mode (arXiv:2011.06541 Eqs. 2.27-2.31).
   C5 (states). Every classical configuration has h positive
-     semidefinite. The clock gives h = diag(h_00, 0, 0, 0), rank one; a
-     texture gives spatial rank three where it sits. The traceless
-     spatial part of h is twice the Q_ij of gravity_tensor.py.
-  C6 (ledger). The venting ledger of interference/gravity.py sums the
-     same a1 over its rows. With one proper time cutoff the induced
-     vacuum term and stiffness obey Lambda G = -(pi/2) str(1) / Sigma^2,
+     semidefinite. The clock gives h = diag(h_00, 0, 0, 0), rank one; a texture gives spatial rank
+     three where it sits. The traceless spatial part of h is twice the Q_ij of gravity_tensor.py.
+  C6 (ledger). The venting ledger of interference/gravity.py sums the same a1 over its rows. With
+     one proper time cutoff the induced vacuum term and stiffness obey Lambda G = -(pi/2) str(1) / Sigma^2,
      free of the cutoff.
-  C7 (the form binds nothing). For a field of amplitude sigma turning
-     at rate Omega with dV = m^2 sigma^2, the full form is
-     L = V0 [sqrt(1 + 2 w x)/(1 + x) - 1], x = m^2 sigma^2/V0,
-     w = Omega^2/m^2: negative at every x > 0 for Omega < m, so the
-     form with a mass term holds no lump. Its contact term is the
-     energy +rho^2/(8 V0) for matter of density rho, +3 rho^2/(16 c)
-     in the traceless form: repulsive. The binding is the coupling's
-     (self_bound_vacuum.py), not the metric's.
+  C7 (the form binds nothing). For a field of amplitude sigma turning at rate Omega with dV = m^2 sigma^2,
+     the full form is
+     L = V0 [sqrt(1 + 2 w x)/(1 + x) - 1], x = m^2 sigma^2/V0, w = Omega^2/m^2: negative at every x
+     > 0 for Omega < m, so the form with a mass term holds no lump. Its contact term is the energy
+     +rho^2/(8 V0) for matter of density rho, +3 rho^2/(16 c) in the traceless form: repulsive. The
+     binding is the coupling's (self_bound_vacuum.py), not the metric's.
+
+RESULT. Written without a background metric the carrier eliminates to g = h/U with a vanishing
+energy momentum tensor, and the traceless
+form is L = 2|det h|^(1/4) - U. At one loop under the Pauli-Villars
+regulator the q = 0 tensor term is -rho/4 in the full form and zero in the traceless form, and the
+q^2 stiffness is the heat kernel weight a1 = 1/6 per real component. The form binds nothing, and
+both contact energies are repulsive.
 
 Usage: python3 tests/probes/composite_metric.py     (about half a minute
 standalone: C6 solves the engine web once)
@@ -75,7 +72,7 @@ from scipy.integrate import quad
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import _bootstrap  # noqa: E402,F401
-from interference import couplings, gravity, masses, mixing, root  # noqa: E402
+from interference import couplings, gravity, masses, root  # noqa: E402
 from substrate3d import texture_state  # noqa: E402
 from gravity_tensor import neutral_tensor  # noqa: E402
 import carrier_sakharov as cs  # noqa: E402
@@ -150,8 +147,8 @@ def expansion(rng, V0):
 
 
 def pv_sum(direct, tail, m2, lam, pv, split=None):
-    """sum_j c_j int d^4p/(2pi)^4 f(p^2, M_j^2). Tail(x), x = M^2/p^2, is f
-    minus the terms the regulator conditions cancel, used above the split."""
+    """sum_j c_j int d^4p/(2pi)^4 f(p^2, M_j^2). Tail(x), x = M^2/p^2, is f minus the terms the
+    regulator conditions cancel, used above the split."""
     split = split or 3 * lam
     masses2 = [(c, m2 + s * lam**2) for c, s in pv]
     lo = quad(lambda p: p**3 * sum(c * direct(p * p, M) for c, M in masses2),
@@ -247,14 +244,15 @@ def ledger():
         with contextlib.redirect_stdout(io.StringIO()):
             R = root.derive()
             m = masses.derive(R)
-            gravity.derive(R, m, mixing.derive(R, m), couplings.derive(R, m))
+            gravity.derive(R, m, couplings.derive(R, m))
     sigma = root.WEB.state[name]
     matter = sum(t.value(root.WEB.state) for t in root.WEB[name].terms
                  if not t.path[0].startswith("bridge"))
     d10, d11, n7 = root.d10, root.d11, root.n7
     bosons = (n7 + root.N_bridge + 2 * d11 * (d11 + 1)
               + d10 * (2 * n7 - (d11**2 - 1)))
-    fermions = d10 * d11 * (d11 * d10**2 + d10 + 1)        # rows of gravity.py
+    fermions = (d10 * d11 * (d11 * d10**2 + d10 + 1)       # rows of gravity.py
+                + d10 * (root.n26 - 3 * (d11**2 - 1)))     # with the two right handed neutrinos
     str1 = bosons - fermions
     return dict(str1=str1, sigma=sigma, sigma_matter=matter,
                 lambda_G=-(math.pi / 2) * str1 / sigma**2)

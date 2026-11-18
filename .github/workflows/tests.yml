@@ -6,8 +6,8 @@ on:
   pull_request:
     branches: [main]
   schedule:
-    - cron: "0 6 * * 1"   # weekly: the substrate dynamics arc
-  workflow_dispatch:      # manual: run the slow arc on any branch before a merge
+    - cron: "0 6 * * 1" # weekly: the substrate dynamics arc
+  workflow_dispatch: # manual: run the slow arc on any branch before a merge
 
 jobs:
   test:

@@ -1,13 +1,11 @@
 """Freezes the common mode's node (interference/root.py, THE COMMON MODE): G M_b^2 = 3 Q_l - 1.
 
-The node has no base and two depth four edges, the powers of the
-relative channels q = 1, 2 of the lepton circulant on its depth four
-rates, over the q = 0 power.  Each is 1/2 on the searchlight's
-circulant.  On the depth four web they sum to
+The node has no base and two depth four edges, the powers of the relative channels q = 1, 2 of the
+lepton circulant on its depth four rates, over the q = 0 power.  Each is 1/2 on the searchlight's circulant.
+On the depth four web they sum to
 P v^2 P = 3 Q_l - 1 = 1 - 7.50 (alpha/2pi)^2
-(tests/probes/common_mode_count.py).  G reads the ruler through it.
-The node carries no weight of its own, and the count is fixed with no
-measured G.
+(tests/probes/common_mode_count.py).  G reads the ruler through it. The node carries no weight of
+its own, and the count is fixed with no measured G.
 """
 
 import math
@@ -22,9 +20,9 @@ def _pull(G):
 
 
 def test_the_node_is_base_zero_and_two_depth_four_counts():
-    """The node's grammar: no base, two depth four vents with parent
-    eq_loop, each 1/2 on the searchlight's circulant, web depth four.
-    The ancestry rule passes, and its value is 3 Q_l - 1 = 1 - 7.50 L."""
+    """The node's grammar: no base, two depth four vents with parent eq_loop, each 1/2 on the
+    searchlight's circulant, web depth four. The ancestry rule passes, and its value is 3 Q_l - 1 =
+    1 - 7.50 L."""
     from interference import root as r
 
     led = r.WEB["common_mode"]
@@ -43,10 +41,9 @@ def test_the_node_is_base_zero_and_two_depth_four_counts():
 
 
 def test_G_and_its_pull():
-    """Through CODATA's printed Planck mass G = 6.673936e-11, -2.43
-    sigma of the recommended value.  The ruler does not move: M_Pl is
-    the anchor inversion, +22.23 ppm above CODATA's Planck mass, and the
-    Planck mass G reads, sqrt(hbar c/G), sits 27.29 ppm above it."""
+    """Through CODATA's printed Planck mass G = 6.673936e-11, -2.43 sigma of the recommended value.
+    The ruler does not move: M_Pl is the anchor inversion, +22.23 ppm above CODATA's Planck mass,
+    and the Planck mass G reads, sqrt(hbar c/G), sits 27.29 ppm above it."""
     from interference import root as r
 
     assert r.G_PRED == pytest.approx(6.673935680964234e-11, abs=1e-22)
@@ -59,9 +56,8 @@ def test_G_and_its_pull():
 
 
 def test_the_node_moves_no_other_node(res):
-    """Switch the edges off and on, on the solved web of the full
-    chain.  Every node except the common mode keeps its value to the
-    last bit.  With its edges off the common mode falls to its base, 0.
+    """Switch the edges off and on, on the solved web of the full chain.  Every node except the common
+    mode keeps its value to the last bit.  With its edges off the common mode falls to its base, 0.
     No web node reads it back."""
     from interference import root as r
 
@@ -80,14 +76,12 @@ def test_the_node_moves_no_other_node(res):
 
 
 def test_the_alternatives_and_what_the_measurement_resolves():
-    """Against the recommended value the count gives -2.43.  A vertex
-    weight w applied to the depth one whole gives -1.92 for the rule's
-    1, -0.36 for the knot's traversal 27, -1.86 for the orientation
-    count 2, -3.60 for the amplitude's sign -27 and -1.98 for no edge.
-    Read as a conservation rule ("the common mode gains what closures
-    lose"), the depth two factor (1 - alpha/2pi) would put G at +49.7.
-    The recommended G needs a second order slope of 33.0 +- 16.7, and
-    the count's -7.50 lies 2.43 of that width below it."""
+    """Against the recommended value the count gives -2.43.  A vertex weight w applied to the depth one
+    whole gives -1.92 for the rule's 1, -0.36 for the knot's traversal 27, -1.86 for the orientation
+    count 2, -3.60 for the amplitude's sign -27 and -1.98 for no edge. Read as a conservation rule
+    ("the common mode gains what closures lose"), the depth two factor (1 - alpha/2pi) would put G
+    at +49.7. The recommended G needs a second order slope of 33.0 +- 16.7, and the count's -7.50
+    lies 2.43 of that width below it."""
     from interference import root as r
 
     L = r.WEB.state["eq_loop"]

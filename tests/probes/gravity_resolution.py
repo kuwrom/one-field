@@ -1,44 +1,43 @@
 """How sharp gravity is, channel by channel, and where its error comes from.
 
-Gravity has two readings in the engine.  The anchor obtains the
-boundary M_b from the electron through the lepton transmutation and its
-echo ladder (root.py).  The full Planck identification then reads M_b
-as sqrt(hbar c/G).  The ledger reads the stiffness Sigma of the one
-list (boundary.py, gravity.py).  This probe states the resolution of
-each, attributes the anchor's residual, and checks which readings are
-true readings and which are identities.
+Gravity has two readings in the engine.  The anchor obtains the boundary M_b from the electron
+through the lepton transmutation and its echo ladder (root.py).  The full Planck identification then
+reads M_b as sqrt(hbar c/G).  The ledger reads the stiffness Sigma of the one list (boundary.py, gravity.py).
+This probe states the resolution of each, attributes the anchor's residual, and checks
+which readings are true readings and which are identities.
 
-R1 (the ladder).  M_Pl against CODATA at web depth 1, 2 and 4:
-   -1140, +21.5, +22.2 ppm.  Each layer is suppressed by a further
-   power of alpha/2 pi.
+R1 (the ladder).  M_Pl against CODATA on the base alone, with the
+   echo at web depth 2 and with the response at web depth 4: -1140, +21.5, +22.2 ppm.  The base is
+   the searchlight's depth three reading, and no lepton reading sits below it.  Each layer is
+   suppressed by a further power of alpha/2 pi.
 R2 (attribution).  The anchor's inputs are m_e and alpha (measured)
-   and S_lepton, C_EFF and the harmonic's Delta_e (exact).  The
-   measured inputs move M_Pl by parts in 1e10 and 1e12.  The next
-   echo of the same ladder is of order (alpha/2 pi)^3, near a part in
-   1e9.  The +22 ppm residual is therefore neither input noise nor a
-   missing echo of the ladder unless that echo's coefficient exceeds
-   1e4.  It sits at the scale of G's own measurement, two standard
-   deviations (CODATA 22 ppm on G, 11 ppm on M_Pl), or it comes from
-   an identification. The probe does not decide which.  Written as an
-   action shift it is delta S = 2.2e-5.
+   and S_lepton, C_EFF and the harmonic's Delta_e (exact).  The measured inputs move M_Pl by parts
+   in 1e10 and 1e12.  The next echo of the same ladder is of order (alpha/2 pi)^3, near a part in 1e9.
+   The +22 ppm residual is therefore neither input noise nor a missing echo of the ladder
+   unless that echo's coefficient exceeds 1e4.  It sits at the scale of G's own measurement, two
+   standard deviations (CODATA 22 ppm on G, 11 ppm on M_Pl), or it comes from an identification. The
+   probe does not decide which.  Written as an action shift it is delta S = 2.2e-5.
 R3 (readings and identities).  A reading moves when an independent
-   input moves.  The anchor moves with m_e one for one.  The ledger's
-   G at the anchored regulator t0 = Sigma/(2 pi) M_b^-2 does not move
-   when Sigma does: an identity.  The ledger's G at a regulator placed
-   independently moves as 1/Sigma: a reading, but only of the ledger's
-   coarse estimate (a fixed sign and a range of about two decades).
+   input moves.  The anchor moves with m_e one for one.  The ledger's G at the anchored regulator t0
+   = Sigma/(2 pi) M_b^-2 does not move when Sigma does: an identity.  The ledger's G at a regulator
+   placed independently moves as 1/Sigma: a reading, but only of the ledger's coarse estimate (a
+   fixed sign and a range of about two decades).
 R4 (the coarse estimate).  The ledger's own resolution: Sigma over the
-   vector contacts and the composite metric's own loop, and G over the
-   Planckian band of regulator placements.  The sign is fixed in every
-   cell. The magnitude spans about two decades.
+   vector contacts and the composite metric's own loop, and G over the Planckian band of regulator placements.
+   The sign is fixed in every cell. The magnitude spans about two decades.
 R5 (where the frame is read).  The stiffness nodes of the web carry
-   vent edges and one boundary reading (xi on the bridge row), all at
-   web depth one.  The bridge carries the EM loop and receives no echo
-   of it.  The common mode's own node reads at depth four.  It has two
-   edges, the relative powers of the lepton circulant on its depth four
-   rates, and their parent is the closed e<->q carrier (root.py, THE
-   COMMON MODE).  The anchor node M_Pl_MeV sits at web depth four, read
-   through the lepton loop.
+   vent edges and one boundary reading (xi on the bridge row), all at web depth one.  The bridge
+   carries the EM loop and receives no echo of it.  The common mode's own node reads at depth four.
+   It has two edges, the relative powers of the lepton circulant on its depth four rates, and their
+   parent is the closed e<->q carrier (root.py, THE COMMON MODE).  The anchor node M_Pl_MeV sits at
+   web depth four, read through the lepton loop.
+
+RESULT. Computed: the anchor puts M_Pl at -1139.9, +21.5 and +22.2 ppm from CODATA on the base alone
+and through web depth 2 and 4, and the +22.2 ppm residual is 2.02 sigma of M_Pl's 11 ppm uncertainty
+(half of G's 22 ppm), far above the
+moves of the measured inputs and the next echo of the ladder. The anchor moves one for one with m_e,
+a reading, while the ledger's G at the anchored regulator is an identity. At a placed regulator the
+ledger gives an attractive sign in every cell over a G range of about two decades.
 
 Usage: python3 tests/probes/gravity_resolution.py     (about 20 s, runs the chain)
 """
@@ -61,13 +60,13 @@ REL_M_E = 3.1e-10                       # CODATA relative uncertainty on m_e
 INV_ALPHA_CS, INV_ALPHA_RB = 137.035999046, 137.035999206
 ONE = B.rows(r.d10, r.d11, r.n7, r.n26)       # the one list: the bridge as amount (boundary.py)
 CONTACT_SIGMA = tuple(B.sigma(ONE, 0.0, c, float(r.xi_bridge)) for c in B.CONTACTS)   # contacts +1/0/-1
-assert all(abs(s - v) < 1e-9 for s, v in zip(CONTACT_SIGMA, (155 / 6, 263 / 6, 371 / 6)))
+assert all(abs(s - v) < 1e-9 for s, v in zip(CONTACT_SIGMA, (157 / 6, 265 / 6, 373 / 6)))
 METRIC_LOOP = (0.0, -8.0 / 3.0, -23.0 / 3.0)  # none, on shell, de Donder off shell
 BAND = (0.6, 15.0)                            # gate M: Planckian t0 M_b^2
 
 
 def m_pl(m_e=None, inv_alpha=None, S=None, depth=4):
-    """The anchor inversion, in GeV, through web depth 1, 2 or 4."""
+    """The anchor inversion, in GeV: the base alone (depth=1), or through web depth 2 or 4."""
     m_e = r.M_E_ANCHOR_MEV if m_e is None else m_e
     a = 1.0 / (r.inv_alpha_phys if inv_alpha is None else inv_alpha)
     e = a / (2 * math.pi)
@@ -93,7 +92,7 @@ def attribution():
     e = 1.0 / (2 * math.pi * r.inv_alpha_phys)
     from_m_e = REL_M_E                                   # M is linear in m_e
     from_alpha = abs(m_pl(inv_alpha=INV_ALPHA_RB) / m_pl(inv_alpha=INV_ALPHA_CS) - 1.0)
-    next_echo = e**3                                     # order of a depth-5 term
+    next_echo = e**3                                     # order of a depth 5 term
     step_4 = abs(m_pl(depth=4) / m_pl(depth=2) - 1.0)
     resid = M0 / CODATA_M - 1.0
     dS = math.log(M0 / CODATA_M)                         # M ~ e^S, so delta S = ln ratio
@@ -131,9 +130,9 @@ def _chain():
     with contextlib.redirect_stdout(io.StringIO()):
         R = r.derive()
         m = masses.derive(R)
-        mx = mixing.derive(R, m)
+        mixing.derive(R, m)
         c = couplings.derive(R, m)
-        gravity.derive(R, m, mx, c)
+        gravity.derive(R, m, c)
 
 
 GRAVITY_NODES = ("a1_bridge", "Sigma_vent(UV)", "Sigma_vent(broken)", "G_ratio")
@@ -159,7 +158,7 @@ def run(report=print, build=True):
     lad = ladder()
     out["ladder_ppm"] = lad
     assert abs(lad[1] + 1139.9) < 0.5 and abs(lad[2] - 21.5) < 0.1 and abs(lad[4] - 22.2) < 0.1
-    report(f"R1 ladder: M_Pl against CODATA at web depth 1, 2, 4: "
+    report(f"R1 ladder: M_Pl against CODATA on the base alone and through web depth 2 and 4: "
            f"{lad[1]:+.1f}, {lad[2]:+.1f}, {lad[4]:+.1f} ppm.")
 
     at = attribution()
@@ -168,7 +167,7 @@ def run(report=print, build=True):
     assert at["next_echo"] < 2e-9 and at["residual_over_next_echo"] > 1e4
     assert 1.5 < at["residual_over_sigma"] < 2.5
     report(f"R2 attribution: m_e moves M_Pl by {at['from_m_e']:.1e}, the Cs/Rb alpha split by "
-           f"{at['from_alpha']:.1e}. The depth-4 step was {at['step_4']:.1e} and a depth-5 term is "
+           f"{at['from_alpha']:.1e}. The depth 4 step was {at['step_4']:.1e} and a depth 5 term is "
            f"of order {at['next_echo']:.1e}.  The residual {1e6 * at['residual']:+.1f} ppm is "
            f"{at['residual_over_next_echo']:.1e} next echoes and "
            f"{at['residual_over_sigma']:.2f} sigma of G's measurement. As an action shift "

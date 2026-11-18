@@ -1,93 +1,70 @@
 """The scope of the vacuum term derivation, reduced to the lane's premises.
 
-lambda_lane.py derives the traceless form within local actions,
-algebraic in U, first order in the fields, with the gauge field
-Pontryagin case closed by theta bar = 0.  This probe removes those
+lambda_lane.py derives the traceless form within local actions, algebraic in U, first order in the fields,
+with the gauge field Pontryagin case closed by theta bar = 0.  This probe removes those
 conditions one by one.
 
 S1 (the axiom on the effective action). The empty field's energy,
-   classical or induced by the fluctuations, weighs no history.  The
-   induced vacuum term enters with the same density as the classical
-   constant (composite_pole.py K1). So the classification below applies
-   to the effective action, at every loop order.
+   classical or induced by the fluctuations, weighs no history.  The induced vacuum term enters with
+   the same density as the classical constant (composite_pole.py K1). So the classification below
+   applies to the effective action, at every loop order.
 
 S2 (every local order at once). A density whose integral is the same
-   for every history with fixed boundary data has identically vanishing
-   Euler-Lagrange expressions: it is a null Lagrangian.  If the space of
-   field values is star shaped about the zero field, every null
-   Lagrangian of finite order is
+   for every history with fixed boundary data has identically vanishing Euler-Lagrange expressions:
+   it is a null Lagrangian.  If the space of field values is star shaped about the zero field, every
+   null Lagrangian of finite order is
        mu[phi] = Div K(mu)[phi] + mu[0](x).
-   This is a total divergence of a current built from the fields, plus
-   a functionally constant term equal to its value at the zero field (arXiv:
-   2406.17048 Corollary D.1, Eq. D.15; Olver, Applications of Lie
-   Groups to Differential Equations, Thm 4.7).  Globally the leftover
-   classes are the de Rham cohomology of the field space (Anderson, The
-   Variational Bicomplex). The carrier's C^3 over R^4 is contractible,
-   so there are none.  Checked: the carrier's Phi = dJ ^ dJ is
-   Div(eps J dJ) with Phi[0] = 0, by finite differences on a smooth
-   configuration.
+   This is a total divergence of a current built from the fields, plus a functionally constant term
+   equal to its value at the zero field (arXiv: 2406.17048 Corollary D.1, Eq. D.15; Olver,
+   Applications of Lie Groups to Differential Equations, Thm 4.7).  Globally the leftover classes
+   are the de Rham cohomology of the field space (Anderson, The Variational Bicomplex). The
+   carrier's C^3 over R^4 is contractible, so there are none.  Checked: the carrier's Phi = dJ ^ dJ
+   is Div(eps J dJ) with Phi[0] = 0, by finite differences on a smooth configuration.
 
 S3 (translation invariance removes the divergence). In any
-   translation invariant state <Div K> = Div <K> = 0 for every local
-   current built from the carrier, at every order and beyond
-   perturbation theory.  So the vacuum value of the density is mu[0],
-   its value on the empty field. That is a field independent density,
-   the one in the traceless form.  A nonzero divergence needs a field
-   profile (a ruler). The empty field vacuum does not carry one
-   (gate C), and a ruler would give the graviton a mass (Carone
-   arXiv:1911.13166 Sec. III).  On a periodic lattice the average of a
-   discrete divergence vanishes by telescoping. That check is an
-   identity. Its content is the premise that the vacuum is translation
-   invariant.  A ruler profile gives a nonzero average.
+   translation invariant state <Div K> = Div <K> = 0 for every local current built from the carrier,
+   at every order and beyond perturbation theory.  So the vacuum value of the density is mu[0], its
+   value on the empty field. That is a field independent density, the one in the traceless form.  A
+   nonzero divergence needs a field profile (a ruler). The empty field vacuum does not carry one
+   (gate C), and a ruler would give the graviton a mass (Carone arXiv:1911.13166 Sec. III).  On a
+   periodic lattice the average of a discrete divergence vanishes by telescoping. That check is an identity.
+   Its content is the premise that the vacuum is translation invariant.  A ruler profile
+   gives a nonzero average.
 
 S4 (the gauge field case). The Pontryagin density P = tr F F~ is the
-   divergence of the Chern-Simons current, which is not gauge
-   invariant. The space of connections modulo gauge is not star shaped,
-   theta vacua give <P> != 0, and S3 does not apply.  The volume element
-   is the determinant of the metric, and the metric is the common mode
-   of the one field. A gauge field is a named row, and in this lane
-   gravity couples to no named field.  That premise excludes the case.
-   theta bar = 0 (interference/couplings.py) excludes it independently.
-   Stated.
+   divergence of the Chern-Simons current, which is not gauge invariant. The space of connections
+   modulo gauge is not star shaped, theta vacua give <P> != 0, and S3 does not apply.  The volume
+   element is the determinant of the metric, and the metric is the common mode of the one field. A
+   gauge field is a named row, and in this lane gravity couples to no named field.  That premise
+   excludes the case. theta bar = 0 (interference/couplings.py) excludes it independently. Stated.
 
 S5 (nonlocal densities). The nonlocal densities that make the
-   constant's term history independent are global normalizations, such
-   as sqrt g / int sqrt g, the shape of vacuum energy sequestering
-   (arXiv:1309.6562).  They cancel the classical constant but not the
-   induced vacuum term, unless the matter scale varies over histories.
-   The anchor fixes m_e / M_b locally (candidates L-sequester, FAIL).
-   Every other nonlocal density is excluded by the axiom itself:
-   "the locality is an axiom of self-presence: a nonlocal self-term
-   would be interference with a presence elsewhere, i.e. with a second
-   thing, which is coupling, not self-interference"
-   (interference/__init__.py).  In a one-field world every term is a
-   self-term, so none is nonlocal.  Bell violations do not count
-   against this. The framework is local and nonrealist: it rejects the
-   absolute outcome and keeps local dynamics (tests/probes/bell.py).
-   The conjugate of Lambda, the total 4-volume, is a global property of
-   the state. It is a record level quantity like a total charge, not a
-   nonlocal term of the action.  Stated.
+   constant's term history independent are global normalizations, such as sqrt g / int sqrt g, the
+   shape of vacuum energy sequestering (arXiv:1309.6562).  They cancel the classical constant but
+   not the induced vacuum term, unless the matter scale varies over histories. The anchor fixes m_e
+   / M_b locally, so sequestering is excluded. Every other nonlocal density is excluded by the axiom itself:
+   "the locality is an axiom of self-presence: a nonlocal self-term would be interference
+   with a presence elsewhere, i.e. with a second thing, which is coupling, not self-interference" (interference/__init__.py).
+   In a one-field world every term is a self-term, so none is nonlocal.
+   Bell violations do not count against this. The framework is local and nonrealist: it rejects the
+   absolute outcome and keeps local dynamics (tests/probes/bell.py). The conjugate of Lambda, the
+   total 4-volume, is a global property of the state. It is a record level quantity like a total charge,
+   not a nonlocal term of the action.  Stated.
 
 S6 (an independent 3-form). Henneaux and Teitelboim (Phys. Lett. B
-   222 (1989) 195) replace the fixed density by dC, C a 3-form gauge
-   field with no local degrees of freedom and one global mode whose
-   conjugate is Lambda. DC is gauge invariant, so S4's Chern-Simons
-   mechanism does not reach it, and it restores full diffeomorphisms.
-   But it is a second field coupled to the volume. That is interference
-   of the carrier with something other than itself, which self-presence
-   excludes ("a second thing, which is coupling, not
-   self-interference", interference/__init__.py).  In a one-field
-   world the null Lagrangians of S2 are built from the carrier alone,
-   and the fixed density is what remains.  Classically the two have
-   the same content. The one-field premise itself decides between
-   them.  Stated.
+   222 (1989) 195) replace the fixed density by dC, C a 3-form gauge field with no local degrees of
+   freedom and one global mode whose conjugate is Lambda. DC is gauge invariant, so S4's
+   Chern-Simons mechanism does not reach it, and it restores full diffeomorphisms. But it is a
+   second field coupled to the volume. That is interference of the carrier with something other than itself,
+   which self-presence excludes ("a second thing, which is coupling, not
+   self-interference", interference/__init__.py).  In a one-field world the null Lagrangians of S2
+   are built from the carrier alone, and the fixed density is what remains.  Classically the two
+   have the same content. The one-field premise itself decides between them.  Stated.
 
-RESULT. The scope of the derivation reduces to premises the lane
-already holds and to the axiom it starts from: the empty field vacuum
-(translation invariance), the anchor, gravity coupling to the unnamed
-common mode, and self-presence, which supplies both the no weight
-condition and locality.  The fixed density of the traceless form is
-the value of the density on the empty field.
+RESULT. The scope of the derivation reduces to premises the lane already holds and to the axiom it
+starts from: the empty field vacuum (translation invariance), the anchor, gravity coupling to the
+unnamed common mode, and self-presence, which supplies both the no weight condition and locality.
+The fixed density of the traceless form is the value of the density on the empty field.
 
 Usage: python3 tests/probes/lambda_scope.py     (a few seconds)
 """

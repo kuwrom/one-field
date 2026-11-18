@@ -1,104 +1,76 @@
 """
 carrier_ledger.py: every node of the web against the closed carrier.
 
-THE PICTURE.  There is one field.  Couplings emerge and structures
-close.  The background is not a separate object.  It is the field's
-common mode, the component that carries no label.  Once every
-interference is accounted for, the closed objects appear in the common
-mode as a bias, and that bias, measured, is gravity.  The searchlight
-resolves the closed loop at depth three, and the web has one node
-there, the e<->q carrier L = (alpha/2pi)^2.  Every number compared with
-a measurement is the web's reading at depth four.  So the account of a
-node is its account with that carrier.
+THE PICTURE.  There is one field.  Couplings emerge and structures close.  The background is not a
+separate object.  It is the field's common mode, the component that carries no label.  Once every
+interference is accounted for, the closed objects appear in the common mode as a bias, and that bias, measured,
+is gravity.  The searchlight resolves the closed loop at depth three, and the web
+has one node there, the e<->q carrier L = (alpha/2pi)^2.  Every number compared with a measurement
+is the web's reading at depth four.  So the account of a node is its account with that carrier.
 
-THE QUESTION.  For each node of the solved web: does it read the
-carrier?  With what weight and sign?  Where does the weight come from,
-and what range of weight does the measurement of that node allow?  The
-common mode carries no weight, so for it the question is how its count
-responds to the carrier.  For a node that reads no carrier: does it
-follow a reader, do the data exclude a weight, or can no measurement
-resolve one?
+THE QUESTION.  For each node of the solved web: does it read the carrier?  With what weight and sign?
+Where does the weight come from, and what range of weight does the measurement of that node allow?
+The common mode carries no weight, so for it the question is how its count responds to the carrier.
+For a node that reads no carrier: does it follow a reader, do the data exclude a weight,
+or can no measurement resolve one?
 
-GENERATED from root.WEB after the full chain.  The readers are the
-nodes with terms whose parent is eq_loop.  The response of every node
-is measured by scaling the carrier, solving the web again and then
-restoring it.
+GENERATED from root.WEB after the full chain.  The readers are the nodes with terms whose parent is eq_loop.
+The response of every node is measured by scaling the carrier, solving the web again and
+then restoring it.
 
 STATEMENTS (each frozen by tests/audit/test_carrier_ledger.py).
 
-  C1 (the readers).  Six nodes read the carrier: the coupling 1/alpha
-     with weight 2, the quark action with 16, the three lepton rates
-     with (27/2) Delta_k, and the common mode through the closure.  The
-     common mode's count moves by -7.50 L through the three lepton
-     terms (tests/probes/common_mode_count.py C3).  The ruler reads it
-     through the electron's term.
-  C2 (who follows).  Of the 27 other nodes, six read the carrier and
-     ten follow a reader through the web's own reads.  The followers are
-     sin2W and the lepton factor through the coupling, the ruler through
-     the electron, the six quarks through their leptons and each other,
-     and v_EW through the action and the ruler.  Eleven read none.  When
-     the carrier is scaled, every reader and follower moves except the
-     anchor m_e and the two quarks that read it by ratio.
-  C3 (the signs, clause by clause).  The vertex composition rule
-     gives each weighted reader its sign along with its weight.  The
-     terms of the coupling, the action and the rates are negative on
-     their ledgers.  1/alpha falls, so alpha rises.  S_quark falls.  The
-     three lepton rates fall (m_e's own term, m_mu, m_tau).  The common
-     mode's slope comes from the closure.  The carrier lowers the tau
-     rate most, so the ratio of the harmonic power to the q = 0 power
-     falls, and the count falls with it.
-  C4 (the weight is the node's own for the leptons; the common mode
-     carries none).  A lepton, a knot, reads the whole traversal
-     dim J3(O) = d11^3 = 27 with the one channel's share C_EFF = 1/2,
-     times its gap.  The common mode's two edges are the powers of the
-     relative channels on the depth four rates.  On the searchlight's
-     circulant they are 1/2 and 1/2, summing to 1.  The carrier reaches
-     them only through the lepton terms.  The common mode has no
-     response of its own, so no vertex weight is its reading
-     (tests/probes/common_mode_count.py C2).  The coupling's 2 and the
-     action's 16 follow their own clauses of the rule: the orientation
-     count, and the charge trace times the Casimir.
-  C5 (what the data allow).  The measurement that reads each weight
-     allows 2.0000 +- 0.0001 (Cs recoil; 1.9993 by Rb recoil and
-     1.9995 by the electron moment), 16.0 +- 0.2 (G_F), 13.50 +- 0.03
-     (m_mu/m_e), and 33 +- 17 for the common mode's slope (G).  Under
-     the recommended value, the count's -7.50 sits 2.43 standard
-     deviations below that.  This distance is set by the rule that
-     combines the measurements (tests/probes/common_mode_count.py C6).
-  C6 (the nodes that read none).  A unit weight on the lepton action
-     moves 1/alpha by over a thousand standard deviations through the
-     lever arm.  The data exclude it, and the action's reading sits on
-     S_quark.  A unit weight on sin2W or on the dark ratio is below a
-     tenth of a standard deviation of the measurement that reads it.
-     The quark references are a thousand times coarser than L.  So no
-     measurement resolves a weight there.  The venting ledger is a
-     count of rows.
-  C7 (the readings that are not web nodes).  The mixing matrices are
-     read from finite maps, not ledgers.  Every depth-4 term is either
-     sector blind or diagonal in its sector's mass basis.  Neither kind
-     moves an eigenvector, so V = U_u^dag U_d is the same at depth four,
-     to 1e-12.  The one live path is the lepton masses inside the PMNS
-     map, which moves each PMNS pull by less than 1e-3
+  C1 (the readers).  Six nodes read the carrier: the coupling 1/alpha with weight 2, the quark
+     action with 16, the three lepton rates with (27/2) Delta_k, and the common mode through the closure.
+     The common mode's count moves by -7.50 L through the three lepton terms
+     (tests/probes/common_mode_count.py C3).  The ruler reads it through the electron's term.
+  C2 (who follows).  Of the 27 other nodes, six read the carrier and ten follow a reader through the
+     web's own reads.  The followers are sin2W and the lepton factor through the coupling, the ruler
+     through the electron, the six quarks through their leptons and each other, and v_EW through the
+     action and the ruler.  Eleven read none.  When the carrier is scaled, every reader and follower
+     moves except the anchor m_e and the two quarks that read it by ratio.
+  C3 (the signs, clause by clause).  The vertex composition rule gives each weighted reader its sign
+     along with its weight.  The terms of the coupling, the action and the rates are negative on
+     their ledgers.  1/alpha falls, so alpha rises.  S_quark falls.  The three lepton rates fall
+     (m_e's own term, m_mu, m_tau).  The common mode's slope comes from the closure.  The carrier
+     lowers the tau rate most, so the ratio of the harmonic power to the q = 0 power falls, and the
+     count falls with it.
+  C4 (the weight is the node's own for the leptons; the common mode carries none).  A lepton, a knot,
+     reads the whole traversal dim J3(O) = d11^3 = 27 with the one channel's share C_EFF = 1/2,
+     times its gap.  The common mode's two edges are the powers of the relative channels on the
+     depth four rates.  On the searchlight's circulant they are 1/2 and 1/2, summing to 1.  The
+     carrier reaches them only through the lepton terms.  The common mode has no response of its own,
+     so no vertex weight is its reading (tests/probes/common_mode_count.py C2).  The coupling's
+     2 and the action's 16 follow their own clauses of the rule: the orientation count, and the
+     charge trace times the Casimir.
+  C5 (what the data allow).  The measurement that reads each weight allows 2.0000 +- 0.0001 (Cs recoil;
+     1.9993 by Rb recoil and 1.9995 by the electron moment), 16.0 +- 0.2 (G_F), 13.50 +-
+     0.03 (m_mu/m_e), and 33 +- 17 for the common mode's slope (G).  Under the recommended value,
+     the count's -7.50 sits 2.43 standard deviations below that.  This distance is set by the rule
+     that combines the measurements (tests/probes/common_mode_count.py C6).
+  C6 (the nodes that read none).  A unit weight on the lepton action moves 1/alpha by over a
+     thousand standard deviations through the lever arm.  The data exclude it, and the action's
+     reading sits on S_quark.  A unit weight on sin2W or on the dark ratio is below a tenth of a
+     standard deviation of the measurement that reads it. The quark references are a thousand times
+     coarser than L.  So no measurement resolves a weight there.  The venting ledger is a count of rows.
+  C7 (the readings that are not web nodes).  The mixing matrices are read from finite maps, not ledgers.
+     Every depth 4 term is either sector blind or diagonal in its sector's mass basis.
+     Neither kind moves an eigenvector, so V = U_u^dag U_d is the same at depth four, to 1e-12.  The
+     one live path is the lepton masses inside the PMNS map, which moves each PMNS pull by less than 1e-3
      (tests/probes/mixing_depth4.py B2, B3, frozen in
-     tests/mixing/test_mixing_probes.py).  eta_B reads J_lep from that
-     map and the G2 face action, and the data keep the action off the
-     carrier (C6).  The dark ratio is a ratio of the two shares of the
-     bridge response.  It has no depth one edge, so the rule gives it
-     weight zero.  Each of these is therefore compared at its depth
-     four reading.
-  C8 (each reader's sign, by its own data).  The opposite sign on
-     1/alpha's term misses the Cs recoil value by 3.3e4 standard
-     deviations.  On the quark action it misses G_F by 168, and on the
-     leptons it misses m_mu/m_e by about 900.  Each tests its own clause
-     of the rule (C3).  None is a test of the common mode, whose slope
-     comes from the closure.
+     tests/mixing/test_mixing_probes.py).  The dark ratio is a ratio of the two shares of the bridge response.
+     It has no depth one edge, so the rule gives it weight zero.  Each of these is
+     therefore compared at its depth four reading.
+  C8 (each reader's sign, by its own data).  The opposite sign on 1/alpha's term misses the Cs
+     recoil value by 3.3e4 standard deviations.  On the quark action it misses G_F by 168, and on
+     the leptons it misses m_mu/m_e by about 900.  Each tests its own clause of the rule (C3).  None
+     is a test of the common mode, whose slope comes from the closure.
 
-RESULT.  Six nodes read the carrier and ten follow it.  Five readers
-carry the weight and sign of their own clause of the vertex
-composition rule, and their own data hold their three weights to a
-percent or better.  The common mode carries no weight.  It is a count
-of the lepton closure.  The carrier moves it by -7.50 L through the
-three lepton terms, fixed with no measured G.
+RESULT.  Six nodes read the carrier and ten follow it.  Five readers carry the weight and sign of
+their own clause of the vertex
+composition rule, and their own data hold their three weights to a percent or better.  The common
+mode carries no weight.  It is a count of the lepton closure.  The carrier moves it by -7.50 L
+through the three lepton terms, fixed with no measured G.
 
 Usage: python3 tests/audit/carrier_ledger.py     (about 20 s, runs the chain)
 """
@@ -129,17 +101,18 @@ def chain():
     with contextlib.redirect_stdout(io.StringIO()):
         R = root.derive()
         m = masses.derive(R)
-        mx = mixing.derive(R, m)
-        gravity_out = gravity.derive(R, m, mx, couplings.derive(R, m))
+        mixing.derive(R, m)
+        gravity_out = gravity.derive(R, m, couplings.derive(R, m))
         dark_sector.derive(R, gravity_out)
     return root.WEB
 
 
 def readers(web):
-    """node -> slope, per unit carrier, of the node's terms whose parent is the carrier, with the ledger's sign.
+    """node -> slope, per unit carrier, of the node's terms whose parent is the carrier, with the
+    ledger's sign.
 
-    For a weighted reader the slope is its weight. For the common mode, whose edges are a count of the
-    depth four lepton rates, it is the count's slope through the closure."""
+    For a weighted reader the slope is its weight. For the common mode, whose edges are a count of
+    the depth four lepton rates, it is the count's slope through the closure."""
     L, off = web.state[CARRIER], dict(web.state, **{CARRIER: 0.0})
     out = {}
     for n, led in web.items():

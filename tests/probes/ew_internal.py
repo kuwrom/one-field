@@ -1,28 +1,30 @@
 """
-ew_internal.py: how much of the two declared EW imports can the
+How much of the two declared EW imports can the
 framework compute from its own state?
 
-The two imports (world/refdata): dr_hat_W = 0.06937, rho_hat = 1.01016
-(PDG 2024 Eq. 10.26).  The import audit taxonomy classifies import
-content as [1] data driven measurement, [2] parameter dependence
-(recalculable from framework values), [3] pure loop mathematics.
-This probe computes the class-[2] content internally and states
-exactly what remains in classes [1] and [3].
+The two imports (world/refdata): dr_hat_W = 0.06937, rho_hat = 1.01016 (PDG 2024 Eq. 10.26).  The
+import audit taxonomy classifies import content as [1] data driven measurement, [2] parameter
+dependence (recalculable from framework values), [3] pure loop mathematics. This probe computes the
+class-[2] content internally and states exactly what remains in classes [1] and [3].
 
   rho_hat:  dominant content is the top doublet term
             delta_rho_t = 3 G_F m_t^2 / (8 sqrt(2) pi^2),
-            a function of two FRAMEWORK OUTPUTS (G_F from v_EW, m_t).
-            Remainder: bosonic/higher loops (~0.0008) = class [3].
+            a function of two FRAMEWORK OUTPUTS (G_F from v_EW, m_t). Remainder: bosonic/higher
+            loops (~0.0008) = class [3].
 
-  dr_hat_W: dominant content is Delta_r0 = 1 - alpha(0)/alpha_hat(M_Z),
-            driven by the DISPERSIVE hadronic vacuum polarization,
-            e+e- spectral DATA, class [1], same admissibility as PDG
-            masses.  The framework's internal VP (free quarks +
-            Lambda_conf cutoff) approximates it. The gap below
-            measures how close the internal computation comes.
-            Remainder: EW loop remainder (~0.0029) = class [3].
+  dr_hat_W: dominant content is Delta_r0 = 1 - alpha(0)/alpha_hat(M_Z), driven by the DISPERSIVE
+            hadronic vacuum polarization, e+e- spectral DATA, class [1], same admissibility as PDG masses.
+            The framework's internal VP (free quarks + Lambda_conf cutoff) approximates it.
+            The comparison below shows how close the internal computation comes. Remainder: EW loop
+            remainder (~0.0029) = class [3].
 
-Usage: python3 ew_internal.py
+RESULT. Computed: G_F from the framework's own v_EW matches the measured value to better than 10 ppm,
+and the top doublet term delta_rho_t = 0.00933 is computed from framework outputs. The
+remainders in rho_hat and dr_hat_W are classified as loop mathematics, class [3], and are not
+computed here. The hadronic vacuum polarization is e+e- spectral data, class [1], and the internal
+VP comes within 4.8% of the dispersive value (printed, not asserted).
+
+Usage: python3 tests/probes/ew_internal.py
 """
 
 import contextlib
@@ -46,9 +48,9 @@ def _solved_web():
         import gravity as _gravity
         R = root.derive()
         m = _masses.derive(R)
-        mx = _mixing.derive(R, m)
+        _mixing.derive(R, m)
         c = _couplings.derive(R, m)
-        _gravity.derive(R, m, mx, c)
+        _gravity.derive(R, m, c)
     return root.WEB
 
 
@@ -56,8 +58,8 @@ from root import PDG_EW, d10, d11, S_lepton  # noqa: E402
 
 
 def alpha_em_at(mu_GeV, alpha_0, lepton_MeV, quark_MeV, M_Pl_GeV):
-    """QED vacuum polarization running of alpha(0) to mu (internal VP:
-    free fermions with the Lambda_conf cutoff for light quarks)."""
+    """QED vacuum polarization running of alpha(0) to mu (internal VP: free fermions with the
+    Lambda_conf cutoff for light quarks)."""
     Lambda_conf = (1.0 / d10) * M_Pl_GeV * math.exp(-S_lepton)
     Q_u_sq, Q_d_sq, N_c = (d10 / d11) ** 2, 1.0 / d11 ** 2, d11
     m_e, m_mu, m_tau = [m / 1e3 for m in lepton_MeV]
@@ -77,8 +79,7 @@ def alpha_em_at(mu_GeV, alpha_0, lepton_MeV, quark_MeV, M_Pl_GeV):
 
 
 def ew_chain(alpha_phys, v_EW, sin2W):
-    """M_W, M_Z from the web's sin2W node.  TWO declared imports:
-    dr_hat_W, rho_hat (root.PDG_EW)."""
+    """M_W, M_Z from the web's sin2W node.  TWO declared imports: dr_hat_W, rho_hat (root.PDG_EW)."""
     A0 = math.sqrt(math.pi * alpha_phys) * v_EW
     M_W = A0 / (math.sqrt(sin2W) * math.sqrt(1.0 - PDG_EW['dr_hat_W']))
     M_Z = M_W / (math.sqrt(PDG_EW['rho_hat']) * math.sqrt(1.0 - sin2W))

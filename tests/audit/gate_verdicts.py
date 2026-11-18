@@ -1,34 +1,29 @@
 """
 gate_verdicts.py: the gravity lane's six verdicts, computed from the probes that decide them.
 
-The engine records each gate's status together with the tests that
-witness it (interference/gravity.py).  This module runs the deciding
-probes and reduces each gate to a boolean on named numbers, so each
-status is checked against a computation.
-tests/common_mode/test_gate_verdicts.py fails when the engine says PASS
-and the decider does not. It also shows each decider failing on a rival
-reading that the repository computes:
+The engine records each gate's status together with the tests that witness it
+(interference/gravity.py).  This module runs the deciding probes and reduces each gate to a boolean
+on named numbers, so each status is checked against a computation.
+tests/common_mode/test_gate_verdicts.py fails when the engine says PASS and the decider does not. It
+also shows each decider failing on a rival reading that the repository computes:
   C, U  a frame vector in the vacuum;
   S, M  the list without the amount;
   T     the amount carrying the label's coupling xi = 1/(48 pi), whose
-        kernel has a zero inside the boundary at 1.295 M_b
+        kernel has a zero inside the boundary at 1.268 M_b
         (tests/probes/horizon_amount.py q_zero_label);
   P     the amount treated as massive below the boundary. It passes S
-        and M, but its stiffness depends on that mass at order one
-        (horizon_amount.py A7).
+        and M, but its stiffness depends on that mass at order one (horizon_amount.py A7).
 The gates stated as claims about records are in
 tests/probes/gates_as_records.py.
 
   S  the one list's stiffness reaches 2 pi at every contact
-  M  its anchored regulator is Planckian, 0.6 < t0 < 15, at every contact
-  C  the saddle's symmetry leaves no vector and one rank-2 tensor, and
+  M  its anchored regulator is Planckian, 0.6 < t0 < 15, at every contact C  the saddle's symmetry
+  leaves no vector and one rank-2 tensor, and
      the scalar, vector and Weyl rows each have one symbol on its cone
-  U  a row's weight is its energy, and two lumps exchange the kernel
-     with their whole energies as weights
-  T  the kernel has the Einstein form and sign on its axis, and the
-     induced action's cubic term is Einstein's
-  P  the stress has no monopole, gamma = beta = 1, and the stiffness
-     depends on the rows' counts, not on their masses
+  U  a row's weight is its energy, and two lumps exchange the kernel with their whole energies as weights
+  T  the kernel has the Einstein form and sign on its axis, and the induced action's cubic term is Einstein's
+  P  the stress has no monopole, gamma = beta = 1, and the stiffness depends on the rows' counts,
+     not on their masses
 
 Usage: python3 tests/audit/gate_verdicts.py     (about half a minute)
 """

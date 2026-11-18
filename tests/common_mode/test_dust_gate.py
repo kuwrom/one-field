@@ -1,10 +1,9 @@
 """The dust gate at the classical level (tests/probes/dust_gate.py).
 
-What is frozen: no name free constant 3-form exists on the carrier's
-field space.  o(6) and u(3) have none.  su(3) has two, but they are
-charged under the overall phase and odd under relabelling.  A name free
-identically conserved current is a superpotential divergence.  The
-nonexact current needs a winding profile.
+What is frozen: no name free constant 3-form exists on the carrier's field space.  o(6) and u(3)
+have none.  su(3) has two, but they are charged under the overall phase and odd under relabelling.
+A name free identically conserved current is a superpotential divergence.  The nonexact current
+needs a winding profile.
 """
 
 import os

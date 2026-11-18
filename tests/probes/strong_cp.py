@@ -1,17 +1,20 @@
 """Strong CP in the full record ontology.
 
-The condensed algebra A=1+B, a character of the winding group, and the
-physical matter coupled angle bar(theta) are distinct objects.  A phase
-action T(B)=zB preserves both channels of B*B=1+B only when z=1.  The
-doubled Fibonacci phases on the transmissible summands cancel as well.
+The condensed algebra A=1+B, a character of the winding group, and the physical matter coupled angle
+bar(theta) are distinct objects.  A phase action T(B)=zB preserves both channels of B*B=1+B only
+when z=1.  The doubled Fibonacci phases on the transmissible summands cancel as well.
 
-A central character exp(i n theta) is invisible to that local algebra,
-and a common right handed quark rephasing changes arg det(M_u M_d)
-without changing masses or CKM.  The full record ontology resolves both
-freedoms by assigning the complete matter coupled winding character to
-the closed vacuum record action.  This probe computes the local result,
-checks the two independent freedoms, and compares it with the production
-derivation of bar(theta)=0.
+A central character exp(i n theta) is invisible to that local algebra, and a common right handed
+quark rephasing changes arg det(M_u M_d) without changing masses or CKM.  The full record ontology
+resolves both freedoms by assigning the complete matter coupled winding character to the closed
+vacuum record action.  This probe computes the local result, checks the two independent freedoms,
+and compares it with the production derivation of bar(theta)=0.
+
+RESULT. On the closed vacuum record algebra A=1+B only z=1 preserves B*B=1+B, but local data alone
+admit two exhibited countermodels: a central character that induces the identity on A, and a right
+handed quark rephasing that keeps masses and CKM. The constitutive rule of the full record ontology
+assigns the complete winding character to the closed vacuum record action, so bar(theta)=0, as in
+the production derivation. Strong CP closes on that rule, not on local data alone.
 
 Usage: python3 tests/probes/strong_cp.py
 """
@@ -58,9 +61,8 @@ def large_gauge_character(theta, winding):
 def central_character_countermodel(theta, winding=1):
     """A ray character invisible to the induced algebra action.
 
-    U_n=chi_theta(n) I acts on A by conjugation.  Its scalar phase
-    cancels, so the induced action has z=1 and preserves multiplication
-    for every theta.
+    U_n=chi_theta(n) I acts on A by conjugation.  Its scalar phase cancels, so the induced action
+    has z=1 and preserves multiplication for every theta.
     """
     ray_phase = large_gauge_character(theta, winding)
     algebra_z = 1.0 + 0.0j
@@ -77,8 +79,8 @@ def central_character_countermodel(theta, winding=1):
 def right_handed_mass_rephasing(alpha, generations=3):
     """Exact mass sector null direction.
 
-    Multiplying a Dirac matrix on the right by exp(i alpha) I leaves
-    M M^dagger invariant.  Its determinant is multiplied by
+    Multiplying a Dirac matrix on the right by exp(i alpha) I leaves M M^dagger invariant.  Its
+    determinant is multiplied by
     exp(i generations alpha), which is invisible to masses and CKM.
     """
     right_phase = cmath.exp(1j * alpha)
@@ -98,10 +100,9 @@ def engine_mass_matrix_countermodel(up_masses, down_masses, ckm, alpha):
 
         M_u = D_u,       M_d = V D_d V^dagger,
 
-    which has the supplied positive masses and left mixing V.  Rephase
-    M_u on the right by exp(i alpha)I.  Both left Gram operators, and
-    therefore all masses and CKM data, stay fixed, while det(M_u M_d)
-    acquires exp(3 i alpha).
+    which has the supplied positive masses and left mixing V.  Rephase M_u on the right by exp(i alpha)I.
+    Both left Gram operators, and therefore all masses and CKM data, stay fixed, while
+    det(M_u M_d) acquires exp(3 i alpha).
     """
     up = np.asarray(up_masses, dtype=float)
     down = np.asarray(down_masses, dtype=float)
@@ -258,9 +259,8 @@ def run(report=print):
         "theta_QCD_separately_defined": False,
         "mass_determinant_phase_separately_defined": False,
         "bar_theta": bar_theta,
-        "bar_theta_from_local_data_alone": None,
         "strong_cp_closed_within_ontology": True,
-        "strong_cp_unconditional_local_theorem": False,
+        "closure_rests_on_constitutive_rule": True,
     }
 
 

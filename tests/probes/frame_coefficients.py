@@ -2,72 +2,55 @@
 
 THE QUESTION. The anchor inversion reads the electron as
     m_e = M_b C_EFF e^(-S0) Delta_e^2 (1 + c2 alpha/2pi) (1 - w4 L Delta_e),
-with L = (alpha/2pi)^2 the closed carrier. Three coefficients stand in
-it, C_EFF = 1/2, c2 = -1 and w4 = 27/2. The audits list them as
-held by measurement (tests/audit/g_path_trials.py: C_EFF by G_F, c2
-by G_F, w4 by m_mu). Is each one an object the web already holds, read
-the same way the web reads every other object? And does each
-alternative fail by a computation?
+with L = (alpha/2pi)^2 the closed carrier. Three coefficients stand in it, C_EFF = 1/2, c2 = -1 and
+w4 = 27/2. The audits list them as held by measurement (tests/audit/g_path_trials.py: C_EFF by G_F,
+c2 by G_F, w4 by m_mu). Is each one an object the web already holds, read the same way the web reads
+every other object? And does each alternative fail by a computation?
 
-PREMISES. P1 the forgetting: P v P = 0 and P v^2 P = 1, the common mode
-entering at second order (interference/searchlight/protected_forgetting.py).
-P2 the boundary reading: the common mode reads each sum whole
-(tests/probes/boundary_lattice.py). P3 the single response definition,
-R(h) = h/(2 pi), with h_bridge = h_7 + h_26 = 1 (interference/wiring.py).
-P4 the vertex composition rule: "echoes compose existing vertices, they
-never invent new ones" (root.py), and the recursive Albert transport
-fixes its unit (tests/probes/wiring_theorem_probe.py PART D).
-P5 G_F and m_mu/m_e as measured, the only data read, as tests.
+PREMISES. P1 the forgetting: P v P = 0 and P v^2 P = 1, the common mode entering at second order (interference/searchlight/protected_forgetting.py).
+P2 the boundary reading: the common mode reads
+each sum whole (tests/probes/boundary_lattice.py). P3 the single response definition, R(h) = h/(2 pi),
+with h_bridge = h_7 + h_26 = 1 (interference/wiring.py). P4 the vertex composition rule:
+"echoes compose existing vertices, they never invent new ones" (root.py), and the recursive Albert
+transport fixes its unit (tests/probes/wiring_theorem_probe.py PART D). P5 G_F and m_mu/m_e as measured,
+the only data read, as tests.
 
 STATEMENTS (the numbers below check each one).
 
-  F1 (C_EFF is the closure's common mode read whole). The rates are
-     Delta_k^2 = (1 + v_k)^2, and their common mode at second order is
-     P Delta^2 P = 1 + 2 P v P + P v^2 P = 2. The frame reads that
-     sum whole: C_EFF P Delta^2 P = 1, so C_EFF = 1/(1 + P v^2 P) = 1/2.
-     This is the channel weight W(fund) = 1/d10 that root.py names.
-     It is C_EFF = 1/(3Q) with Q = 2/3. FAILS for each alternative:
-     the first order reading (P Delta P)^2 = 1 gives C_EFF = 1 and
-     v_EW/m_e off by a factor two. On the menu {4/9, 1/4, 2/9} the
-     Koide value would be 3/4, 4/3, 3/2, and Q above one admits no
-     positive circulant. Q = 3/4 is excluded by the lepton ratios,
-     not by a G-free gate. C_EFF, E[v^2], w4 and the boundary
-     reading's base are one identification, B/A: c = 2/B^2 and
+  F1 (C_EFF is the closure's common mode read whole). The rates are Delta_k^2 = (1 + v_k)^2, and
+     their common mode at second order is P Delta^2 P = 1 + 2 P v P + P v^2 P = 2. The frame reads
+     that sum whole: C_EFF P Delta^2 P = 1, so C_EFF = 1/(1 + P v^2 P) = 1/2. This is the channel
+     weight W(fund) = 1/d10 that root.py names. It is C_EFF = 1/(3Q) with Q = 2/3. FAILS for each alternative:
+     the first order reading (P Delta P)^2 = 1 gives C_EFF = 1 and v_EW/m_e off by a
+     factor two. On the menu {4/9, 1/4, 2/9} the Koide value would be 3/4, 4/3, 3/2, and Q above one
+     admits no positive circulant. Q = 3/4 is excluded by the lepton ratios, not by a G-free gate. C_EFF, E[v^2],
+     w4 and the boundary reading's base are one identification, B/A: c = 2/B^2 and
      C_EFF = 1/(1 + B^2/2).
-  F2 (c2 is the bridge vertex 1/alpha already reads). The depth one
-     edge of 1/alpha is -R(h_bridge) on its base. The lepton's
-     depth two echo is the same vertex read through the echoed
-     coupling, -alpha R(h_bridge) = -alpha/(2 pi), so
-     c2 = -2 pi R(h_bridge) = -1. FAILS for the other conformal weights
-     of the web, h_7 = 2/5, h_26 = 3/5, h11 = 1/2 and h10 = 2/9. The
-     response is defined only for a dimension one current, and the rule
-     enforces that definition (wiring.normalized_current_response). Forced in by hand, G_F
+  F2 (c2 is the bridge vertex 1/alpha already reads). The depth one edge of 1/alpha is -R(h_bridge)
+     on its base. The lepton's depth two echo is the same vertex read through the echoed coupling,
+     -alpha R(h_bridge) = -alpha/(2 pi), so
+     c2 = -2 pi R(h_bridge) = -1. FAILS for the other conformal weights of the web, h_7 = 2/5, h_26
+     = 3/5, h11 = 1/2 and h10 = 2/9. The response is defined only for a dimension one current, and
+     the rule enforces that definition (wiring.normalized_current_response). Forced in by hand, G_F
      excludes each by more than 900 standard deviations.
-  F3 (w4 is the one channel share of the Albert traversal). The
-     lepton's own share is C_EFF of F1. The recursive Albert transport
-     includes its unit, dim J3(O) = n26 + 1 = 27, so w4 = C_EFF x 27 =
-     27/2. FAILS for the traversal without its unit, 26 (w4 = 13), at
-     16 standard deviations of m_mu/m_e, and for the whole traversal,
-     27, at 440.
-  F4 (the tests). With the three coefficients as read, v_EW/m_e matches
-     G_F at +0.08 standard deviations and m_mu/m_e comes out at +0.12.
+  F3 (w4 is the one channel share of the Albert traversal). The lepton's own share is C_EFF of F1.
+     The recursive Albert transport includes its unit, dim J3(O) = n26 + 1 = 27, so w4 = C_EFF x 27
+     = 27/2. FAILS for the traversal without its unit, 26 (w4 = 13), at 16 standard deviations of m_mu/m_e,
+     and for the whole traversal, 27, at 440.
+  F4 (the tests). With the three coefficients as read, v_EW/m_e matches G_F at +0.08 standard
+     deviations and m_mu/m_e comes out at +0.12.
 
-RESULT. The three coefficients of the ruler are the closure's common
-mode read whole, the bridge vertex that 1/alpha reads, and the
-one channel share of the Albert traversal. G_F and m_mu test them, and
-each alternative fails. c2's alternatives fail by the response's
-definition and by G_F. C_EFF's fail by G_F (the first order reading)
-and the Koide bound. w4's fail by the lepton ratio. Each coefficient
-remains an identification. The frame's reading of the closure's common
-mode, C_EFF P Delta^2 P = 1, is a normalization that the data test,
-not one that a gate computes. C_EFF and w4 are B/A = sqrt(d10) read
-again through P v^2 P = 1, not a second identification. The channel
-map of B/A remains an identification (interference/__init__.py, the
-selection table).
+RESULT. The three coefficients of the ruler are the closure's common mode read whole, the bridge
+vertex that 1/alpha reads, and the one channel share of the Albert traversal. G_F and m_mu test them,
+and each alternative fails. c2's alternatives fail by the response's definition and by G_F.
+C_EFF's fail by G_F (the first order reading) and the Koide bound. w4's fail by the lepton ratio.
+Each coefficient is an identification. The frame's reading of the closure's common mode, C_EFF P
+Delta^2 P = 1, is a normalization that the data test, not one that a gate computes. C_EFF and w4 are
+B/A = sqrt(d10) read again through P v^2 P = 1, not a second identification. The channel map of B/A
+is an identification (interference/__init__.py, the selection table).
 
-Scope: the electron's ruler at the depth the engine reads it. The
-coefficients are read on the canonical integers, where 1/(1 + d10/2)
-and 1/d10 coincide.
+Scope: the electron's ruler at the depth the engine reads it. The coefficients are read on the
+canonical integers, where 1/(1 + d10/2) and 1/d10 coincide.
 
 Usage: python3 tests/probes/frame_coefficients.py
 """

@@ -1,73 +1,57 @@
-"""The internal modes of the 1D clock lump, and why the lock stalls.
+"""The internal modes of the 1D clock lump, and its approach to the clock.
 
-lump_formation.py finds that a lump formed from a random cloud turns
-toward the clock but does not reach it within the simulated time (F3).
-This probe computes the lump's internal modes and measures what each
-one does with energy put into it.
+lump_formation.py finds that a lump formed from a random cloud turns toward the clock but does not
+reach it within the simulated time (F3). This probe computes the lump's internal modes and measures
+what each one does with energy put into it.
 
-PREMISES. The nonrelativistic carrier on the self-bound sign,
-g0 = -1, g1 = 1/sqrt 2, kappa = 1 (lump_formation.py), one space
-dimension, the same box, absorbing layer and integrator. The lump is
-the closed form clock lump at N = 2.14, the charge left by the
-formation runs (mu = -0.2536).
+PREMISES. The nonrelativistic carrier on the self-bound sign, g0 = -1, g1 = 1/sqrt 2, kappa = 1 (lump_formation.py),
+one space dimension, the same box, absorbing layer and integrator. The lump is
+the closed form clock lump at N = 2.14, the charge left by the formation runs (mu = -0.2536).
 
 STATEMENTS (the numbers below check each one).
 
-  I1 (not near integrability). In one dimension the three component
-     cubic equation with the common term alone is the integrable
-     Manakov system. On the lump the g1 exchange and the sextic carry
-     0.57 of the interaction energy of the common term (0.66 at
-     N = 3). So the dynamics is far from that point, and integrability
-     is not what holds the excess.
-  I2 (spectrum). The linearization J H / 2 about the lump, written
-     spectrally on 400 and 600 points, has no growing mode, only zero
-     modes in the clock plane, and three relative internal modes below
+  I1 (not near integrability). In one dimension the three component cubic equation with the common
+     term alone is the integrable Manakov system. On the lump the g1 exchange and the sextic carry
+     0.57 of the interaction energy of the common term (0.66 at N = 3). So the dynamics is far from
+     that point, and integrability is not what holds the excess.
+  I2 (spectrum). The linearization J H / 2 about the lump, written spectrally on 400 and 600 points,
+     has no growing mode, only zero modes in the clock plane, and three relative internal modes below
      the continuum edge |mu|: omega = 0.0393, 0.1726, 0.2376. For each,
-     the first harmonic inside the continuum is the 7th, the 2nd and
-     the 2nd.
+     the first harmonic inside the continuum is the 7th, the 2nd and the 2nd.
   I3 (radiation damping). An internal mode at amplitude z loses energy
      as d|z|^2/dt = -Gamma |z|^(2K), where K is its first harmonic in
      the continuum. So |z| ~ t^(-1/(2(K-1))) (Cuccagna and Maeda
-     arXiv:2009.00573 Lemma 2.6; in one dimension for K = 2 Buslaev
-     and Sulem, Ann. IHP AN 20 (2003) 419, Eq. 1.0.16; for vector
-     solitons Pelinovsky and Yang, Stud. Appl. Math. 105 (2000) 245).
-     Seeded small, the K = 2 mode loses a third of its lock deficit by
-     t = 4000. The K = 7 mode keeps its deficit to 1e-5. So the soft
-     relative mode does not radiate.
-  I4 (large excess). Seeded at the excess of the formation runs
-     (+0.026 over the clock lump), the soft mode is nonlinear and does
-     shed energy, down to +0.009 by t = 4000, more slowly in each
-     window. The excess drains while it is large and stalls as it
-     becomes small.
-  I5 (the fingerprint, failed as registered). The registered test was
-     a line at twice the soft frequency in the lock signal of formed
-     lumps. RECORD (t = 600 to 2400, not rerun here): seeds 1, 2 and 7
-     show lines at 0.275, 0.060 and 0.074 against twice the soft
-     frequency 0.078, 0.078, 0.053. Their mean late lock is 0.44, 0.86
-     and 0.79. Within the simulated time, formed lumps sit outside the
-     linear neighbourhood of the clock, and the linear mode picture
-     does not describe them.
+     arXiv:2009.00573 Lemma 2.6; in one dimension for K = 2 Buslaev and Sulem, Ann. IHP AN 20 (2003) 419, Eq. 1.0.16;
+     for vector solitons Pelinovsky and Yang, Stud. Appl. Math. 105 (2000) 245).
+     Seeded small, the K = 2 mode loses a third of its lock deficit by t = 4000. The K = 7 mode
+     keeps its deficit to 1e-5. So the soft relative mode does not radiate.
+  I4 (large excess). Seeded at the excess of the formation runs (+0.026 over the clock lump), the
+     soft mode is nonlinear and does shed energy, down to +0.009 by t = 4000, more slowly in each window.
+     The excess drains while it is large and stalls as it becomes small.
+  I5 (the fingerprint, failed as registered). The registered test was a line at twice the soft
+     frequency in the lock signal of formed lumps. RECORD (t = 600 to 2400, lump_formation.evolve at
+     T = 2400 and the spectrum of its lock series, not asserted): seeds 1, 2 and 7 show lines at 0.275,
+     0.060 and 0.074 against twice the soft frequency 0.078, 0.078, 0.053. Their mean late
+     lock is 0.44, 0.86 and 0.79. Within the simulated time, formed lumps sit outside the linear
+     neighbourhood of the clock, and the linear mode picture does not describe them.
 
-  I6 (the count of bound modes in 3D). The radial linearization of
-     the 3D clock lump in partial waves l = 0 to 3, converged between
+  I6 (the count of bound modes in 3D). The radial linearization of the 3D clock lump in partial
+     waves l = 0 to 3, converged between
      400 and 600 points, binds relative modes below the edge |mu|. Their
-     number grows with the lump: distinct frequencies 2, 2, 3, 7
-     (states, counting 2l + 1: 2, 2, 5, 21) at mu/mu0 = 0.3, 0.5, 0.7,
-     0.85 (N = 57, 121, 460, 3155). At mu0/2 they are 0.0406 and 0.1362
-     (l = 0). At 0.7 mu0, 0.0570 and 0.1905 (l = 0) and 0.1309 (l = 1).
-     The number of bound modes is set by the lump's size, as for any
-     well. It is not three. The l = 0 pair at mu0/2 is rechecked below.
-     The full table is a RECORD.
+     number grows with the lump: distinct frequencies 2, 2, 3, 7 (states, counting 2l + 1: 2, 2, 5,
+     21) at mu/mu0 = 0.3, 0.5, 0.7, 0.85 (N = 57, 121, 460, 3155). At mu0/2 they are 0.0406 and
+     0.1362 (l = 0). At 0.7 mu0, 0.0570 and 0.1905 (l = 0) and 0.1309 (l = 1). The number of bound
+     modes is set by the lump's size, as for any well. It is not three. The l = 0 pair at mu0/2 is
+     rechecked below. The full table is bound_3d(frac, l) at frac = 0.3, 0.5, 0.7, 0.85 and l = 0 to
+     3 (not asserted beyond the l = 0 pair).
 
-RESULT. Near the clock, energy in the soft relative mode stays there,
-because its first harmonic in the continuum is the seventh. A large
-excess drains nonlinearly and slows as it shrinks. So conservative
-dynamics approaches the clock without completing the lock, in any
-dimension where the soft mode sits this deep below the continuum. In 3D
+RESULT. Near the clock, energy in the soft relative mode stays there, because its first harmonic in
+the continuum is the seventh. A large excess drains nonlinearly and slows as it shrinks. So
+conservative dynamics approaches the clock without completing the lock, in any dimension where the
+soft mode sits this deep below the continuum. In 3D
 the soft relative mode (l = 0) sits at omega/|mu| = 0.28, and its fourth
-harmonic is the first in the continuum. The 3D formation run of
-lump_formation.py (RECORD) shows no draining of the excess within its
-simulated time.
+harmonic is the first in the continuum.  A long 3D formation run, outside the suite, saw no draining
+of the isolated lump's excess on its simulated horizon.
 
 Usage: python3 tests/probes/lump_internal_modes.py     (about two minutes)
 """

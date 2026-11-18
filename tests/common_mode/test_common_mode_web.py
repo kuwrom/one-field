@@ -8,16 +8,13 @@ def _silent(*args, **kwargs):
 
 
 def test_the_kernel_returns_the_common_mode_and_an_anchor_free_coupling():
-    """The node has no base and two depth four edges, the powers of the
-    lepton circulant's relative channels.  The kernel's fixed point is
-    then 3 Q_l - 1 = 1 - 7.50 (alpha/2pi)^2, the engine's node.  The
-    exchange between two electrons is 1.75171e-45, independent of the
-    anchor and 54.6 ppm below the measured value.  One channel alone
-    gives 1/2 on the searchlight's circulant, and a base of 0.1 gives
-    1.1.  The formed lepton closure's second moment is 1 at depths one
-    and two, and 1 - 1.0e-5 at depth four, the engine's count.  The
-    probe then removes its nodes and restores the engine's common_mode,
-    and the web is unchanged."""
+    """The node has no base and two depth four edges, the powers of the lepton circulant's relative channels.
+    The kernel's fixed point is then 3 Q_l - 1 = 1 - 7.50 (alpha/2pi)^2, the engine's node.
+    The exchange between two electrons is 1.75171e-45, independent of the anchor and 54.6 ppm
+    below the measured value.  One channel alone gives 1/2 on the searchlight's circulant, and a
+    base of 0.1 gives 1.1.  The formed lepton closure's second moment is 1 at depths one and two,
+    and 1 - 1.0e-5 at depth four, the engine's count.  The probe then removes its nodes and restores
+    the engine's common_mode, and the web is unchanged."""
     from probes import common_mode_web
     from interference import root
 

@@ -1,5 +1,5 @@
-"""Freezes tests/audit/anchor_account.py: the anchor relation held as one
-object, its readers computed, and the homes of G's residual."""
+"""Freezes tests/audit/anchor_account.py: the anchor relation held as one object, its readers computed,
+and the homes of G's residual."""
 
 import math
 
@@ -17,21 +17,19 @@ def books():
 
 
 def test_anchor_account_nothing_off_the_books(books):
-    """Ten entries reproduce the engine's M_Pl, m_mu, m_tau and v_EW to
-    1e-12, and the hand written inversions agree with them."""
+    """Ten entries reproduce the engine's M_Pl, m_mu, m_tau and v_EW to 1e-12, and the hand written
+    inversions agree with them."""
     _, out = books
     assert out["entries"] == 10 and out["completeness"] < 1e-12 and out["copies"] < 1e-12
     assert out["pulls"]["G"] == pytest.approx(-2.43, abs=0.01)
 
 
 def test_anchor_account_residual_has_one_home_read_by_g_alone(books):
-    """Each entry's readers are found by perturbing it.  c moves G
-    alone.  S0 moves G and 1/alpha(0), whose base is the endpoint of the
-    lever arm that S0 measures.  Only for c does a shift that zeroes G's
-    pull leave the other observables untouched.  1/alpha(0) excludes S0
-    at twenty three thousand standard deviations.  G_F excludes C_EFF and
-    c2 at 106.  The lepton ratios exclude theta, B/A and w4 at a
-    thousand or more."""
+    """Each entry's readers are found by perturbing it.  c moves G alone.  S0 moves G and 1/alpha(0),
+    whose base is the endpoint of the lever arm that S0 measures.  Only for c does a shift that
+    zeroes G's pull leave the other observables untouched.  1/alpha(0) excludes S0 at twenty three
+    thousand standard deviations.  G_F excludes C_EFF and c2 at 106.  The lepton ratios exclude theta,
+    B/A and w4 at a thousand or more."""
     _, out = books
     assert out["readers"]["S0"] == ["G", "1/alpha"] and out["readers"]["c"] == ["G"]
     assert out["read_by_G_alone"] == ["c"] and out["homes"] == ["c"]
@@ -47,9 +45,8 @@ def test_anchor_account_residual_has_one_home_read_by_g_alone(books):
 
 
 def test_anchor_account_refuses_what_is_not_booked(books):
-    """A shift of a name that is not an entry is refused, and the
-    comparison constant's rounding is stated: 0.105 ppm, the engine's G
-    from primaries 6.6739371e-11 at -2.42."""
+    """A shift of a name that is not an entry is refused, and the comparison constant's rounding is stated:
+    0.105 ppm, the engine's G from primaries 6.6739371e-11 at -2.42."""
     module, out = books
     with pytest.raises(AssertionError):
         module.Account().observe(w_frame=1.0)

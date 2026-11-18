@@ -1,70 +1,52 @@
 """
 boundary_reading_scan.py: what a term in the boundary reading would need from G to be tested.
 
-THE QUESTION.  The anchor's G has one place where its residual can
-sit: the boundary reading c in G = 1/(c M_b^2) (anchor_account.py A4).
-G is the only observable that reads c.  The engine fixes c through the
-common mode, c = 1/(3 Q_l - 1), which is the count of the lepton
-circulant on the depth four web (root.py, THE COMMON MODE;
-tests/probes/common_mode_count.py).  Write a further term as
-G = G_engine/(1 + eps), so that eps = 0 is the engine's reading.
-Three questions follow.  Which eps does each reading of the
-measurements ask for?  How many terms of the engine's own echo grammar
-fall inside that window by construction?  How precise would G have to
-be before such a match meant anything?
+THE QUESTION.  The anchor's G has one place where its residual can sit: the boundary reading c in G
+= 1/(c M_b^2) (anchor_account.py A4). G is the only observable that reads c.  The engine fixes c
+through the common mode, c = 1/(3 Q_l - 1), which is the count of the lepton circulant on the depth
+four web (root.py, THE COMMON MODE;
+tests/probes/common_mode_count.py).  Write a further term as G = G_engine/(1 + eps), so that eps = 0
+is the engine's reading. Three questions follow.  Which eps does each reading of the
+measurements ask for?  How many terms of the engine's own echo grammar fall inside that window by construction?
+How precise would G have to be before such a match meant anything?
 
-PREMISES.  P1 the engine's G, 6.673936e-11 (root.py G_PRED).  P2
-three readings of the sixteen inputs (g_measurements.py): the
-recommended value,
-6.67430(15). An added spread, 6.67389(26). And the five most precise
-inputs alone, combined with their Birge ratio.  P3 the menu, fixed
-before any comparison: eps = +-(p/q) x^n with p, q from 1 to 32
-coprime, n = 1 or 2, and x one of the engine's three loop parameters,
-alpha/2pi, alpha_G2(M_b)/2pi = 1/(48 pi^2) and alpha_G2(mu*)/2pi =
-1/64.  Every depth-2 and depth-4 echo of the engine has this form
-(root.py, THE ECHO LAW).  Its weights are the small rationals of the
-engine's dictionary.
+PREMISES.  P1 the engine's G, 6.673936e-11 (root.py G_PRED).  P2 three readings of the sixteen
+inputs (g_measurements.py): the recommended value,
+6.67430(15). An added spread, 6.67389(26). And the five most precise inputs alone, combined with
+their Birge ratio.  P3 the menu, fixed before any comparison: eps = +-(p/q) x^n with p, q from 1 to
+32 coprime, n = 1 or 2, and x one of the engine's three loop parameters, alpha/2pi,
+alpha_G2(M_b)/2pi = 1/(48 pi^2) and alpha_G2(mu*)/2pi = 1/64.  Every depth 2 and depth 4 echo of the
+engine has this form (root.py, THE ECHO LAW).  Its weights are the small rationals of the engine's dictionary.
 
 STATEMENTS (the numbers below check each one).
 
-  B1 (the target depends on the reading).  The recommended value asks
-     for eps = -54 ppm +- 22.  The added spread asks for +7 +- 39,
-     which includes zero.  The five most precise inputs ask for
-     -56 +- 9.  So a term chosen to close G is first a choice among
-     readings of the data, and only then a statement about the
-     boundary.
-  B2 (the grammar matches everywhere).  The menu holds 7,710 distinct
-     values, 2,978 of them between 1 and 300 ppm.  Within one standard
-     deviation of the target, 121 values fall for the recommended
-     value, 39 for the five most precise inputs and 2,615 for the
-     added spread.  Windows of the same widths placed at -30 and
-     -60 ppm hold 113 to 302 and 41 to 73 values.  A match inside such
-     a window therefore measures the density of the menu, not the
-     physics.  The added spread's window contains zero, where the menu
-     is densest.
+  B1 (the target depends on the reading).  The recommended value asks for eps = -54 ppm +- 22.  The
+     added spread asks for +7 +- 39, which includes zero.  The five most precise inputs ask for -56
+     +- 9.  So a term chosen to close G is first a choice among readings of the data, and only then
+     a statement about the boundary.
+  B2 (the grammar matches everywhere).  The menu holds 7,710 distinct values, 2,978 of them between
+     1 and 300 ppm.  Within one standard deviation of the target, 121 values fall for the
+     recommended value, 39 for the five most precise inputs and 2,615 for the added spread.  Windows
+     of the same widths placed at -30 and -60 ppm hold 113 to 302 and 41 to 73 values.  A match
+     inside such a window therefore measures the density of the menu, not the physics.  The added
+     spread's window contains zero, where the menu is densest.
   B3 (what G would have to reach).  Between 30 and 60 ppm
-     neighbouring menu values lie 0.28 ppm apart at the median.  To
-     tell a term in c from its neighbours, G would have to be known to
-     about 0.14 ppm.  That is 162 times below the recommended value's
-     uncertainty and 65 times below that of the five most precise
-     inputs taken together.
-  B4 (the engine's reading).  eps = 0 is the engine's reading: the
-     count, with no weight to choose.  It asks no choice of the
-     measurements.  It sits at +0.2 standard deviations from the added
-     spread, -2.4 from the recommended value and -6.2 from the five
-     most precise inputs.  Its depth four term,
-     3 Q_l - 1 = 1 - 7.50 (alpha/2pi)^2, is -10.1 ppm, or 0.45 of the
-     recommended value's standard deviation.  The lepton closure fixes
-     this term, not the menu.  The menu's nearest value,
-     -(15/2) (alpha/2pi)^2, lies 0.003 ppm from it, which is a match of
-     the kind B2 counts.  G does not resolve it.
+     neighbouring menu values lie 0.28 ppm apart at the median.  To tell a term in c from its neighbours,
+     G would have to be known to about 0.14 ppm.  That is 162 times below the
+     recommended value's uncertainty and 65 times below that of the five most precise inputs taken together.
+  B4 (the engine's reading).  eps = 0 is the engine's reading: the count, with no weight to choose.
+     It asks no choice of the measurements.  It sits at +0.2 standard deviations from the added spread,
+     -2.4 from the recommended value and -6.2 from the five most precise inputs.  Its depth
+     four term,
+     3 Q_l - 1 = 1 - 7.50 (alpha/2pi)^2, is -10.1 ppm, or 0.45 of the recommended value's standard deviation.
+     The lepton closure fixes this term, not the menu.  The menu's nearest value,
+     -(15/2) (alpha/2pi)^2, lies 0.003 ppm from it, which is a match of the kind B2 counts.  G does
+     not resolve it.
 
-RESULT.  No term in the boundary reading can be tested by G at any
-precision G will reach soon.  The engine's own echo grammar puts a
-candidate in every window G allows, and the windows themselves move
-with the rule that combines the measurements.  The engine's reading,
-the count with no weight to choose, is the only reading that needs no
-choice.  The five most precise inputs taken alone exclude it.
+RESULT.  No term in the boundary reading can be tested by G at any precision G will reach soon.  The
+engine's own echo grammar puts a candidate in every window G allows, and the windows themselves move
+with the rule that combines the measurements.  The engine's reading, the count with no weight to choose,
+is the only reading that needs no choice.  The five most precise inputs taken alone exclude it.
 
 Usage: python3 tests/audit/boundary_reading_scan.py     (a few seconds)
 """

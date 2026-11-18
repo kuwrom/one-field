@@ -1,99 +1,86 @@
 """
-circulant_normalization.py: three circulants, one slot, and which of
+Three circulants, one slot, and which of
 them can be the mass matrix.
 
-THE SLOT.  Lepton masses come from a Z₃-equivariant insertion, which is
-a real circulant Δ = c₀I + c₁S + c₁*S†.  Its eigenvalues are
+THE SLOT.  Lepton masses come from a Z₃-equivariant insertion, which is a real circulant Δ = c₀I +
+c₁S + c₁*S†.  Its eigenvalues are
 
     Δ_k = A + |B| cos(θ + 2πk/3),   A = c₀,  |B| = 2|c₁|,  θ = arg c₁
 
-and on the positive gap branch (all Δ_k > 0) the framework reads
-√m_k = Δ_k.  Three different objects in this repository claim that
-slot.  This probe puts them side by side and computes which can be it.
+and on the positive gap branch (all Δ_k > 0) the framework reads √m_k = Δ_k.  Three different
+objects in this repository claim that slot.  This probe puts them side by side and computes which
+can be it.
 
   (1) CANON        A = 1, |B| = √d₁₀ = √2, θ = h₁₀ = 2/9
-                   root.BA_ratio and root.h10. The lepton block of
-                   masses.py. The projector lemma of octonions.py
+                   root.BA_ratio and root.h10. The lepton block of masses.py. The projector lemma of octonions.py
   (2) HARMONIC     v = (1, −½, −½) at ‖v‖² = 3/2, i.e. (B, θ) = (1, 0)
                    the excluded normalisation argument in
                    protected_forgetting.py
   (3) BdG UNIFORM  the (B/A, θ) of the substrate's own circulant
-                   (nls_soliton.interaction_matrix) linearised about
-                   the uniform condensate. At α = 0,
+                   (nls_soliton.interaction_matrix) linearised about the uniform condensate. At α = 0,
                    B/A = 2(1 + 3r/2)/(1 − r) with r = g₁/g₀
 
 WHAT IS PROVED HERE (computed, not cited):
 
-  PART A: the master identity.  Q ≡ Σm_k/(Σ√m_k)² = 1/3 + (B/A)²/6,
-      exactly and for every θ.  Hence Q is blind to the phase, and
-      Q = 2/3 pins the AMPLITUDE alone: B/A = √2.  A normalisation
+  PART A: the master identity.  Q ≡ Σm_k/(Σ√m_k)² = 1/3 + (B/A)²/6, exactly and for every θ.  Hence
+      Q is blind to the phase, and Q = 2/3 pins the AMPLITUDE alone: B/A = √2.  A normalisation
       condition can therefore never fix θ.
 
   PART B: the moment bookkeeping.  Σv_k²/3 = B²/2 (total, both Z₃
       channels) while |v̂₁|² = B²/4 (per channel), so Pv²P = 2·E[v²].
-      At the canonical B = √2 the total is 1 and the per mode is ½.
-      The web's `E_v2` is the per mode power. The projector notation
-      "Pv²P = ½P" names the total.  The two are distinct, and
+      At the canonical B = √2 the total is 1 and the per mode is ½. The web's `E_v2` is the per mode power.
+      The projector notation "Pv²P = ½P" names the total.  The two are distinct, and
       conflating them is the error this part rules out.
 
-  PART C: the θ = 0 degeneracy theorem.  For θ = 0 the spectrum is
-      (1+B, 1−B/2, 1−B/2) for EVERY B: two masses exactly equal.  Any
-      circulant with a real off diagonal is θ = 0 and therefore cannot
-      carry three generations, at any coupling.
+  PART C: the θ = 0 degeneracy theorem.  For θ = 0 the spectrum is (1+B, 1−B/2, 1−B/2) for EVERY B:
+      two masses exactly equal.  Any circulant with a real off diagonal is θ = 0 and therefore
+      cannot carry three generations, at any coupling.
 
-  PART D: the branch exclusivity theorem for the substrate.  For the
-      BdG uniform circulant of the hermitian equation at α = 0,
+  PART D: the branch exclusivity theorem for the substrate.  For the BdG uniform circulant of the
+      hermitian equation at α = 0,
           B/A = 2(1 + 3r/2)/(1 − r),   r = g₁/g₀,
-      and B/A = √2 requires r = −0.1327 < 0, i.e. no modulational
-      instability (max growth 0).  The positive gap branch (which the
-      Koide reading requires) and the unstable branch (which makes
-      knots, i.e. matter) are disjoint.
+      and B/A = √2 requires r = −0.1327 < 0, i.e. no modulational instability (max growth 0).  The
+      positive gap branch (which the Koide reading requires) and the unstable branch (which makes knots, i.e. matter)
+      are disjoint.
 
-  PART E: the positivity window.  At the Koide forced B = √2, the
-      requirement that all three gaps stay positive admits exactly a
-      quarter of θ ∈ [0, 2π).  θ = 2/9 lies inside it with a thin
-      margin.  The electron sits near the boundary, and this thin
-      margin is the lepton hierarchy.
+  PART E: the positivity window.  At the Koide forced B = √2, the requirement that all three gaps
+      stay positive admits exactly a quarter of θ ∈ [0, 2π).  θ = 2/9 lies inside it with a thin margin.
+      The electron sits near the boundary, and this thin margin is the lepton hierarchy.
 
 WHAT THE PARTS ESTABLISH:
 
-  · PARTS F-G construct a stable UNIFORM state whose effective
-    circulant has (B/A, θ) = (√2, 2/9), and check it by direct
-    dynamics.  knot_circulant.py measures the anomalous channel on a
+  · PARTS F-G construct a stable UNIFORM state whose effective circulant has (B/A, θ) = (√2, 2/9),
+    and check it by direct dynamics.  knot_circulant.py measures the anomalous channel on a
     certified stationary knot (|sin β| = 0.70 at the core, against
-    exactly 0 for every uniform state).  On the knot the q1/q2
-    degeneracy is lifted at the eigenbasis level.  So the knot escapes
-    the uniform background obstruction QUALITATIVELY.  The internal
-    spectrum of an isolated knot belongs to the quantized layer
-    (LAYER SCOPING below, which states its falsifier).
-  · The substrate runs at α = 0, where θ = 0 identically.  The blind
-    clock measures Q ≈ 1/3 (emergent_clock.py).  A complex Z₃ phase
-    α ≠ 0 is hermitian admissible (nls_soliton.interaction_matrix).
-    It reaches (√2, 2/9) at ONE physical point (PART F).  That point
-    appears in two coordinate patches, related by the exact redundancy
-    (g₁, α) → (−g₁, α − π).  It is modulationally STABLE (full 6x6
-    BdG, PART F; confirmed by direct dynamics, PART G).  So the
-    canonical point is a stable uniform phase carrying the Koide
-    circulant, and knots cannot form there.  The α = 0 substrate
-    carries the slots, and the circulant's ratios are read at the
+    exactly 0 for every uniform state).  On the knot the q1/q2 degeneracy is lifted at the
+    eigenbasis level.  So the knot escapes the uniform background obstruction QUALITATIVELY.  The
+    internal spectrum of an isolated knot belongs to the quantized layer (LAYER SCOPING below, which
+    states its falsifier).
+  · The substrate runs at α = 0, where θ = 0 identically.  The blind clock measures Q ≈ 1/3 (emergent_clock.py).
+    A complex Z₃ phase α ≠ 0 is hermitian admissible
+    (nls_soliton.interaction_matrix). It reaches (√2, 2/9) at ONE physical point (PART F).  That
+    point appears in two coordinate patches, related by the exact redundancy (g₁, α) → (−g₁, α − π).
+    It is modulationally STABLE (full 6x6 BdG, PART F; confirmed by direct dynamics, PART G).  So
+    the canonical point is a stable uniform phase carrying the Koide circulant, and knots cannot
+    form there.  The α = 0 substrate carries the slots, and the circulant's ratios are read at the
     quantized layer (LAYER SCOPING below).
 
-LAYER SCOPING, stated with its falsifier.  The classical field is the
-first folding (amplitude and phase).  It would provide the SLOTS: a
-stable loop, three internal modes, channel lifting.  The RATIOS are
-set at the deeper foldings.  theta = 2/9 is a Sugawara conformal
-weight, a datum of the quantized bookkeeping.  The Brannen hierarchy is a
-near cancellation (one gap almost closing).  That is an O(1)
-structural fact, not an alpha/2pi response.  The classical layer
-cannot see it: classically, Q = 1/3 is the exact image of the
-spectrum at theta = 0.  Q in [1/3, 1) holds identically for any
-three positive lines, so the classical readout confirms nothing on
-its own.  tests/substrate/test_emergence.py reports Q and does not
-assert it.
-FALSIFIER: a classical measurement of Q = 2/3 would falsify the layer
-scoping.
+LAYER SCOPING, stated with its falsifier.  The classical field is the first folding (amplitude and phase).
+It would provide the SLOTS: a stable loop, three internal modes, channel lifting.  The
+RATIOS are set at the deeper foldings.  theta = 2/9 is a Sugawara conformal weight, a datum of the
+quantized bookkeeping.  The Brannen hierarchy is a near cancellation (one gap almost closing).  That
+is an O(1) structural fact, not an alpha/2pi response.  The classical layer cannot see it:
+classically, Q = 1/3 is the exact image of the spectrum at theta = 0.  Q in [1/3, 1) holds
+identically for any three positive lines, so the classical readout confirms nothing on its own.
+tests/substrate/test_emergence.py reports Q and does not assert it.
+FALSIFIER: a classical measurement of Q = 2/3 would falsify the layer scoping.
 
-Usage: python3 circulant_normalization.py
+RESULT.  Q = 1/3 + (B/A)²/6 for every θ, so Q = 2/3 pins B/A = √2 and leaves θ free. Of the three
+claimants only CANON, (√2, 2/9), sits on the positive gap branch with Q = 2/3, and HARMONIC (Q = ½,
+a degenerate pair) is excluded. The α = 0 BdG circulant reaches B/A = √2 only at negative g₁/g₀,
+where no instability forms knots.
+
+Usage: python3 tests/probes/circulant_normalization.py
 """
 
 import cmath
@@ -143,9 +130,8 @@ def bdg_circulant(g0, g1, rho0=1.0, alpha=0.0):
         A = c₀,   |B| = 2|c₁|,   θ = arg c₁
 
     At α = 0 this reduces to A = (g₀−g₁)ρ₀, |B| = 2(g₀+3g₁/2)ρ₀, θ = 0,
-    i.e. B/A = 2(1 + 3r/2)/(1 − r) with r = g₁/g₀, not the 2 + r of a
-    nonhermitian equation (see nls_soliton.py).  Verified against a
-    finite difference Wirtinger Jacobian of nls_soliton's own
+    i.e. B/A = 2(1 + 3r/2)/(1 − r) with r = g₁/g₀, not the 2 + r of a nonhermitian equation (see nls_soliton.py).
+    Verified against a finite difference Wirtinger Jacobian of nls_soliton's own
     interaction_matrix in `test_matches_live_substrate` below.
 
     Returns (A, |B|, theta, eigenvalues of the normal circulant).
@@ -161,20 +147,17 @@ def bdg_circulant(g0, g1, rho0=1.0, alpha=0.0):
 
 
 def bdg_max_growth(g0, g1, rho0=1.0, alpha=0.0, n=1200, p_max=4.0):
-    """Maximum modulational growth rate over p from the FULL 6x6 BdG
-    L = [[eps I + A, B], [-B*, -(eps I + A)*]], no channel pairing
-    assumption.  A and B are finite difference Wirtinger derivatives
-    of nls_soliton's own interaction matrix, so this tracks the live
-    code rather than a transcription.  Returns max Im omega >= 0.
+    """Maximum modulational growth rate over p from the FULL 6x6 BdG L = [[eps I + A, B], [-B*, -(eps I
+    + A)*]], no channel pairing assumption.  A and B are finite difference Wirtinger derivatives of
+    nls_soliton's own interaction matrix, so this tracks the live code rather than a transcription.
+    Returns max Im omega >= 0.
 
     WHY THE FULL 6x6.  The per channel form (eps + a_q)^2 - |b_q|^2
-    pairs a_q with b_q of the SAME q.  That is valid only at alpha = 0,
-    where a_1 = a_2.  At alpha != 0 the anomalous term couples channel
-    q with channel -q, and the per channel form gives a spurious
-    instability at the canonical point.  The full 6x6 reproduces the
-    alpha = 0 rates exactly (g1 rho0 at both r values).  Direct
-    dynamics confirms it (PART G): the seeded 'unstable' mode does not
-    grow.
+    pairs a_q with b_q of the SAME q.  That is valid only at alpha = 0, where a_1 = a_2.  At alpha
+    != 0 the anomalous term couples channel q with channel -q, and the per channel form gives a
+    spurious instability at the canonical point.  The full 6x6 reproduces the alpha = 0 rates
+    exactly (g1 rho0 at both r values).  Direct dynamics confirms it (PART G): the seeded 'unstable'
+    mode does not grow.
     """
     s = math.sqrt(rho0)
     p0 = np.full(3, s, dtype=complex)
@@ -553,7 +536,7 @@ def run(report=print):
     report("    alone, and the phase must come from elsewhere "
            "(Sugawara).")
     report("  AND WITH THE COMPLEX PHASE: a complex Z₃ coupling IS "
-           "hermitian-admissible")
+           "hermitian admissible")
     report("    and reaches the canonical point, ONE physical point in "
            "two coordinate patches, and it is STABLE")
     report("    (PART F, 6x6 BdG; PART G, direct dynamics), so the "

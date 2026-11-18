@@ -1,74 +1,58 @@
 """The common mode as the web's count: one reading survives the framework's own criteria.
 
-THE QUESTION. The background is no separate object: "if you account for
-every interference, the effect of the objects that close is seen in the
-background as bias". Read as a count rather than a search, the common
-mode carries no weight of its own. It is a Z3 count of the closure it
-reads, made on the depth four web. Nine readings of that count are on
-the table. Which survive the criteria the framework already holds, with
-G read only at the end?
+THE QUESTION. The background is no separate object: "if you account for every interference, the
+effect of the objects that close is seen in the background as bias". Read as a count rather than a search,
+the common mode carries no weight of its own. It is a Z3 count of the closure it reads, made
+on the depth four web. Nine readings of that count are on the table. Which survive the criteria the
+framework already holds, with G read only at the end?
 
-PREMISES. P1 the solved web after the full chain. Responses d ln(x)/dL
-at the carrier L = (alpha/2pi)^2 by scaling the carrier and solving
-again (common_mode_accounting.py). P2 gate U, derived with its failing
-case: "a common factor is no record" (gates_as_records.py). P3 the
-common mode's depth one definition: base 0, "the vacuum is the empty
-field, with no amplitude of its own", and two edges, the relative
+PREMISES. P1 the solved web after the full chain. Responses d ln(x)/dL at the carrier L =
+(alpha/2pi)^2 by scaling the carrier and solving again (common_mode_accounting.py). P2 gate U,
+derived with its failing case: "a common factor is no record" (gates_as_records.py). P3 the common
+mode's depth one definition: base 0, "the vacuum is the empty field, with no amplitude of its own",
+and two edges, the relative
 channels' powers |v_q|^2 = E[v^2], q = 1, 2 (root.py, THE COMMON MODE),
-whose sum is P v^2 P = H/q0, the harmonic power over the q = 0 power of
-the lepton circulant, and G M_b^2 = P v^2 P (boundary_whole.py B5,
-c = 2/B^2). P4 every object is read at depth four. P5 a live base is
-"the same wave reached through another node" (root.py, Ledger), and
-the common mode reads no names (T1). The engine's common mode is this
-count (root.py, THE COMMON MODE). The probe checks the node against it.
+whose sum is P v^2 P = H/q0, the harmonic power over the q = 0 power of the lepton circulant, and G
+M_b^2 = P v^2 P (boundary_whole.py B5, c = 2/B^2). P4 every object is read at depth four. P5 a live
+base is "the same wave reached through another node" (root.py, Ledger), and the common mode reads no
+names (interference/__init__.py, THE HORIZON). The engine's common mode is this count (root.py, THE
+COMMON MODE). The probe checks the node against it.
 
-THE CANDIDATES. K1 the closure's whole shed power in M_b units (+30.76),
-K2 its q = 0 part (+27.00), K3 its harmonic part (+34.51), K4 the
-closure's mean rate over its q = 0 power, C_EFF (1 + P v^2 P), K5
-P v^2 P on the depth four closure, K6 the vertex rule's carrier edge,
-weight 1, K7 K5 with K6 added, K8 P v^2 P summed over every Koide
-triplet, K9 the shares of the whole, which sum to one at every depth.
+THE CANDIDATES. K1 the closure's whole shed power in M_b units (+30.76), K2 its q = 0 part (+27.00),
+K3 its harmonic part (+34.51), K4 the closure's mean rate over its q = 0 power, C_EFF (1 + P v^2 P),
+K5 P v^2 P on the depth four closure, K6 the vertex rule's carrier edge, weight 1, K7 K5 with K6 added,
+K8 P v^2 P summed over every Koide triplet, K9 the shares of the whole, which sum to one at
+every depth.
 
 STATEMENTS (the numbers below check each one).
 
-  C1 (gate U). A closure's records are the ratios of its rates: "a
-     common factor is no record". A factor common to the three lepton
-     rates, the depth two (1 - alpha/2 pi), moves K1 to K3 by -1161 ppm
-     and leaves K4, K5, K7, K8 unchanged. The readings in M_b units read
-     the closure's scale, which the anchor fixes, not its records. K1,
-     K2, K3 fail.
-  C2 (the node's own object). The node's base is 0 and its edges are
-     the two relative powers, so its object is P v^2 P. K4 carries the
-     q = 0 power as a half, and the empty field has no q = 0 power. K6
-     reads the carrier through a vertex weight, and a node with no
-     response of its own has no vertex weight. K9 does not move when
-     the harmonic does (raising m_tau by 1e-6 moves P v^2 P and leaves
-     K9 unchanged), so it reads nothing. K4, K6, K9 fail.
-  C3 (the carrier once). The carrier reaches the depth four closure
-     through the three lepton terms and moves K5 by -7.50 L. K7 reads
-     it a second time through K6. K7 fails.
-  C4 (the population). The node's edges are the channels of the lepton
-     circulant. The quark triplets reach their rates through the
-     leptons by ratio and through named WZW vents (Q_cbt, Q_scb). K8
-     counts the same wave again and reads names. Their moments,
-     3 Q - 1 = 1 + 6.9e-3 and 1 + 3.1e-3, put G over 400 standard
-     deviations high. K8 fails.
-  C5 (the survivor). K5 alone passes: G M_b^2 = P v^2 P = 3 Q_l - 1 on
-     the depth four closure, 1 - 7.50 L, with Q_l 5.06 ppm below 2/3.
-     The measured lepton masses give 1 + (-4.9 +- 11.3) L. The tau mass
-     sets the spread, and the engine sits at -0.23 of it.
-  C6 (the test). G = 6.673936e-11. That is -2.43 standard deviations
-     from the recommended value, +0.17 with a spread added to each
-     input, and -0.63 against the median (g_measurements.py, the same
-     sixteen inputs).
+  C1 (gate U). A closure's records are the ratios of its rates: "a common factor is no record". A
+     factor common to the three lepton rates, the depth two (1 - alpha/2 pi), moves K1 to K3 by
+     -1161 ppm and leaves K4, K5, K7, K8 unchanged. The readings in M_b units read the closure's scale,
+     which the anchor fixes, not its records. K1, K2, K3 fail.
+  C2 (the node's own object). The node's base is 0 and its edges are the two relative powers, so its
+     object is P v^2 P. K4 carries the q = 0 power as a half, and the empty field has no q = 0 power.
+     K6 reads the carrier through a vertex weight, and a node with no response of its own has
+     no vertex weight. K9 does not move when the harmonic does (raising m_tau by 1e-6 moves P v^2 P
+     and leaves K9 unchanged), so it reads nothing. K4, K6, K9 fail.
+  C3 (the carrier once). The carrier reaches the depth four closure through the three lepton terms
+     and moves K5 by -7.50 L. K7 reads it a second time through K6. K7 fails.
+  C4 (the population). The node's edges are the channels of the lepton circulant. The quark triplets
+     reach their rates through the leptons by ratio and through named WZW vents (Q_cbt, Q_scb). K8
+     counts the same wave again and reads names. Their moments, 3 Q - 1 = 1 + 6.9e-3 and 1 + 3.1e-3,
+     put G over 400 standard deviations high. K8 fails.
+  C5 (the survivor). K5 alone passes: G M_b^2 = P v^2 P = 3 Q_l - 1 on the depth four closure, 1 -
+     7.50 L, with Q_l 5.06 ppm below 2/3. The measured lepton masses give 1 + (-4.9 +- 11.3) L. The
+     tau mass sets the spread, and the engine sits at -0.23 of it.
+  C6 (the test). G = 6.673936e-11. That is -2.43 standard deviations from the recommended value,
+     +0.17 with a spread added to each input, and -0.63 against the median (g_measurements.py, the
+     same sixteen inputs).
 
-RESULT. Counted rather than searched for, the common mode is the
-second moment of the lepton circulant's relative part over its common
-part, read on the depth four web: G M_b^2 = 3 Q_l - 1. Gate U removes
-every reading in absolute units. The node's own definition removes all
-the others but one. The carrier enters once, through the closure. The
-reading has no weight and no edge to choose. What remains beyond it
-belongs to the next depth.
+RESULT. Counted rather than searched for, the common mode is the second moment of the lepton
+circulant's relative part over its common part, read on the depth four web: G M_b^2 = 3 Q_l - 1.
+Gate U removes every reading in absolute units. The node's own definition removes all the others but one.
+The carrier enters once, through the closure. The reading has no weight and no edge to choose.
+Anything beyond it belongs to the next depth.
 
 Usage: python3 tests/probes/common_mode_count.py     (about 20 s)
 """

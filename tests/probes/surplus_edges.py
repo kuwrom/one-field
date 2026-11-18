@@ -1,28 +1,29 @@
 """
-surplus_edges.py: web completeness, run in the SURPLUS direction
-(derivation program D4 of the edge grammar (tests/audit/edge_grammar.py)).
+Web completeness, run in the SURPLUS direction
+(the edge grammar, tests/audit/edge_grammar.py).
 
-The scorecard runs the grammar TOWARD the PDG: nine targets, nine
-hits.  Completeness demands the opposite scan too: enumerate every
-admissible edge the grammar permits and ask what states it generates
-that are NOT in the PDG.  Each such state is one of exactly two
-things, and the probe labels which:
+The scorecard runs the grammar TOWARD the PDG: nine targets, nine hits.  Completeness demands the
+opposite scan too: enumerate every admissible edge the grammar permits and ask what states it
+generates that are NOT in the PDG.  Each such state is one of exactly two things, and the probe
+labels which:
 
-  PREDICTION: an admissible edge whose state is absent from the PDG,
-      an exposure (a new state the framework says exists,
+  PREDICTION: an admissible edge whose state is absent from the PDG, an exposure (a new state the
+      framework says exists,
       or an unmeasured mass relation).
-  FALSIFIER: an edge the grammar EXCLUDES by lemma whose state is
-      also absent. It must stay absent, or the lemma that killed it
-      is wrong. The 64 GeV and 139 GeV terminus ghosts are the
-      canonical examples, already excluded against the top.
+  FALSIFIER: an edge the grammar EXCLUDES by lemma whose state is also absent. It must stay absent,
+      or the lemma that killed it is wrong. The 64 GeV and 139 GeV terminus ghosts are the canonical examples,
+      already excluded against the top.
 
-The menus come from tests/audit/edge_grammar.py (the committed D1 spec).
-The selection lemmas come from interference/words.py. N-ality
-superselection: steps must be triality neutral. Conversion lemma:
-bases are pure tower integer ranks, and mixed words belong to the
-vent side.
+The menus come from tests/audit/edge_grammar.py (the committed D1 spec). The admissibility lemmas
+come from interference/words.py. N-ality superselection: steps must be triality neutral. Conversion lemma:
+bases are pure tower integer ranks, and mixed words belong to the vent side.
 
-Usage: python3 surplus_edges.py    (fast: pure linear algebra)
+RESULT. The grammar enumerates a finite menu of 15 edges, and every base in use is admissible under
+its own lemmas. The excluded generation 3 mixed words, at about 64 and 139 GeV, match no PDG state
+and stand as falsifiers that must stay absent. The one admissible surplus edge, the generation 2
+word aaa at 2.85 GeV, is reported, not asserted.
+
+Usage: python3 tests/probes/surplus_edges.py    (fast: pure linear algebra)
 """
 
 import os

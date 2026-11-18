@@ -1,82 +1,63 @@
 """What saturates the self-bound lump, and what the gates take from it.
 
-THE QUESTION. On the self-bound sign the common term of the carrier
-binds (a = g0/2 - g1/6 < 0 on the clock) and a saturating term stops
-the collapse. The repository carries the total density sextic
-(kappa/3) R^3 (self_bound_vacuum.py). Does the carrier supply that
-term itself, from its dispersion or from its own fluctuations? If not,
-what is its coefficient, and which of its properties do the gates use?
+THE QUESTION. On the self-bound sign the common term of the carrier binds (a = g0/2 - g1/6 < 0 on
+the clock) and a saturating term stops the collapse. The repository carries the total density sextic
+(kappa/3) R^3 (self_bound_vacuum.py). Does the carrier supply that term itself, from its dispersion
+or from its own fluctuations? If not, what is its coefficient, and which of its properties do the
+gates use?
 
-PREMISES. The nonrelativistic limit of the carrier (hbar = m = 1),
-the self-bound sign g0 = -1, g1 = 1/sqrt 2 (nls_soliton.G1_OVER_G0),
-the uniform clock psi_a = sqrt(R/3) w^a, and for O3 the Gaussian
+PREMISES. The nonrelativistic limit of the carrier (hbar = m = 1), the self-bound sign g0 = -1, g1 =
+1/sqrt 2 (nls_soliton.G1_OVER_G0), the uniform clock psi_a = sqrt(R/3) w^a, and for O3 the Gaussian
 fluctuations about it (one loop).
 
 STATEMENTS (the numbers below check each one).
 
-  O1 (dispersion). The relativistic lift of the uniform clock
-     (relativistic_carrier.py: mu_tot^2 = m^2 c^4 + 2 m c^2 mu_w with
-     mu_w = 2 a R) gives mu_NR(R) = m c^2 (sqrt(1 + 4 a R / m c^2) - 1)
-     = 2 a R - 2 a^2 R^2 / m c^2 + ...: the term the carrier's
-     dispersion adds at the sextic order is attractive. V is U(1)
-     invariant, so the envelope expansion generates no harmonic and no
-     quintic of its own (relativistic_carrier.py, Sec. 1). The real
-     nonlinear Klein-Gordon route to a cubic quintic envelope
-     (Sedletsky and Gandzha arXiv:2212.03316) is closed to a complex
-     carrier. The cubic only relativistic lump has dQ/dOmega > 0
-     (lump_in_empty_field.py).
-  O2 (one loop, static). The real Hessian of the quartic on the clock
-     has eigenvalues (-7.414, -2.471, -2.307, -2.307, -1.457, -1.457) R,
-     all negative, and the one loop sextic of a static background is
-     proportional to the sum of their cubes, -453 R^3 / (192 pi^2 m^2)
-     per the Coleman-Weinberg expansion: attractive.
-  O3 (one loop, zero point). About the uniform clock with no
-     saturating term the relative branches are the one_cone.py pair,
-     omega^2 = (eps + 3r/4)(eps + 7r/4) up to the shifts -/+ 3r/4,
-     r = g1 R/3, and the common branch is omega^2 = eps (eps + 4 a R),
+  O1 (dispersion). The relativistic lift of the uniform clock (relativistic_carrier.py: mu_tot^2 =
+     m^2 c^4 + 2 m c^2 mu_w with mu_w = 2 a R) gives mu_NR(R) = m c^2 (sqrt(1 + 4 a R / m c^2) - 1)
+     = 2 a R - 2 a^2 R^2 / m c^2 + ...: the term the carrier's dispersion adds at the sextic order
+     is attractive. V is U(1) invariant, so the envelope expansion generates no harmonic and no
+     quintic of its own (relativistic_carrier.py, Sec. 1). The real nonlinear Klein-Gordon route to
+     a cubic quintic envelope (Sedletsky and Gandzha arXiv:2212.03316) is closed to a complex carrier.
+     The cubic only relativistic lump has dQ/dOmega > 0 (lump_in_empty_field.py).
+  O2 (one loop, static). The real Hessian of the quartic on the clock has eigenvalues (-7.414, -2.471, -2.307, -2.307, -1.457, -1.457) R,
+     all negative, and the one loop sextic of a static
+     background is proportional to the sum of their cubes, -453 R^3 / (192 pi^2 m^2) per the
+     Coleman-Weinberg expansion: attractive.
+  O3 (one loop, zero point). About the uniform clock with no saturating term the relative branches
+     are the one_cone.py pair, omega^2 = (eps + 3r/4)(eps + 7r/4) up to the shifts -/+ 3r/4, r = g1 R/3,
+     and the common branch is omega^2 = eps (eps + 4 a R),
      imaginary for every eps < 4 |a| R: the uniform clock liquid has no
-     Gaussian ground state without a classical saturating term. The
-     zero point energy of the relative pair is C R^{5/2} with
-     C = 8.44e-4 (the Lee-Huang-Yang form, Petrov arXiv:1506.08419
-     Eq. 4, validated on the one component value 8/(15 pi^2)). If the
-     imaginary common branch is dropped, as Petrov does, the equilibrium
-     it sets is at R0 = 2.4e5 with depth R0 xi^3 = 1.5e-3,
+     Gaussian ground state without a classical saturating term. The zero point energy of the
+     relative pair is C R^{5/2} with C = 8.44e-4 (the Lee-Huang-Yang form, Petrov arXiv:1506.08419 Eq. 4,
+     validated on the one component value 8/(15 pi^2)). If the imaginary common branch is dropped,
+     as Petrov does, the equilibrium it sets is at R0 = 2.4e5 with depth R0 xi^3 = 1.5e-3,
      xi = 1/sqrt(2 |a| R0). That is fewer than one quantum per healing
-     volume. No classical lump exists there, since a classical lump
-     needs R xi^3 >> 1. The fluctuations are not the saturating term. Under
-     the node event reading of the proton lifetime the depth is above
-     196/c (substrate_depth.py). At that depth their correction to the
-     equation of state is below 1e-5 c. If the common mode carries the
-     gauge coupling, alpha_G2 = 1/(24 pi) fixes the depth at 3 in the
-     range convention xi = 1/(2 c_s) (substrate_coupling.py), which is
+     volume. No classical lump exists there, since a classical lump needs R xi^3 >> 1. The
+     fluctuations are not the saturating term. Under the node event reading of the proton lifetime
+     the depth is above 196/c (substrate_depth.py). At that depth their term in the equation of
+     state is below 1e-5 c. If the common mode carries the gauge coupling, alpha_G2 = 1/(24 pi)
+     fixes the depth at 3 in the range convention xi = 1/(2 c_s) (substrate_coupling.py), which is
      8.49 in this probe's convention xi^2 = 1/(2|a|R0) (channel_
-     response.py X3). The correction is then 1.2e-4 and the sextic
-     coefficient kappa = 126 (O4).
+     response.py X3). The term is then 1.2e-4 and the sextic coefficient kappa = 126 (O4).
   O4 (the coefficient is the depth). With the sextic, R0 = 3|a|/(2
-     kappa) and the depth is R0 xi^3 = sqrt(kappa) / (2 sqrt 3 a^2):
-     kappa enters the lump only through this number. The lump's shape is
-     fixed, and psi -> s psi, x -> x/s is the rescaling. Under the
-     node event reading the floor is sqrt(kappa)/a^2 > 679/c. The saturating coefficient is the depth
-     already registered as premise #1 of the physical layer
+     kappa) and the depth is R0 xi^3 = sqrt(kappa) / (2 sqrt 3 a^2): kappa enters the lump only
+     through this number. The lump's shape is fixed, and psi -> s psi, x -> x/s is the rescaling.
+     Under the node event reading the floor is sqrt(kappa)/a^2 > 679/c. The saturating coefficient
+     is the depth already registered as premise #1 of the physical layer
      (substrate_depth.py), not a second input.
-  O5 (the form). For any saturating function of the total density,
-     R^{5/2}, R^3, R^4, the clock lump exists above a zero pressure
-     point, obeys mu N - P - K/3 = 0 (the identity behind weight =
-     energy, lump_in_empty_field.py), and has the same stable count:
-     one negative direction and the phase zero at l = 0, the
-     translation zero at l = 1, every relative direction positive. The
+  O5 (the form). For any saturating function of the total density, R^{5/2}, R^3, R^4, the clock lump
+     exists above a zero pressure point, obeys mu N - P - K/3 = 0 (the identity behind weight = energy, lump_in_empty_field.py),
+     and has the same stable count: one negative direction and the
+     phase zero at l = 0, the translation zero at l = 1, every relative direction positive. The
      cubic norm sextic 9 kappa |psi_0 psi_1 psi_2|^2, equal to
-     (kappa/3) R^3 on the clock, opens the relative sector instead:
-     the uniform relative Hessian at R0 has a pair at -2.71 against
-     +0.15 for the total density form, at every kappa (both scale as
-     1/kappa), and the lump acquires negative pairs at l = 0 and
-     l = 1. The clock survives a cubic norm admixture x only below
-     x = 0.053. The saturating term acts on the common mode: the
-     gates use its existence and its depth, not its power.
+     (kappa/3) R^3 on the clock, opens the relative sector instead: the uniform relative Hessian at
+     R0 has a pair at -2.71 against +0.15 for the total density form, at every kappa (both scale as 1/kappa),
+     and the lump acquires negative pairs at l = 0 and l = 1. The clock survives a cubic
+     norm admixture x only below x = 0.053. The saturating term acts on the common mode: the gates
+     use its existence and its depth, not its power.
 
-RESULT. The carrier's dispersion and its own fluctuations do not
-saturate the lump. The saturating term is a common mode term of the
-substrate, its coefficient is the depth, and its power is not used.
+RESULT. The carrier's dispersion and its own fluctuations do not saturate the lump. The saturating
+term is a common mode term of the substrate, its coefficient is the depth, and its power is not used.
 
 Usage: python3 tests/probes/saturation_origin.py     (about a minute)
 """
@@ -132,9 +113,16 @@ def lift_mu(R, mc2):
 
 
 def lhy_integral(l1, l2):
-    """int sqrt(s) [sqrt((s+l1)(s+l2)) - s - (l1+l2)/2 + (l1-l2)^2/(8s)] ds."""
-    f = lambda s: math.sqrt(s) * (math.sqrt((s + l1) * (s + l2)) - s - (l1 + l2) / 2
-                                  + (l1 - l2)**2 / (8 * s))
+    """int sqrt(s) [sqrt((s+l1)(s+l2)) - s - (l1+l2)/2 + (l1-l2)^2/(8s)] ds.
+
+    The bracket is rewritten without cancellation: with m = (l1+l2)/2 and S = sqrt((s+l1)(s+l2)) it
+    equals (l1-l2)^2/8 (m + (2ms+l1 l2)/(S+s)) / (s (S+s+m)), which falls as s^-2 and integrates
+    cleanly to infinity."""
+    m, d2 = (l1 + l2) / 2, (l1 - l2)**2
+
+    def f(s):
+        S = math.sqrt((s + l1) * (s + l2))
+        return math.sqrt(s) * d2 / 8 * ((2 * m * s + l1 * l2) / (S + s) + m) / (s * (S + s + m))
     return quad(f, 0, np.inf, limit=800)[0]
 
 
@@ -285,7 +273,7 @@ def run(report=print):
            f"R0 = {R0_q:.3e}, depth R0 xi^3 = {out['depth_lhy']:.2e} against the floor "
            f"{FLOOR:.0f}/c.")
     out["correction_at_floor"] = C / (abs(A) * FLOOR * (2 * abs(A))**1.5)
-    report(f"   at the floor the zero point correction to the equation of state is "
+    report(f"   at the floor the zero point term in the equation of state is "
            f"{out['correction_at_floor']:.1e} c.")
 
     # O4: the coefficient is the depth

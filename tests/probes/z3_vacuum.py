@@ -1,18 +1,17 @@
 """WHICH UNIFORM STATE IS THE VACUUM OF THE Z3-COUPLED SUBSTRATE?
 
-Every 3D Z3-NLS run in this tree is seeded on the Z3-SYMMETRIC
-background psi_0 = psi_1 = psi_2. That state is a stationary point.
-emergent_clock.py measures that it "decays into
-matter", while offset backgrounds stay still. This probe computes why, in
-closed form: it is not the vacuum, and it is linearly unstable.
+Every 3D Z3-NLS run in this tree is seeded on the Z3-SYMMETRIC background psi_0 = psi_1 = psi_2.
+That state is a stationary point. emergent_clock.py measures that it "decays into matter",
+while offset backgrounds stay still. This probe computes why, in closed form: it is not the vacuum,
+and it is linearly unstable.
 
-At fixed total density the kinetic term of a uniform state vanishes, so the
-whole question is exact algebra on the interaction energy
+At fixed total density the kinetic term of a uniform state vanishes, so the whole question is exact
+algebra on the interaction energy
 
     E/V = (g0/2) rho_tot^2 + g1 SUM_m rho_m Re(conj(psi_{m+1}) psi_{m+2})
 
-and the first term is a constant on the constraint surface. The competition
-is entirely in the g1 ring term, and it prefers the CLOCK.
+and the first term is a constant on the constraint surface. The competition is entirely in the g1
+ring term, and it prefers the CLOCK.
 
 WHAT THIS SETTLES. The Faddeev-Skyrme director
 is z = phi_rel / sqrt(rho_rel + EPS), so
@@ -20,30 +19,25 @@ is z = phi_rel / sqrt(rho_rel + EPS), so
     |n| = rho_rel / (rho_rel + EPS)
 
 In the symmetric background rho_rel = 0 identically, so |n| = 0: n does not
-map into S^2 but into a contractible BALL, pi_3(ball) = 0, and the Hopf
-charge is not quantized. That is why the symmetric background shows no
-energy barrier and a noninteger Q_H (0.94 in the recorded barrier
-scan, at four resolutions). There is no topology for the derived
-quartic to protect. Those scans are not rerun here. This probe
-asserts the instability and the condensate's integer charge.  (The EPS in the
-director is a regulator for rho_rel = 0; effective_action.py's
-phi/sqrt(rho) is the same director wherever rho_rel != 0.)  In the
+map into S^2 but into a contractible BALL, pi_3(ball) = 0, and the Hopf charge is not quantized.
+That is why the symmetric background shows no energy barrier and a noninteger Q_H. There is no
+topology for the derived quartic to protect. This probe
+asserts the instability and the condensate's integer charge.  (The EPS in the director is a
+regulator for rho_rel = 0; effective_action.py's phi/sqrt(rho) is the same director wherever rho_rel
+!= 0.)  In the
 condensate rho_rel != 0 everywhere, |n| = 1, and n is a constant unit
 vector. That is the boundary condition a Hopf charge requires.
 
-The condensate also keeps the Z3 CENTRE UNBROKEN: the cyclic shift is
-equivalent to a global phase on it, which is exactly the projective
-realisation the confined phase entry test (confined_phase.py) posits.
-That test carries the phase as a premise. This state is a stable stationary point in
-closed form with mu = 3 g0 - g1.
+The condensate also keeps the Z3 CENTRE UNBROKEN: the cyclic shift is equivalent to a global phase
+on it, which is exactly the projective realisation the confined phase entry test (confined_phase.py) posits.
+That test carries the phase as a premise. This state is a stable stationary point in closed
+form with mu = 3 g0 - g1.
 
-Nothing here is fitted or relaxed. Every number is either exact algebra or
-a numerically exact eigendecomposition of a 6x6 matrix.
+Nothing here is fitted or relaxed. Every number is either exact algebra or a numerically exact
+eigendecomposition of a 6x6 matrix.
 
-SIGN.  This probe runs the gas sign g0 > 0 over a held uniform
-background (tests/substrate/nls_soliton.py, THE SIGN).  The committed
-self-bound sign holds the clock lump, which carries no pi_3 texture
-(knot_in_lump.py). Its closure is the spinning lump (spinning_lump.py).
+SCOPE.  The gas sign g0 > 0 over a held uniform background
+(tests/substrate/nls_soliton.py, THE SIGN).  On the committed sign the particle is the spinning lump (spinning_lump.py).
 
 """
 
@@ -69,8 +63,8 @@ def _normalise(vec):
 
 
 def energy_density(vec):
-    """E/V of a uniform state. Uses the repo's own energy(), so this cannot
-    drift from the functional the 3D runs integrate."""
+    """E/V of a uniform state. Uses the repo's own energy(), so this cannot drift from the functional
+    the 3D runs integrate."""
     vec = _normalise(vec)
     n = 4
     psi = np.ones((3, n, n, n), dtype=complex) * vec[:, None, None, None]
@@ -104,9 +98,8 @@ def chemical_potential(vec):
 def hessian_k0(vec):
     """Eigenvalues of the k=0 Hessian of (E - mu N)/V over uniform states.
 
-    k = 0 is where any uniform instability is strongest, since the kinetic
-    term only adds k^2/2 >= 0. Built by central differences on the six real
-    coordinates, so it makes no assumption about the algebra.
+    k = 0 is where any uniform instability is strongest, since the kinetic term only adds k^2/2 >=
+    0. Built by central differences on the six real coordinates, so it makes no assumption about the algebra.
     """
     vec = _normalise(vec)
     mu, _ = chemical_potential(vec)
@@ -131,8 +124,8 @@ def hessian_k0(vec):
 
 
 def z3_shift_ratio(vec):
-    """psi_k -> psi_{k-1} divided by psi_k. Constant <=> the centre is
-    realised projectively (shift == global phase) <=> unbroken."""
+    """psi_k -> psi_{k-1} divided by psi_k. Constant <=> the centre is realised projectively (shift ==
+    global phase) <=> unbroken."""
     vec = _normalise(vec)
     r = np.roll(vec, 1) / vec
     return r, float(np.max(np.abs(r - r[0])))

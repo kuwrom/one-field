@@ -1,71 +1,54 @@
-"""The gravity lane's last three choices: the amount's share, the vector contact, the gates' thresholds.
+"""The gravity lane's three readings, each read without G: the amount's share, the vector contact, the
+gates' thresholds.
 
-THE QUESTION. The chain from the four integers to G and the six gates
-was audited for structural choices. Three were settled only by a
-measurement of G or by a convention: the bridge read as amount takes no
-share of b0 (horizon_amount.py A6 reads the anchor's 22 ppm), the
-vector rows enter the stiffness at the covariant contact c = +1
-(tests/audit/parameter_ledger.py lists it as an identification), and
-gates S and M are read at a threshold and in a band (g_path_trials.py
-G10 calls them soft). What closes each, and what does each still
-rest on?
+THE QUESTION. The chain from the four integers to G reads three things besides the integers: the
+bridge read as amount takes no share of b0 (horizon_amount.py A6), the vector rows enter the
+stiffness at the covariant contact c = +1 (tests/audit/parameter_ledger.py), and gates S and M are
+read at a threshold and in a band (g_path_trials.py G10). What does each rest on without a measured G?
 
-PREMISES. P1 the lane's premise T1: the amount past the horizon carries
-no names (notes/open_derivation_tasks.md). P2 "One covariant operator
-gives a row both its share of b0 and its stiffness" (interference/
-boundary.py, THE AMOUNT'S COUPLING). P3 the engine's transmutation:
-1/alpha_G2 = 24 pi at M_b, S0 = 2 pi/(b0 alpha_G2), the lever arm to
-mu* = M_b e^-(S0 - C2(26)), and the EM base 1/alpha_alg =
-singh x 1/alpha_G2(mu*) (root.py). P4 the gauge field's kinetic
-operator in Feynman gauge, the Hodge Laplacian d delta + delta d on
-1-forms, with two scalar ghosts. P5 the measured 1/alpha(0) (Cs
-recoil) as the test. No measured G is read.
+PREMISES. P1 the horizon: the amount past it carries no names (interference/__init__.py, THE HORIZON).
+P2 "One covariant operator gives a row both its share of b0 and its stiffness"
+(interference/ boundary.py, THE AMOUNT'S COUPLING). P3 the engine's transmutation: 1/alpha_G2 = 24
+pi at M_b, S0 = 2 pi/(b0 alpha_G2), the lever arm to mu* = M_b e^-(S0 - C2(26)), and the EM base
+1/alpha_alg =
+singh x 1/alpha_G2(mu*) (root.py). P4 the gauge field's kinetic operator in Feynman gauge, the Hodge
+Laplacian d delta + delta d on 1-forms, with two scalar ghosts. P5 the measured 1/alpha(0) (Cs recoil)
+as the test. No measured G is read.
 
 STATEMENTS (the numbers below check each one).
 
-  Q1 (the share). A row's share of b0 is its Dynkin index, a name
-     (P2), and the amount carries none (P1), so its share is zero. The
-     EM base depends on b0 directly, 1/alpha_alg = 48 b0/pi, so
-     1/alpha(0) tests the share with no measured G.  One real 7 of the
-     bridge in the running moves 1/alpha(0) by 1.6 percent, eighty
-     million standard deviations.  The bridge read with its label
+  Q1 (the share). A row's share of b0 is its Dynkin index, a name (P2), and the amount carries none (P1),
+     so its share is zero. The EM base depends on b0 directly, 1/alpha_alg = 48 b0/pi, so
+     1/alpha(0) tests the share with no measured G.  One real 7 of the bridge in the running moves
+     1/alpha(0) by 1.6 percent, eighty million standard deviations.  The bridge read with its label
      (b0 = 19/3) puts 1/alpha(0) at 81.4.
-  Q2 (the contact). The vector weight is 1/6 - c/2 with c the Ricci
-     coefficient of the operator's Weitzenbock term. The Hodge
-     Laplacian on 1-forms is the rough Laplacian plus Ricci
-     (Bochner), so c = 1: on the unit four sphere, from the spectra of
-     coexact and exact 1-forms less two ghosts, the heat trace's a1 is
-     -8 = 2 x (1/6 - 1/2) x R, and the rough Laplacian gives +4 =
-     2 x (1/6) x R. The same Weitzenbock term carries the field
-     strength, the paramagnetic 4 of the vector's 11/3: without it b0
-     is -16/3, S0 is negative and no scale transmutes below M_b.
-  Q3 (the thresholds). On the one list every row is light or amount
-     and vents with weight one, so the stiffness is 25.83 / 43.83 /
-     61.83 at every regulator.  The sign needs no threshold. On the
+  Q2 (the contact). The vector weight is 1/6 - c/2 with c the Ricci coefficient of the operator's
+     Weitzenbock term. The Hodge Laplacian on 1-forms is the rough Laplacian plus Ricci (Bochner),
+     so c = 1: on the unit four sphere, from the spectra of coexact and exact 1-forms
+     less two ghosts, the heat trace's a1 is -8 = 2 x (1/6 - 1/2) x R, and the rough Laplacian gives
+     +4 = 2 x (1/6) x R. The same Weitzenbock term carries the field strength, the paramagnetic 4 of
+     the vector's 11/3: without it b0 is -16/3, S0 is negative and no scale transmutes below M_b.
+  Q3 (the thresholds). On the one list every row is light or amount and vents with weight one, so
+     the stiffness is 26.17 / 44.17 / 62.17 at every regulator.  The sign needs no threshold. On the
      lattice of shares the boundary reading c is the whole
-     (boundary_lattice.py), and it uses no gate. G depends on the ruler
-     and the common mode, which root.py computes before gravity.py
-     runs.  The threshold of S and the band of M decide no number for
-     the sign or the stiffness. They state that the anchored regulator
-     lies inside the boundary, t0 M_b^2 = 4.11 / 6.98 / 9.84. The
-     verdicts on the boundary reading do depend on the threshold.  Three
-     exclusions rest on the wired threshold: the GR factor 4 pi in k,
-     which S passes under two of its six conventions (g_path_trials.py
-     G10); c = 2 pi on the menu of shares (boundary_whole.py B3). And
-     the 71 lattice values (boundary_lattice.py L3). The ground for
-     k = 1 that uses no threshold is the coupling variable,
+     (boundary_lattice.py), and it uses no gate. G depends on the ruler and the common mode, which
+     root.py computes before gravity.py runs.  The threshold of S and the band of M decide no number
+     for the sign or the stiffness. They state that the anchored regulator lies inside the boundary,
+     t0 M_b^2 = 4.16 / 7.03 / 9.89. The verdicts on the boundary reading do depend on the threshold.
+     Three exclusions rest on the wired threshold: the GR factor 4 pi in k, which S passes under two
+     of its six conventions (g_path_trials.py G10); c = 2 pi on the menu of shares
+     (boundary_whole.py B3). And the 71 lattice values (boundary_lattice.py L3). The ground for k =
+     1 that uses no threshold is the coupling variable,
      coupling_normalization.py, an identification.
 
-RESULT. The amount's zero share is T1 read on the operator that gives
-a share, and 1/alpha(0) tests it without G. The covariant contact is
-the Weitzenbock identity of the gauge field's own operator, the one
-whose field strength term gives b0 its 11/3. No verdict on the sign
-or the stiffness depends on the gates' thresholds. The exclusion of
-4 pi from k does depend on the wired threshold.  coupling_normalization.py
-grounds k = 1 without it, as an identification.
+RESULT. The amount's zero share is the horizon reading on the operator that gives a share, and
+1/alpha(0) tests it without G. The covariant contact is the Weitzenbock identity of the gauge
+field's own operator, the one whose field strength term gives b0 its 11/3. No verdict on the sign or
+the stiffness depends on the gates' thresholds. The exclusion of 4 pi from k does depend on the
+wired threshold.  coupling_normalization.py grounds k = 1 without it, as an identification.
 
-Scope: one loop heat kernel weights on the one list. The four sphere is
-a check of the local coefficient, which holds on any background.
+Scope: one loop heat kernel weights on the one list. The four sphere is a check of the local coefficient,
+which holds on any background.
 
 Usage: python3 tests/probes/gravity_premises.py
 """
@@ -159,7 +142,7 @@ def run(report=print):
            + " / ".join(f"{v[0]:.2f}" for v in sig.values()) + ". Anchored t0 M_b^2 = "
            + " / ".join(f"{t:.2f}" for t in t0.values()))
 
-    report("RESULT: the zero share is T1 on the operator that gives a share, tested by 1/alpha(0) without G. The "
+    report("RESULT: the zero share is the horizon reading on the operator that gives a share, tested by 1/alpha(0) without G. The "
            "contact is the gauge operator's Weitzenbock term. No verdict on the sign or the stiffness depends on the thresholds. "
            "k = 1 against 4 pi depends on the wired threshold, and the coupling variable grounds it without the threshold "
            "(an identification).")

@@ -1,225 +1,160 @@
 """g_path_trials.py: the trials ledger of the G prediction.
 
-WHAT THIS MODULE COMPUTES.  The engine predicts M_Pl, and so G, by
-inverting the electron's closure (root.py, _F_e_of):
+WHAT THIS MODULE COMPUTES.  The engine predicts M_Pl, and so G, by inverting the electron's closure (root.py, _F_e_of):
 
     M_Pl = m_e / [C_EFF e^{-S} Delta_e^2 (1 + c2 alpha/2pi)
                   (1 - w4 (alpha/2pi)^2 Delta_e)],
     S = 2 pi / (b0 alpha_G2),  alpha_G2 = P h / 2pi = 1/(24 pi).
 
-No continuous parameter is tuned on this path, and several factors
-are chosen from finite menus. A path counts as a closure when the
-closure is explained: why it holds, and why its alternatives fail on
-grounds other than the target. This module places every choice on the
-G path beside its menu. It solves for M_Pl again with each alternative,
-the other choices held at their canonical values, and states the
-explanation each choice has.
+No continuous parameter is tuned on this path, and several factors are chosen from finite menus. A
+path counts as a closure when the closure is explained: why it holds, and why its alternatives fail
+on grounds other than the target. This module places every choice on the G path beside its menu. It
+solves for M_Pl again with each alternative, the other choices held at their canonical values, and
+states the explanation each choice has.
 
 THE CHOICES (the explanation each has in the repository):
   theta = h(fund) = 2/9   EXPLAINED, blind: the positivity and
-                          nondegeneracy gates leave it alone
-                          (tests/probes/theta_menu.py)
+                          nondegeneracy gates leave it alone (tests/probes/theta_menu.py)
   b0 = 32/3               EXPLAINED by matter content (d11 Dirac in
-                          the 7, couplings.py); Weyl counting gives 38/3,
-                          the labelled bridge light 19/3, light G2 scalars 21/2
-                          (boundary_content.py B2)
+                          the 7, couplings.py); Weyl counting gives 38/3, the labelled bridge light 19/3,
+                          light G2 scalars 21/2 (boundary_content.py B2)
   boundary M_b            IDENTIFIED (root.py): the scale where
-                          alpha_G2 = 1/(24 pi) holds is taken to be the
-                          full Planck mass. With G = 1/(c M_b^2), c is
-                          the regulator t0 M_b^2 under another name, and
-                          G is the only observable that depends on it.
-                          The lane excludes readings that place the
-                          regulator at a chosen scale. Of the factors
-                          of general relativity, the gates as wired
-                          pass k = 1 alone, with no measured G, and G
-                          tests it (G10). That exclusion rests on the
-                          wired threshold. Its independent ground is
-                          the coupling variable, an identification
+                          alpha_G2 = 1/(24 pi) holds is taken to be the full Planck mass. With G =
+                          1/(c M_b^2), c is the regulator t0 M_b^2 under another name, and G is the
+                          only observable that depends on it. The lane excludes readings that place
+                          the regulator at a chosen scale. Of the factors of general relativity, the
+                          gates as wired pass k = 1 alone, with no measured G, and G tests it (G10).
+                          That exclusion rests on the wired threshold. Its independent ground is the
+                          coupling variable, an identification
                           (tests/probes/coupling_normalization.py)
   loop order              EXPLAINED for G by the boundary principle
-                          (the map is read whole at M_b). The datum
-                          1/(24 pi) belongs to no perturbative scheme,
-                          so it enters as the closure action
-                          S0 = 2 pi/(b0 alpha). That is the only reading
-                          with no scheme constant. Taken as a coupling
-                          in an analytic scheme, it presupposes that
-                          scheme and its result varies with the scheme
-                          (M_Pl x0.22 MS-bar, x0.23 DR-bar, x0.30 V;
-                          G6). The point mu* where the action matches
-                          MS-bar is alpha_s's identification (IH):
-                          k = (b1/2b0^2) ln 12 is the two loop Lambda
-                          factor there (G8)
+                          (the map is read whole at M_b). The datum 1/(24 pi) belongs to no
+                          perturbative scheme, so it enters as the closure action S0 = 2 pi/(b0 alpha).
+                          That is the only reading with no scheme constant. Taken as a
+                          coupling in an analytic scheme, it presupposes that scheme and its result
+                          varies with the scheme (M_Pl x0.22 MS-bar, x0.23 DR-bar, x0.30 V; G6). The
+                          point mu* where the action matches MS-bar is alpha_s's identification (IH):
+                          k = (b1/2b0^2) ln 12 is the two loop Lambda factor there (G8)
   alpha_G2 = P h/2pi      wiring.py's channel coupling definition. The
                           D^2_eff = 12 reading is the alternative
   C_EFF = 1/2             the closure's common mode taken whole:
-                          C_EFF P Delta^2 P = 1 with P Delta^2 P =
-                          1 + P v^2 P = 2, equal to the fundamental
-                          channel's weight 1/d10. The menu
-                          {4/9, 1/4, 2/9} needs Q = 3/4, 4/3, 3/2 and
-                          fails the forgetting or the Koide bound
-                          (tests/probes/frame_coefficients.py F1);
-                          G_F tests it
+                          C_EFF P Delta^2 P = 1 with P Delta^2 P = 1 + P v^2 P = 2, equal to the
+                          fundamental channel's weight 1/d10. The menu
+                          {4/9, 1/4, 2/9} needs Q = 3/4, 4/3, 3/2 and fails the forgetting or the
+                          Koide bound (tests/probes/frame_coefficients.py F1); G_F tests it
   c2 = -1 in (1 + c2 alpha/2pi)
-                          the bridge vertex that 1/alpha couples to,
-                          -2 pi R(h_bridge). The response rule admits no
-                          other weight of the web (frame_coefficients.py
-                          F2); G_F tests it
+                          the bridge vertex that 1/alpha couples to, -2 pi R(h_bridge). The response
+                          rule admits no other weight of the web (frame_coefficients.py F2); G_F
+                          tests it
   w4 = 27/2               the one channel share C_EFF of the unital
-                          Albert traversal 27 (frame_coefficients.py F3,
-                          echo_naturality.py); m_mu tests it on the
-                          29-entry menu (vertex_pinning.py)
+                          Albert traversal 27 (frame_coefficients.py F3, echo_naturality.py); m_mu
+                          tests it on the 29-entry menu (vertex_pinning.py)
 
 STATEMENTS (the numbers below check each one).
-  G1  Every choice except the depth-2 coefficient and the depth-4
-      weight moves M_Pl by an O(1) factor, so its menu supports the
-      0.1% statement: given the menus, M_Pl from the four integers
-      comes out within -0.11% at depth 1.
-  G2  The step from -1140 ppm to +21.5 ppm is the depth-2 coefficient
-      alone. Its menu is spaced by alpha/2pi = 1161 ppm in M_Pl
-      (581 ppm for half integers). For an unexplained coefficient, a
+  G1  Every choice except the depth 2 coefficient and the depth 4 weight moves M_Pl by an O(1) factor,
+      so its menu supports the 0.1% statement: given the menus, M_Pl from the four integers
+      comes out within -0.11% on the base alone.
+  G2  The step from -1140 ppm to +21.5 ppm is the depth 2 coefficient alone. Its menu is spaced by
+      alpha/2pi = 1161 ppm in M_Pl (581 ppm for half integers). For an unexplained coefficient, a
       match within the achieved 22 ppm has a 3.8% (7.7%) chance.
-  G3  The depth-4 weight moves M_Pl by 0.7 ppm. Across its whole
-      menu it spans 0 to 26 ppm.
-  G4  The same coefficient enters the electron in the ratio v_EW/m_e,
-      where M_Pl cancels: v_EW = M_Pl e^{-S_quark} with
-      S_quark = S0 - C2(26) + N (pi/512)/2pi - w16 (alpha/2pi)^2. G_F
-      fixes v_EW to 0.26 ppm. The c2 menu is the rival readings of
-      frame_coefficients.py F2, c2 = -2 pi R(h) = -h over the conformal
-      weights of the web: h_bridge = 1, h_7 = 2/5, h_26 = 3/5, h11 = 1/2
-      and h10 = 2/9. With N = 30 held, over those five readings x the
-      29-entry w16 menu, 145 combinations, exactly one lies within
-      2 sigma: (c2, N, w16) = (-1, 30, 16), at +0.019 ppm. The next is
-      2.7 ppm away (11 sigma), and 465 ppm among the readings at
-      w16 = 16. The vertex unit pi/512 and the depth-2 unit alpha(0)
-      are incommensurate, so no integer trade between N and c2 exists.
-  G5  The chance that a random G_F target finds a combination within
-      2 sigma is 0.22% with N = 30 and w16 = 16 taken as derived
-      (N = Tr+(Q^2) = h-dual(E8), w16 = charge trace x C2(26)), and
-      4.0% with N alone. On the derived N and w16, c2 = -1 is fixed
-      by G_F, an observable independent of G. The coefficient is
-      therefore explained by the electroweak closure, and the -55 ppm
-      on G is a prediction.
-  G6  C_EFF enters v_EW/m_e as 1/C_EFF, so G_F fixes it too: every
-      menu alternative moves v_EW by 11% or more. The exponent
-      S0 = 2 pi/(b0 alpha_G2) cancels from v_EW/m_e, and mu* = v_EW
-      e^(S_quark - S0 + C2(26)) carries no S0 either, so alpha_s does
-      not test it. G is the only precision test of the absolute
-      exponent: its -55 ppm is S0 at 6.1e-7. Of the choices S0 rests
-      on, b0 = 32/3 (matter content) and alpha_G2 = P h/2pi (wiring)
-      are structural. The one loop truncation treats the exponent as
-      an exact RG invariant. Its alternative moves M_Pl by a factor
-      near 5. That alternative is not a single reading. It treats the
-      boundary datum as a coupling in an analytic scheme, and each
-      scheme gives its own M_Pl (x0.218 MS-bar, x0.232 DR-bar, x0.303
-      V scheme), because the two loop relation between coupling and
-      scale carries the scheme's constant. The boundary principle
-      reads the datum in no scheme ("at the boundary the map is read
-      whole", boundary.py). Every analytic reading is therefore
-      excluded at once. The closure action, alpha = 2 pi/(b0 S), is
-      the only reading that needs no scheme constant. For G the loop
-      order is explained without the measured G, and G tests it.
-  G7  The same one loop exactness fixes alpha_s. One loop running from
-      alpha_G2(M_Pl) = 1/(24 pi) over ln(M_Pl/mu*) = S0 - C2(26) gives
-      1/alpha(mu*) = 24 pi - (b0/2pi)(S0 - 6) = 32/pi exactly, the
-      couplings.py boundary pi/32 = 2pi/(b0 C2(26)). Two loop G2
-      running over the same interval gives alpha_G2(mu*) = 0.1112 and
-      alpha_s(M_Z) = 0.1374, 21.5 sigma from PDG. One loop gives
-      0.11839 (+0.4 sigma). So 1/(24 pi) is not the MS-bar coupling at
-      M_Pl. The G2 coupling is the closure action, alpha = 2pi/(b0 S).
-      Actions add (S(mu*) = C2(26)), and G tests the exponent at 5e-7.
-  G8  The action reading meets MS-bar at mu* only by identification.
-      With the standard two loop MS-bar Lambda taken as the action's
-      Lambda, alpha_MS(mu*) = 0.0855 and alpha_s(M_Z) = 0.1007
-      (-19.2 sigma). Scheme constants of +-0.5 give -8.4 and
-      -28.3 sigma. The engine's alpha_s holds for alpha_MS(mu*) = pi/32
-      exactly, a scheme constant k = -(b1/2b0^2) ln(b0/128) = +0.8445,
-      Lambda_action = 2.327 Lambda_MSbar. Since b0/128 = 1/12 is
-      b0 alpha/4pi at alpha = pi/32, k is the two loop Lambda factor
-      (b0 alpha/4pi)^(-b1/2b0^2) at mu*, not a finite conversion. The
-      action and MS-bar couplings coincide at mu*, and the G6
-      alternative is the same factor evaluated at M_b. The loop order
-      and k are one identification. The alpha_s agreement is
-      therefore conditional on that identification at the matching
-      scale, which the engine does not derive. A derivation of the
-      action to MS-bar conversion that gives any other constant kills
+  G3  The depth 4 weight moves M_Pl by 0.7 ppm. Across its whole menu it spans 0 to 26 ppm.
+  G4  The same coefficient enters the electron in the ratio v_EW/m_e, where M_Pl cancels: v_EW =
+      M_Pl e^{-S_quark} with
+      S_quark = S0 - C2(26) + N (pi/512)/2pi - w16 (alpha/2pi)^2. G_F fixes v_EW to 0.26 ppm. The c2
+      menu is the rival readings of frame_coefficients.py F2, c2 = -2 pi R(h) = -h over the
+      conformal weights of the web: h_bridge = 1, h_7 = 2/5, h_26 = 3/5, h11 = 1/2 and h10 = 2/9.
+      With N = 30 held, over those five readings x the 29-entry w16 menu, 145 combinations, exactly
+      one lies within 2 sigma: (c2, N, w16) = (-1, 30, 16), at +0.019 ppm. The next is 2.7 ppm away
+      (11 sigma), and 465 ppm among the readings at w16 = 16. The vertex unit pi/512 and the depth 2
+      unit alpha(0) are incommensurate, so no integer trade between N and c2 exists.
+  G5  The chance that a random G_F target finds a combination within 2 sigma is 0.22% with N = 30
+      and w16 = 16 taken as derived (N = Tr+(Q^2) = h-dual(E8), w16 = charge trace x C2(26)), and
+      4.0% with N alone. On the derived N and w16, c2 = -1 is fixed by G_F, an observable
+      independent of G. The coefficient is therefore explained by the electroweak closure, and the
+      -55 ppm on G is a prediction.
+  G6  C_EFF enters v_EW/m_e as 1/C_EFF, so G_F fixes it too: every menu alternative moves v_EW by
+      11% or more. The exponent S0 = 2 pi/(b0 alpha_G2) cancels from v_EW/m_e, and mu* = v_EW
+      e^(S_quark - S0 + C2(26)) carries no S0 either, so alpha_s does not test it. G is the only
+      precision test of the absolute exponent: its -55 ppm is S0 at 6.1e-7. Of the choices S0 rests on,
+      b0 = 32/3 (matter content) and alpha_G2 = P h/2pi (wiring) are structural. The one loop
+      truncation treats the exponent as an exact RG invariant. Its alternative moves M_Pl by a
+      factor near 5. That alternative is not a single reading. It treats the boundary datum as a
+      coupling in an analytic scheme, and each scheme gives its own M_Pl (x0.218 MS-bar, x0.232 DR-bar,
+      x0.303 V scheme), because the two loop relation between coupling and scale carries the
+      scheme's constant. The boundary principle reads the datum in no scheme ("at the boundary the
+      map is read whole", boundary.py). Every analytic reading is therefore excluded at once. The
+      closure action, alpha = 2 pi/(b0 S), is the only reading that needs no scheme constant. For G
+      the loop order is explained without the measured G, and G tests it.
+  G7  The same one loop exactness fixes alpha_s. One loop running from alpha_G2(M_Pl) = 1/(24 pi)
+      over ln(M_Pl/mu*) = S0 - C2(26) gives 1/alpha(mu*) = 24 pi - (b0/2pi)(S0 - 6) = 32/pi exactly,
+      the couplings.py boundary pi/32 = 2pi/(b0 C2(26)). Two loop G2 running over the same interval
+      gives alpha_G2(mu*) = 0.1112 and alpha_s(M_Z) = 0.1378, 22.0 sigma from PDG. One loop gives
+      0.11869 (+0.8 sigma). So 1/(24 pi) is not the MS-bar coupling at M_Pl. The G2 coupling is the
+      closure action, alpha = 2pi/(b0 S). Actions add (S(mu*) = C2(26)), and G tests the exponent at 5e-7.
+  G8  The action reading meets MS-bar at mu* only by identification. With the standard two loop
+      MS-bar Lambda taken as the action's Lambda, alpha_MS(mu*) = 0.0855 and alpha_s(M_Z) = 0.1010
+      (-18.9 sigma). Scheme constants of +-0.5 give -8.1 and -28.0 sigma. The engine's alpha_s holds
+      for alpha_MS(mu*) = pi/32 exactly, a scheme constant k = -(b1/2b0^2) ln(b0/128) = +0.8445,
+      Lambda_action = 2.327 Lambda_MSbar. Since b0/128 = 1/12 is b0 alpha/4pi at alpha = pi/32, k is
+      the two loop Lambda factor (b0 alpha/4pi)^(-b1/2b0^2) at mu*, not a finite conversion. The
+      action and MS-bar couplings coincide at mu*, and the G6 alternative is the same factor
+      evaluated at M_b. The loop order and k are one identification. The alpha_s agreement is
+      therefore conditional on that identification at the matching scale, which the engine does not derive.
+      A derivation of the action to MS-bar conversion that gives any other constant kills
       the alpha_s reading.
   G9  The band is narrow: alpha_s within 2 sigma allows
-      alpha_MS(mu*) between -1.57% and +1.01% of pi/32. Read as the
-      static potential (V) scheme coupling, a1 = (31/9)C_A -
-      (20/9)T_F n_f = 64/9 for G2 with three Dirac 7s, pi/32 gives
-      alpha_s = 0.1111 (-7.7 sigma). Read in MS without the 4pi e^-gamma
-      rescaling, 0.1465 (+31.6 sigma). The identification is
-      therefore specific: the closure action's coupling at the
+      alpha_MS(mu*) between -1.78% and +0.79% of pi/32. Read as the static potential (V) scheme coupling,
+      a1 = (31/9)C_A - (20/9)T_F n_f = 64/9 for G2 with three Dirac 7s, pi/32 gives
+      alpha_s = 0.1114 (-7.3 sigma). Read in MS without the 4pi e^-gamma rescaling, 0.1469 (+32.1 sigma).
+      The identification is therefore specific: the closure action's coupling at the
       matching scale is the MS-bar coupling, to about one percent.
-  G10 The boundary. The inversion computes M_b, the scale at which
-      alpha_G2 = 1/(24 pi) holds, and reads M_b as the full Planck
-      mass sqrt(hbar c/G). Read as the reduced mass sqrt(hbar c/8 pi G)
-      it moves M_Pl by sqrt(8 pi) = 5.01. As the regulator scale of the
-      cutoff identification t0 = d11 l_Pl^2, by sqrt(d11) = 1.73. With
-      1/G = Sigma/(2 pi t0) the full Planck reading is
-      t0 = Sigma/(2 pi) M_b^-2 = 4.112 l_Pl^2 on the engine's one list,
-      4.297 on the full ledger (boundary_content.py B4). The
-      regulator is the boundary written in proper time form, and the
-      cutoff menu of sakharov_normalisation.py FACT 3 is its menu.
-      Write G = 1/(c M_b^2). The anchored regulator is the root of
-      Sigma(t0) = 2 pi c t0, so choosing c is choosing t0 M_b^2. c is
-      the regulator under another name, and no source derives the
-      regulator (sakharov_normalisation.py FACT 6, 7). Every other
-      dimensionful output of the engine is computed from M_b, so c
-      affects G alone (and rho_crit, which is G times H0^2).
-      Gate S, with no measured G, asks t0 >= M_b^-2, so c <= 4.11 /
-      6.98 / 9.84 at contacts +1 / 0 / -1.
-      Two readings place the regulator: the cutoff scale, c = d11
-      (t0 = d11 l_Pl^2, FACT 7's diagnostic), and the regulator at the
-      boundary, c = Sigma/(2 pi) (t0 = M_b^-2, on S's edge, M_Pl x2.03).
-      Each obtains G from the ledger with the regulator placed at a
-      chosen scale, which the lane excludes. The regulator's
-      normalization is scheme dependent (FACT 6, 7), so identifying
-      the regulator with a chosen scale has no scheme free content.
-      The remaining readings relate M_b to G itself,
-      M_b^2 = 1/(k G), with k a factor with which G enters general
-      relativity: 1 (force law), 4 pi (Gauss), 8 pi (field equations),
-      16 pi (action), 32 pi (graviton coupling).
-      S's threshold is soft, so it is evaluated under each convention:
-      the boundary at t0 = 0.267, 1 or 3.74 M_b^-2 (a row at M_b at
-      half weight, the nominal point, its mirror), with a sharp or a
-      smooth regulator (FACT 7's 2 ln 2). k = 1 passes under every
-      convention; 8 pi, 16 pi and 32 pi fail under every convention
-      (at the nominal threshold 8 pi would need 758 to 974 bridge
-      units across the contacts, against the 65-376 window); 4 pi
-      passes under two of six. At the wired threshold, the nominal
-      point at every contact (gravity.py gate S), 4 pi fails at each
-      contact and 2 pi at the covariant one, and gate M, the anchored
-      regulator within 0.6 to 15 M_b^-2, fails 4 pi at two contacts.
-      Off the menu, c = 2 or 3 passes under four of six and at the
-      wired threshold. On the menu the gates as wired leave k = 1
-      alone, with no measured G, and G tests it. That exclusion of
-      2 pi and 4 pi rests on the wired threshold. Its independent
-      ground is the coupling variable, an identification. 1/alpha(0)
-      matches the force law coefficient, a factor 4 pi from either
-      rationalized one, and a single definition gives the common mode
-      in the same variable (tests/probes/coupling_normalization.py).
-      The menu itself, the factors of general relativity, is a
-      judgment. The wired gates hold c between 0.656 and 4.11.
-      Why c stays an identification. c has one observable in nature as
-      well as in the engine: general relativity has one coupling
-      besides Lambda, so every gravitational observable measures G.
-      The ledger fixes c only to order one (S, M), and the lane forbids
-      sharpening it through the regulator. No present premise can fix
-      c, and no observable except G can test it. So c is an
+  G10 The boundary. The inversion computes M_b, the scale at which alpha_G2 = 1/(24 pi) holds, and
+      reads M_b as the full Planck mass sqrt(hbar c/G). Read as the reduced mass sqrt(hbar c/8 pi G)
+      it moves M_Pl by sqrt(8 pi) = 5.01. As the regulator scale of the cutoff identification t0 =
+      d11 l_Pl^2, by sqrt(d11) = 1.73. With 1/G = Sigma/(2 pi t0) the full Planck reading is
+      t0 = Sigma/(2 pi) M_b^-2 = 4.165 l_Pl^2 on the engine's one list, 4.350 on the full ledger
+      (boundary_content.py B4). The regulator is the boundary written in proper time form, and the
+      cutoff menu of sakharov_normalisation.py FACT 3 is its menu. Write G = 1/(c M_b^2). The
+      anchored regulator is the root of Sigma(t0) = 2 pi c t0, so choosing c is choosing t0 M_b^2. c
+      is the regulator under another name, and no source derives the regulator
+      (sakharov_normalisation.py FACT 6, 7). Every other dimensionful output of the engine is
+      computed from M_b, so c affects G alone (and rho_crit, which is G times H0^2). Gate S, with no
+      measured G, asks t0 >= M_b^-2, so c <= 4.16 / 7.03 / 9.89 at contacts +1 / 0 / -1.
+      Two readings place the regulator: the cutoff scale, c = d11 (t0 = d11 l_Pl^2, FACT 7's diagnostic),
+      and the regulator at the boundary, c = Sigma/(2 pi) (t0 = M_b^-2, on S's edge,
+      M_Pl x2.04). Each obtains G from the ledger with the regulator placed at a chosen scale, which
+      the lane excludes. The regulator's normalization is scheme dependent (FACT 6, 7), so
+      identifying the regulator with a chosen scale has no scheme free content. The remaining
+      readings relate M_b to G itself,
+      M_b^2 = 1/(k G), with k a factor with which G enters general relativity: 1 (force law), 4 pi (Gauss),
+      8 pi (field equations), 16 pi (action), 32 pi (graviton coupling).
+      S's threshold is soft, so it is evaluated under each convention: the boundary at t0 = 0.267, 1
+      or 3.74 M_b^-2 (a row at M_b at half weight, the nominal point, its mirror), with a sharp or a
+      smooth regulator (FACT 7's 2 ln 2). k = 1 passes under every convention; 8 pi, 16 pi and 32 pi
+      fail under every convention (at the nominal threshold 8 pi would need 756 to 972 bridge units
+      across the contacts, against the 63-374 window); 4 pi passes under two of six. At the wired threshold,
+      the nominal point at every contact (gravity.py gate S), 4 pi fails at each contact
+      and 2 pi at the covariant one, and gate M, the anchored regulator within 0.6 to 15 M_b^-2,
+      fails 4 pi at two contacts. Off the menu, c = 2 or 3 passes under four of six and at the wired threshold.
+      On the menu the gates as wired leave k = 1 alone, with no measured G, and G tests it.
+      That exclusion of 2 pi and 4 pi rests on the wired threshold. Its independent ground is
+      the coupling variable, an identification. 1/alpha(0) matches the force law coefficient, a
+      factor 4 pi from either rationalized one, and a single definition gives the common mode in the
+      same variable (tests/probes/coupling_normalization.py). The menu itself, the factors of
+      general relativity, is a judgment. The wired gates hold c between 0.660 and 4.16. Why c stays
+      an identification. c has one observable in nature as well as in the engine: general relativity
+      has one coupling besides Lambda, so every gravitational observable measures G. The ledger
+      fixes c only to order one (S, M), and the lane forbids sharpening it through the regulator. No
+      present premise can fix c, and no observable except G can test it. So c is an
       identification by necessity, and G is its test.
-      The parameter free values that give the 1 have rivals: unity in
-      the engine's coupling variable against the amount's 1/(2 pi),
-      and the q = 0 second moment Pv2P = 1 against the per mode 1/2.
-      Each rivalry sets a sum against one of its shares. The common
-      mode carries no label that could pick out a share, so it takes
-      the sum. On the menu of the engine's own shares, c = 1 alone
-      passes S under every convention (tests/probes/boundary_whole.py).
-      On the whole lattice of those shares, 216 readings each with c
-      at least one, it is the only fusion closed set of closures that
-      holds every closure (tests/probes/boundary_lattice.py). That is
-      the common mode at depth one. On the depth four web it is the
-      count of the lepton circulant (tests/probes/common_mode_count.py):
+      The parameter free values that give the 1 have rivals: unity in the engine's coupling variable
+      against the amount's 1/(2 pi), and the q = 0 second moment Pv2P = 1 against the per mode 1/2.
+      Each rivalry sets a sum against one of its shares. The common mode carries no label that could
+      pick out a share, so it takes the sum. On the menu of the engine's own shares, c = 1 alone
+      passes S under every convention (tests/probes/boundary_whole.py). On the whole lattice of
+      those shares, 216 readings each with c at least one, it is the only fusion closed set of
+      closures that holds every closure (tests/probes/boundary_lattice.py). That is the common mode
+      at depth one. On the depth four web it is the count of the lepton circulant (tests/probes/common_mode_count.py):
       G M_b^2 = 3 Q_l - 1, c = 1/(3 Q_l - 1). This is the
       identification that G tests (root.py, THE COMMON MODE).
 
@@ -327,14 +262,14 @@ def loop_order():
 
     def alpha_MZ(a_star):
         MV = math.sqrt(4 * math.pi * a_star) * v0 * math.sqrt(float(r.E_v2) / 3)
-        lam3 = 1 - r.d11 * r.n7 * math.log(MV / mu_star)
+        lam3 = 1 - float(cpl.W_COSET) * math.log(MV / mu_star)
         a = 1 / (1 / a_star - lam3 / (12 * math.pi))
         return cpl._run_SM_2loop(cpl._run_SM_2loop(a, mu_star, mt, 6), mt, 91.1876, 5)
     one, two = down(a_pl, 0), down(a_pl, 1)
     out = dict(inv_alpha_star_one=1 / one, alpha_star_two=two,
                alpha_MZ_one=alpha_MZ(one), alpha_MZ_two=alpha_MZ(two), alpha_MZ_of=alpha_MZ)
     assert abs(1 / one - 32 / math.pi) < 1e-6
-    assert abs(out["alpha_MZ_one"] - 0.11839) < 5e-5 and out["alpha_MZ_two"] > 0.135
+    assert abs(out["alpha_MZ_one"] - 0.11869) < 5e-5 and out["alpha_MZ_two"] > 0.135
     return out
 
 
@@ -350,7 +285,7 @@ def scheme_conversion():
         f = lambda a: 2 * math.pi / (b0 * a) + (b1 / (2 * b0**2)) * math.log(b0 * a / (4 * math.pi)) + k - 6
         a_ms = brentq(f, 1e-3, 2.0)
         out[k] = (a_ms, alpha_MZ(a_ms))
-    assert abs(out[0.0][1] - 0.1007) < 3e-4 and abs(k_needed - 0.8445) < 1e-3
+    assert abs(out[0.0][1] - 0.1010) < 3e-4 and abs(k_needed - 0.8445) < 1e-3
     return out
 
 
@@ -376,9 +311,8 @@ def scheme_band():
 def datum_readings():
     """G6: the boundary datum read as the closure action or as a coupling of an analytic scheme.
 
-    Read as alpha_X(M_b) with 1/alpha_MS = 1/alpha_X + delta_X and the
-    two loop Lambda, each scheme gives its own S. The action reading
-    S0 = 2 pi/(b0 alpha) carries no scheme constant.
+    Read as alpha_X(M_b) with 1/alpha_MS = 1/alpha_X + delta_X and the two loop Lambda, each scheme
+    gives its own S. The action reading S0 = 2 pi/(b0 alpha) carries no scheme constant.
     """
     b0, b1 = 32 / 3, 232 / 3
     a = 1 / (24 * math.pi)
@@ -400,10 +334,9 @@ def datum_readings():
 def boundary_gate():
     """G10: the boundary menu tested by gate S on the one list, with no measured G.
 
-    G = 1/(c M_b^2). The anchored regulator solves Sigma(t0) = 2 pi c t0
-    with t0 in M_b^-2, and gate S (boundary.inside) asks t0 >= M_b^-2,
-    the same test for every reading. The regulator placed at the
-    boundary is c = Sigma(M_b^-2)/(2 pi), contact by contact.
+    G = 1/(c M_b^2). The anchored regulator solves Sigma(t0) = 2 pi c t0 with t0 in M_b^-2, and gate
+    S (boundary.inside) asks t0 >= M_b^-2, the same test for every reading. The regulator placed at
+    the boundary is c = Sigma(M_b^-2)/(2 pi), contact by contact.
     """
     from scipy.optimize import brentq
     from interference import boundary as B
@@ -490,14 +423,14 @@ def run(report=print):
     out_g = dict(G_ppm=g_ppm, G_sigma=1e-6 * g_ppm / SIGMA_G)
     assert abs(g_ppm + 54.6) < 0.1
     report(f"canon: M_Pl {out['c2']['-1.0']:+.1f} ppm, G {g_ppm:+.1f} ppm "
-           f"({1e-6 * g_ppm / SIGMA_G:+.2f} sigma); M_Pl through depth 1 alone {depth1:+.1f} ppm")
+           f"({1e-6 * g_ppm / SIGMA_G:+.2f} sigma); M_Pl on the base alone {depth1:+.1f} ppm")
     for name, res in out.items():
         if name == "w4":
             continue
         report(f"  {name:9s}: " + ", ".join(f"{k} {v:+.3g}" for k, v in res.items()))
     report(f"  w4 menu  : 29 entries span {w4_span:.1f} ppm in M_Pl; 27/2 sits at "
            f"{out['w4']['27/2'] - out['w4']['0']:+.2f} ppm from 'no term'")
-    report(f"depth-2 coefficient: menu spacing {spacing:.0f} ppm (integer), {spacing / 2:.0f} ppm "
+    report(f"depth 2 coefficient: menu spacing {spacing:.0f} ppm (integer), {spacing / 2:.0f} ppm "
            f"(half integer). Chance of a match within {achieved:.1f} ppm: "
            f"{100 * luck_int:.1f}% / {100 * luck_half:.1f}%")
     gf = gf_lock()
@@ -531,7 +464,7 @@ def run(report=print):
            + ". At the wired threshold S and M pass "
            + ", ".join(f"k = {n}" for n, v in bg["wired"].items() if all(v))
            + f"; c window {bg['c_window'][0]:.3f} to {bg['c_window'][1]:.2f}; G tests k = 1")
-    report("RESULT: the depth-2 coefficient is fixed by G_F on the derived N = 30 and w16 = 16, "
+    report("RESULT: the depth 2 coefficient is fixed by G_F on the derived N = 30 and w16 = 16, "
            "so the ppm statement on G is a prediction. The 0.1% statement rests on O(1)-spaced "
            "menus: C_EFF is fixed by G_F (G6). The wired gates leave k = 1 alone on the GR menu "
            "without G, and G tests it (G10). The loop order takes the closure action whole. The point "

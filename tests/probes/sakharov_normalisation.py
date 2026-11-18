@@ -1,139 +1,112 @@
 """The Sakharov normalisation, made exact.
 
 The canonical gravity ledger prints the diagnostic
-``G_ind/G_N = (2 pi d11)/Sigma`` under the cutoff t0 = d11 l_Pl^2
-(FACT 7). With G anchored the regulator is the boundary identification
-of root.py.  This probe computes
-``Sigma_target = 2 pi d11 = 6 pi``, the cutoff scheme ratios, two
-factorizations of the target, the q=0 dispersion and the vacuum rebase.
-Seven facts.
+``G_ind/G_N = (2 pi d11)/Sigma`` under the cutoff t0 = d11 l_Pl^2 (FACT 7). With G anchored the
+regulator is the boundary identification of root.py.  This probe computes
+``Sigma_target = 2 pi d11 = 6 pi``, the cutoff scheme ratios, two factorizations of the target, the
+q=0 dispersion and the vacuum rebase. Seven facts.
 
-FACT 1 (the algebra anchor).  The standard proper time heat kernel
-gives 1/G_ind = Sigma/(2 pi t0) with t0 the proper time cutoff and
-Sigma the a1-weighted dof sum.  One minimally coupled scalar with a
-momentum cutoff (t0 = 1/Lambda^2) reproduces the textbook Sakharov
-value 1/G = Lambda^2/(12 pi).  The imported mathematics is standard
-(DeWitt Seeley). Nothing engine specific enters here.
+FACT 1 (the algebra anchor).  The standard proper time heat kernel gives 1/G_ind = Sigma/(2 pi t0)
+with t0 the proper time cutoff and Sigma the a1-weighted dof sum.  One minimally coupled scalar with
+a momentum cutoff (t0 = 1/Lambda^2) reproduces the textbook Sakharov value 1/G = Lambda^2/(12 pi).
+The imported mathematics is standard (DeWitt Seeley). Nothing engine specific enters here.
 
-FACT 2 (the exact target identity).  G_ind = G_N at Sigma = 6 pi is,
-through FACT 1, exactly
+FACT 2 (the exact target identity).  G_ind = G_N at Sigma = 6 pi is, through FACT 1, exactly
 
     Sigma_target = 2 pi d11,   equivalently   t0 = d11 l_Pl^2.
 
 The target is an expression in d11.
 
-FACT 3 (the cutoff schemes).  The substrate natural cutoffs give
-G_ind/G_N = (target implied by t0) / (counted Sigma), in the exact
-ratios 1 : 2 : 4 : 12 for t0 = xi0^2, 2 xi0^2, l_Pl^2, d11 l_Pl^2
-(with xi0 = l_Pl/2).  With the standard per state weights the counted
-Sigma is 27, so the d11 scheme reads 2 pi/9 = 0.698 and the unfactored
-schemes read 0.058, 0.116, 0.233.
+FACT 3 (the cutoff schemes).  The substrate natural cutoffs give G_ind/G_N = (target implied by t0)
+/ (counted Sigma), in the exact ratios 1 : 2 : 4 : 12 for t0 = xi0^2, 2 xi0^2, l_Pl^2, d11 l_Pl^2
+(with xi0 = l_Pl/2).  With the standard per state weights the counted Sigma is 82/3, so the d11
+scheme reads 9 pi/41 = 0.690 and the unfactored schemes read 0.057, 0.115, 0.230.
 
 FACT 4 (one cutoff identity written in two equivalent forms).
   (i)  channel coupling reading, the law behind alpha_G2
        (coupling = closure probability x local response):
            1/G = P * Sigma/(2 pi xi0^2)
-       with P = 1/(d10^2 d11) the wiring derived pointed closure
-       probability and xi0 = C_EFF l_Pl = l_Pl/d10 the trace lifted
-       Planck length.  The d10^2 cancels EXACTLY between P and
-       xi0^2, leaving Sigma_target = 2 pi d11 for any d10.
-  (ii) common mode share reading: the metric is the q = 0 one of the
-       d11 Z3 channels of the gradient bilinear
-       (tests/probes/composite_metric.py),
+       with P = 1/(d10^2 d11) the wiring derived pointed closure probability and xi0 = C_EFF l_Pl =
+       l_Pl/d10 the trace lifted Planck length.  The d10^2 cancels EXACTLY between P and xi0^2,
+       leaving Sigma_target = 2 pi d11 for any d10.
+  (ii) common mode share reading: the metric is the q = 0 one of the d11 Z3 channels of the gradient bilinear (tests/probes/composite_metric.py),
        1/G = (1/d11) Sigma/(2 pi l_Pl^2).
 These are the same identity: P = (xi0/l_Pl)^2/d11, so
-xi0^2/P = d11 l_Pl^2. Both readings therefore give the same proper time
-cutoff t0 = d11 l_Pl^2 and the same target 2 pi d11. No discriminator is
-needed.
+xi0^2/P = d11 l_Pl^2. Both readings therefore give the same proper time cutoff t0 = d11 l_Pl^2 and
+the same target 2 pi d11. No discriminator is needed.
 
-FACT 5 (rebase and dispersion of a uniform medium, gas sign g0 > 0).
-The length xi_0 = C_EFF l_Pl = l_Pl/d10 (root.py) is the length under which
-FACT 4's d10 cancellation fires.  The healing length of the
-Z3-symmetric uniform state and that of the clock condensate,
-mu_clock = (3 g0 - g1) rho0, differ by the rebase factor
-sqrt(mu_sym/mu_clock) = 1.3875, computed from the substrate's BdG
-constants.  The q=0 phase/phonon dispersion is verified here against
-the substrate's BdG: omega^2 = mu p^2 + p^4/4 (the k^4 coefficient
-is exactly 1/4 at hbar = m = 1, crossover 2/xi, so xi^2 = 1/mu here;
-record_area.py reads xi_0 = l_Pl/d10 in the range convention
-xi^2 = 1/(4 mu), half this length). This gapless response
-is the sound mode of a uniform medium.  The geometry channel is the
-gradient bilinear of the carrier in the empty field
+FACT 5 (rebase and dispersion of a uniform medium, gas sign g0 > 0). The length xi_0 = C_EFF l_Pl =
+l_Pl/d10 (root.py) is the length under which FACT 4's d10 cancellation fires.  The healing length of the
+Z3-symmetric uniform state and that of the clock condensate, mu_clock = (3 g0 - g1) rho0, differ by
+the rebase factor
+sqrt(mu_sym/mu_clock) = 1.3875, computed from the substrate's BdG constants.  The q=0 phase/phonon
+dispersion is verified here against the substrate's BdG: omega^2 = mu p^2 + p^4/4 (the k^4
+coefficient is exactly 1/4 at hbar = m = 1, crossover 2/xi, so xi^2 = 1/mu here; record_area.py
+reads xi_0 = l_Pl/d10 in the range convention xi^2 = 1/(4 mu), half this length). This gapless response
+is the sound mode of a uniform medium.  The geometry channel is the gradient bilinear of the carrier
+in the empty field
 (tests/probes/composite_metric.py).
 
-FACT 6 (no coefficient is read from the ledger; three derivation routes
-are closed).  With the standard per state weights the ledger as entered gives
-6 pi/Sigma = 0.698 under a covariant regulator and t0 = d11 l_Pl^2 (a diagnostic, FACT 7).  Closing at 6 pi would need
-either a per channel weight 0.122 in place of the minimal 1/6, or
-t0 = 4.297 l_Pl^2.  None of the places such a number could come from
-supplies it:
+FACT 6 (no coefficient is read from the ledger; three derivation routes are closed).  With the
+standard per state weights the ledger as entered gives 6 pi/Sigma = 0.690 under a covariant
+regulator and t0 = d11 l_Pl^2 (a diagnostic, FACT 7).  Closing at 6 pi would need either a per
+channel weight 0.120 in place of the minimal 1/6, or t0 = 4.350 l_Pl^2.  None of the places such a
+number could come from supplies it:
   (a) Depth.  Every post searchlight term in the web reads
-      eq_loop = (alpha/2pi)^2. The depth-4 terms are 5e-7 to 3e-6
-      relative and a depth-5 echo would move Sigma by ~4e-8.  The
-      gap is 0.43.  No stiffness node reads eq_loop (the bridge carries
-      the loop and receives no echo of it), asserted below. The common
-      mode's own node reads it once, at 3.6e-5 (root.py).
-  (b) The Albert junction.  In the Tits construction the bridge is
-      Im(O) x J3(O)_0, traceless in both factors, so a channel has
-      zero linear projection on the unit and its quadratic vent into
-      the unique (1,1) invariant is its own trace norm.  The depth-4
-      transport is an Albert automorphism, block diagonal on 1 + 26,
-      so the per channel multiplier is exactly 1 (theorem; the
-      explicit J3(O) check is kept with this probe).
-  (c) The substrate.  The q=0 channel is shift symmetric, so xi = 0
-      exactly. The quantum pressure corrections (1/4) grad^2 ln rho
-      and p^4/4 multiply p^2 and are metric corrections, not curvature
-      couplings.  The p^4 dispersion softens the induced-1/G
-      divergence from 1/t0 to sqrt(pi) Lambda_h/sqrt(t0) and does not
-      remove it (asserted below). It belongs to a condensate, not to the
-      vacuum. A condensate filling space needs xi > 2.7e6 l_Pl to
-      keep c_T = c (carrier_sakharov.py). The record held inside a lump
-      regulates only for a Planckian carrier
-      (closed_event_scale.py).  t0 stays an identification (Volovik:
-      the numerical factor depends on the cut off procedure).
-  (d) The spectrum.  Only the bridge count 182 and the 14 G2 vectors
-      are forced. The ledger as entered, with the G2 scalars light,
-      gives 0.698. The engine's one list, with the G2 scalars as the R6
-      composite, gives 0.730.  The amount has no G2 vertex, so no radiative xi
-      is available to it (interference/boundary.py, THE AMOUNT'S
-      COUPLING).
-Result: the bridge's sign repair and the lane are derived. The ledger
-serves as a closure lane, and no coefficient is read from it. In
-gravity.py the running and the stiffness are both read on the one list,
+      eq_loop = (alpha/2pi)^2. The depth 4 terms are 5e-7 to 3e-6 relative and a depth 5 echo would
+      move Sigma by ~4e-8.  The gap is 0.45.  No stiffness node reads eq_loop (the bridge carries
+      the loop and receives no echo of it), asserted below. The common mode's own node reads it once,
+      at 3.6e-5 (root.py).
+  (b) The Albert junction.  In the Tits construction the bridge is Im(O) x J3(O)_0, traceless in
+      both factors, so a channel has zero linear projection on the unit and its quadratic vent into
+      the unique (1,1) invariant is its own trace norm.  The depth 4 transport is an Albert automorphism,
+      block diagonal on 1 + 26, so the per channel multiplier is exactly 1 (theorem;
+      the explicit J3(O) check is kept with this probe).
+  (c) The substrate.  The q=0 channel is shift symmetric, so xi = 0 exactly. The quantum pressure
+      terms (1/4) grad^2 ln rho and p^4/4 multiply p^2 and are metric terms, not curvature couplings.
+      The p^4 dispersion softens the induced-1/G divergence from 1/t0 to sqrt(pi)
+      Lambda_h/sqrt(t0) and does not remove it (asserted below). It belongs to a condensate, not to
+      the vacuum. A condensate filling space needs xi > 2.7e6 l_Pl to keep c_T = c (carrier_sakharov.py).
+      The record held inside a lump regulates only for a Planckian carrier
+      (closed_event_scale.py).  t0 stays an identification (Volovik: the numerical factor depends on
+      the cut off procedure).
+  (d) The spectrum.  Only the bridge count 182 and the 14 G2 vectors are forced. The ledger as entered,
+      with the G2 scalars light, gives 0.690. The engine's one list, with the G2 scalars as
+      the R6 composite, gives 0.720.  The amount has no G2 vertex, so no radiative xi is available
+      to it (interference/boundary.py, THE AMOUNT'S COUPLING).
+Result: the bridge's sign repair and the lane are derived. The ledger serves as a closure lane, and
+no coefficient is read from it. In gravity.py the running and the stiffness are both read on the one list,
 with the bridge as amount, and the six gates pass
 (tests/probes/horizon_amount.py). The ledger as entered passes them too.
 
-FACT 7 (what the ratio is, and what the framework's G prediction is).
-G cancels out of G_ind/G_N: the ratio is 2 pi (t0/l_Pl^2)/Sigma, a
-dimensionless consistency check between two identifications, the
-anchor inversion m_e -> M_Pl (the Planck tie, root.py) and the
-proper time cutoff t0 = d11 l_Pl^2.  The framework's prediction of
-G is the anchor inversion itself: M_Pl at +22 ppm, G at -55 ppm, with
-no gravitational dynamics in it.  The Sakharov ratio adds the
-O(1) statement that the induced stiffness is Planckian and attractive.
-Its number is regulator dependent.  Asserted below: under the same
-rows, the vector contact coefficient +1 (covariant proper time: Kabat's
-contact term, which Donnelly-Wall 1412.1895 identify as the entanglement
-entropy of the gauge field's edge modes), 0 (hard momentum cutoff on
-the physical polarizations) and -1 give 0.698,
-0.419 and 0.299, all attractive; a smooth regulator shape
-f(u) = (1 - e^-u)^2 rescales 1/G by int f/u^2 = 2 ln 2 and gives 0.504.
-What survives every scheme is the sign and the order of magnitude.
-Every row couples to one universal tensor metric: the gradient
-bilinear of the carrier, written without a background. Each row's
-weight a1 is its share of the stiffness of that metric's tensor mode
-(tests/probes/composite_metric.py).
+FACT 7 (what the ratio is, and what the framework's G prediction is). G cancels out of G_ind/G_N:
+the ratio is 2 pi (t0/l_Pl^2)/Sigma, a dimensionless consistency check between two identifications,
+the anchor inversion m_e -> M_Pl (the Planck tie, root.py) and the proper time cutoff t0 = d11 l_Pl^2.
+The framework's prediction of G is the anchor inversion itself: M_Pl at +22 ppm, G at -55 ppm,
+with no gravitational dynamics in it.  The Sakharov ratio adds the O(1) statement that the
+induced stiffness is Planckian and attractive. Its number is regulator dependent.  Asserted below:
+under the same rows, the vector contact coefficient +1 (covariant proper time: Kabat's contact term,
+which Donnelly-Wall 1412.1895 identify as the entanglement entropy of the gauge field's edge modes),
+0 (hard momentum cutoff on the physical polarizations) and -1 give 0.690,
+0.416 and 0.298, all attractive; a smooth regulator shape
+f(u) = (1 - e^-u)^2 rescales 1/G by int f/u^2 = 2 ln 2 and gives 0.497. What survives every scheme
+is the sign and the order of magnitude. Every row couples to one universal tensor metric: the
+gradient bilinear of the carrier, written without a background. Each row's weight a1 is its share of
+the stiffness of that metric's tensor mode (tests/probes/composite_metric.py).
 
-CLOSURE STATUS.  The heat kernel arithmetic and coefficient are
-computed here, with the q=0 dispersion and rebase of a uniform medium
-on the gas sign (FACT 5).  The proper time cutoff t0 = d11 l_Pl^2 is an
-identification. This diagnostic compares it with the anchored G. With G
-anchored the regulator is the boundary identification of root.py,
-t0 = Sigma/(2 pi) l_Pl^2 (g_path_trials.py G10).  Given a cutoff, the
-DeWitt Seeley theorem fixes the arithmetic on the composite metric.
-The coefficient it returns is FACT 6's.
+CLOSURE STATUS.  The heat kernel arithmetic and coefficient are computed here, with the q=0
+dispersion and rebase of a uniform medium on the gas sign (FACT 5).  The proper time cutoff t0 = d11
+l_Pl^2 is an identification. This diagnostic compares it with the anchored G. With G anchored the
+regulator is the boundary identification of root.py, t0 = Sigma/(2 pi) l_Pl^2 (g_path_trials.py G10).
+Given a cutoff, the DeWitt Seeley theorem fixes the arithmetic on the composite metric. The
+coefficient it returns is FACT 6's.
 
-Usage: python3 sakharov_normalisation.py
+RESULT. With the standard per state weights the ledger counts Sigma = 82/3, so under t0 = d11 l_Pl^2
+the ratio is 6 pi/Sigma = 9 pi/41 = 0.690. The vector contact coefficient +1, 0 and -1 gives 0.690,
+0.416 and 0.298, all attractive, so the ratio is a regulator dependent diagnostic. G is the anchor
+inversion read through the common mode (root.py), not a reading of this ratio.
+
+Usage: python3 tests/probes/sakharov_normalisation.py
 """
 
 import math
@@ -156,18 +129,18 @@ from root import (d10, d11, n7, n26,   # noqa: E402
 from nls_soliton import (bogoliubov_omega_sq,        # noqa: E402
                          _bdg_analysis, G1_OVER_G0)
 
-G_RATIO_FROZEN = 0.698131701
+G_RATIO_FROZEN = 0.689617900
 
 
 def engine_sigma():
-    """The venting ledger, rebuilt from the four integers with the
-    standard per state weights (scalar +1/6, Weyl +1/12, massless
-    vector −1/3, massive vector −1/6: Visser gr-qc/0204062 Table 1)."""
+    """The venting ledger, rebuilt from the four integers with the standard per state weights (scalar +1/6,
+    Weyl +1/12, massless vector −1/3, massive vector −1/6: Visser gr-qc/0204062 Table 1)."""
     a_s, a_f, a_g = 1.0 / 6, 1.0 / 12, -1.0 / 3
     n_gen = d11
     rows = [
         ("gauge", 2 * d11 * (d11 + 1), a_g),
         ("fermions", d10 * n_gen * (d11 * d10**2 + d10 + 1), a_f),
+        ("right handed neutrinos", d10 * (n26 - 3 * (d11**2 - 1)), a_f),
         ("coset", d10 * (2 * n7 - (d11**2 - 1)), a_g),
         ("G2-scal", n7, a_s),
         ("bridge", n7 * n26, a_s),            # the amount, minimally coupled (boundary.xi_of)
@@ -255,8 +228,8 @@ def run(report=print):
            f"metric (FACT 6).")
 
     # # FACT 6: the closed derivation routes, executable parts #
-    # (a) no stiffness node reads the depth-3 carrier. The depth-4 web
-    #     terms are ppm scale against a 0.43 gap
+    # (a) no stiffness node reads the depth 3 carrier. The depth 4 web
+    #     terms are ppm scale against a 0.45 gap
     from root import WEB, Ledger, SEARCHLIGHT_DEPTH
     grav_reads_carrier = any(
         t.parent == "eq_loop"
@@ -288,7 +261,7 @@ def run(report=print):
         assert abs(C / pred - 1.0) < 1e-3
         consts.append(C * math.sqrt(t0) / L)
     assert consts[-1] > consts[0]          # approaches sqrt(pi) from below
-    report(f"FACT 6: no stiffness node reads eq_loop. Max depth-4 term "
+    report(f"FACT 6: no stiffness node reads eq_loop. Max depth 4 term "
            f"{max_depth4_rel:.1e} relative vs gap {gap:.2f}; p^4 "
            f"dispersion leaves C(t0) sqrt(t0)/Lambda_h -> "
            f"{consts[-1]:.3f} (sqrt(pi) = {math.sqrt(math.pi):.3f}), "
@@ -300,7 +273,7 @@ def run(report=print):
     # of Donnelly-Wall 1412.1895; c = 0 hard momentum cutoff on the
     # physical polarizations). The bridge row is unchanged
     n0 = n7
-    n_weyl = d11 * (d11 * d10**2 + d10 + 1)
+    n_weyl = d11 * (d11 * d10**2 + d10 + 1) + (n26 - 3 * (d11**2 - 1))   # with the two right handed neutrinos
     n_vec = d11 * (d11 + 1) + (2 * n7 - (d11**2 - 1))
     bridge_row = n7 * n26 * (1.0 / 6)
     regulator = {}

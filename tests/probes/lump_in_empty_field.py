@@ -1,48 +1,46 @@
 """A Z3 lump in the empty field: clock inside, one cone, weight = energy.
 
-THE READING UNDER TEST. The vacuum is the empty field, the engine's zero
-orbit (interference/__init__.py). The clock lives inside the lump, a
-self-trapped patch whose phase turns at one rate. Then the vacuum
-carries no profile, the carrier's light cone is the only cone, and the
+THE READING UNDER TEST. The vacuum is the empty field, the engine's zero orbit
+(interference/__init__.py). The clock lives inside the lump, a self-trapped patch whose phase turns
+at one rate. Then the vacuum carries no profile, the carrier's light cone is the only cone, and the
 tensor term of composite_metric.py is induced at c_T = c
 (carrier_sakharov.py, no condensate). This probe computes the lump.
 
-PREMISES. P1 the carrier of relativistic_carrier.py, three complex
-Klein-Gordon fields, hbar = 1. P2 the self-bound sign of
-self_bound_vacuum.py, g0 = -1, g1 = 1/sqrt 2, kappa = 1. This sign binds,
-with the clock as the phase ground state. P3 the vacuum phi = 0.
-P4 for L3's last line, the linearized Einstein response of the composite
-metric to the lump's energy momentum tensor.
+PREMISES. P1 the carrier of relativistic_carrier.py, three complex Klein-Gordon fields, hbar = 1. P2
+the self-bound sign of
+self_bound_vacuum.py, g0 = -1, g1 = 1/sqrt 2, kappa = 1. This sign binds, with the clock as the
+phase ground state. P3 the vacuum phi = 0. P4 for L3's last line, the linearized Einstein response
+of the composite metric to the lump's energy momentum tensor.
 
 STATEMENTS (the numbers below check each one).
 
-  L1 (reduction, existence). On the clock orientation phi_a = Phi w^a
-     / sqrt 3 the three component force is (2 a R + kappa R^2) psi_a,
-     with a = g0/2 - g1/6. So the lump Phi = sigma(r) exp(-i Omega t)
-     obeys
+  L1 (reduction, existence). On the clock orientation phi_a = Phi w^a / sqrt 3 the three component
+     force is (2 a R + kappa R^2) psi_a, with a = g0/2 - g1/6. So the lump Phi = sigma(r) exp(-i
+     Omega t) obeys
         mu f = -(f'' + 2 f'/r)/(2m) + 2 a f^3 + kappa f^5,
-     with f = c sqrt(2m) sigma and mu = (Omega^2 - m^2 c^4)/(2 m c^2).
-     The profile is the same at every c. Lumps exist for mu0 < mu < 0,
-     mu0 = a R0 / 2. For a >= 0 the identity of L3 has one sign and no
-     lump exists, so the gas sign (+,+) holds no lump in the empty
-     field.
+     with f = c sqrt(2m) sigma and mu = (Omega^2 - m^2 c^4)/(2 m c^2). The profile is the same at
+     every c. Lumps exist for mu0 < mu < 0, mu0 = a R0 / 2. For a >= 0 the identity of L3 has one
+     sign and no lump exists, so the gas sign (+,+) holds no lump in the empty field.
   L2 (clock and charge). With N = int f^2, K = int |grad f|^2/(2m),
      P = int (a f^4 + kappa f^6/3):  Q = Omega N/(m c^2),
-     E = (m c^2 + mu) N + K + P. The clock rate Omega lies below m c^2.
-     The branch dQ/dOmega < 0 is the stable one. E < m c^2 Q above a
-     threshold size. phi = 0 is the global minimum of the potential iff
+     E = (m c^2 + mu) N + K + P. The clock rate Omega lies below m c^2. The branch dQ/dOmega < 0 is
+     the stable one. E < m c^2 Q above a threshold size. phi = 0 is the global minimum of the
+     potential iff
      m c^2 >= 2 |mu0|.
-  L3 (weight). int T_ij d^3x = delta_ij (mu N - P - K/3) = 0 (von
-     Laue), at every c. So the active gravitational mass
-     int (T_00 + T_kk) is E. Binding energy and clock energy both
-     gravitate in full, and gamma - 1 = -4 (mu N - P - K/3)/E.
-  L4 (composite metric of the lump). h_00 = 2 Omega^2 sigma^2 and
-     h_rr = 2 c^2 sigma'^2. The clock entry is nonzero where the lump is
-     and falls as exp(-2 sqrt(-2 m mu) r) outside it.
-  L5 (one cone). In 1+1 dimensions, with the full three component
-     force, a lump boosted to v moves at v with E = gamma E0 and
-     P = gamma E0 v / c^2, for v both below and above the sound speed of
+  L3 (weight). int T_ij d^3x = delta_ij (mu N - P - K/3) = 0 (von Laue), at every c. So the active
+     gravitational mass
+     int (T_00 + T_kk) is E. Binding energy and clock energy both gravitate in full, and gamma - 1 =
+     -4 (mu N - P - K/3)/E.
+  L4 (composite metric of the lump). h_00 = 2 Omega^2 sigma^2 and h_rr = 2 c^2 sigma'^2. The clock
+     entry is nonzero where the lump is and falls as exp(-2 sqrt(-2 m mu) r) outside it.
+  L5 (one cone). In 1+1 dimensions, with the full three component force, a lump boosted to v moves
+     at v with E = gamma E0 and P = gamma E0 v / c^2, for v both below and above the sound speed of
      its own interior. Under band limited noise it stays a clock.
+
+RESULT. Computed on the self bound sign. Z3 lumps with the clock inside exist in the empty field
+from N_min = 43.87, and their integrated stress vanishes to 1e-10 (von Laue), so weight equals
+energy with binding included and gamma = 1. In 1+1 dimensions a boosted lump moves at v with E =
+gamma E0, also above its interior sound speed, and the gas sign (+,+) holds no lump in the empty field.
 
 Usage: python3 tests/probes/lump_in_empty_field.py     (about ten seconds)
 """

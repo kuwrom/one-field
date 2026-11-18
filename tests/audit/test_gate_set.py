@@ -23,9 +23,8 @@ def test_each_stage_closes_on_one_survivor(out):
 
 
 def test_what_each_gate_removes(out):
-    """Five gates select alone, six share the selection in pairs, and five
-    are consequences: the survivor of the other gates already satisfies
-    them.  Each selecting gate names the rival it removes."""
+    """Five gates select alone, six share the selection in pairs, and five are consequences: the
+    survivor of the other gates already satisfies them.  Each selecting gate names the rival it removes."""
     g = out["gates"]
     status = {k: v["status"] for k, v in g.items()}
     assert {k for k, s in status.items() if s == "selects"} == {
@@ -34,7 +33,7 @@ def test_what_each_gate_removes(out):
     assert {k for k, s in status.items() if s == "shares"} == {
         ("lattice", "even"), ("lattice", "irreducible"), ("pair", "non-pointed"),
         ("level", "modular extension"), ("coherence", "(c) every mode assigned"),
-        ("coherence", "(e) self-adjoint parent")}
+        ("coherence", "(e) self adjoint parent")}
     assert g[("lattice", "unimodular")]["rivals"] == [("A8", 8), ("D8", 8)]
     assert g[("lattice", "minimal_rank")]["rivals"] == [("D16+", 16)]
     assert g[("level", "h_J = 1")]["rivals"] == [(6,), (9,), (12,)]
@@ -42,8 +41,8 @@ def test_what_each_gate_removes(out):
 
 
 def test_every_gate_names_its_premise(out):
-    """Every gate names its premise: R1 for the lattice axioms, the level
-    and the bridge current, self-presence for the parent, and quantum
-    numbers crystallising on breaking for the emergent Z3 and the centres."""
+    """Every gate names its premise: R1 for the lattice axioms, the level and the bridge current,
+    self-presence for the parent, and quantum numbers crystallising on breaking for the emergent Z3
+    and the centres."""
     assert out["unstated"] == []
     assert all(r["premise"] for r in out["gates"].values())
