@@ -108,9 +108,9 @@ Step 3: θ = h₁₀ = d₁₀/d₁₁² = 2/9 (the mass phase map).
 
 Step 4: Confinement scale. A² = ½ M_Pl exp(−S₀) is the amplitude in
     √mₖ = A·Δₖ, with S₀ = d₁₁²π²/2. M_Pl is DERIVED from the electron anchor (root.py inversion).
-    The absolute scale chain (Coherence Gate paper, Sec. XI):
-      α_G₂(M_Pl) = |Z₃|/(2π D²_tot) = 1/(24π), from the SU(3)₃ modular
-        tensor category (executable in root.py), with trace lift normalisation c_eff = 1/2.
+    The absolute scale chain (executable in root.py):
+      α_G₂(M_Pl) = |Z₃|/(2π D²_tot) = 1/(24π), the topological coupling of the SU(3)₃ modular
+        tensor category (Coherence Gate paper, Sec. XI), with trace lift normalisation c_eff = 1/2.
       S₀ = 2π/(b₀α_G₂) = h∨(F₄)·π²/2, by the RG derivation in root.py.
     The quark layer then vents the action to
         S = 9π²/2 − 6 + 15/512 − 16(α/2π)².

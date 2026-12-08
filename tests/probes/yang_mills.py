@@ -7,7 +7,7 @@ them close. Each part of the problem has a counterpart here.
   The theory. Gauge forces are collective motions of the confined phase, not fields put in by hand (interference/__init__.py,
      THE GAUGE FIELDS). The theory is there when the
      colour record closes (P2, P3).
-  The group. It is not chosen. SU(3) appears when G2 breaks (Coherence Gate paper, Sec. III), and
+  The group. It is not chosen. SU(3) appears when G2 breaks (Coherence Gate paper, Sec. VI), and
      the other levels are tested and fail (Y2).
   The state space and the vacuum. Records come first, not Hilbert space rays
      (interference/__init__.py, THE ONTOLOGY). The vacuum is the empty field.
@@ -45,7 +45,7 @@ P3 (the colour record). The colour record is SU(3) at level 3. The level is fixe
 and the record has ten states with quantum dimensions 1, 2 and 3 (Secs. VII and X, root.py).
 Its centre is Z3, the three simple currents {1, J, J^2} (wiring.py). The mass operator commutes with
 the Z3 shift, so it treats the three centre labels alike by itself, and no wall or choice of modular
-invariant is needed (Sec. XI, masses.py). The colour braids are the ones mixing.py solves on the
+invariant is needed (Sec. XIII A, masses.py). The colour braids are the ones mixing.py solves on the
 engine's graph of colour states, the same operators the CKM matrix is read from.
 
 P4 (the bridge). Only one channel crosses a confining boundary: the bridge B = (7,26) between the G2
@@ -78,8 +78,8 @@ STATEMENTS (each is computed below and checked in run()).
   Y3 (the bridge). The bridge braids as the product of its two faces, with weights 2/5 and 3/5
      (wiring_theorem_probe.py PART A). Its group is infinite, and its powers come within 1e-4 turn
      of the vacuum.
-  Y4 (the scale). The confined layer sets its own scale. Its coupling at the Planck scale, 1/(24 pi) (Sec. XI),
-     runs with b0 = 32/3 to the action S_0 = 9 pi^2/2, which does not depend on
+  Y4 (the scale). The confined layer sets its own scale. Its coupling at the Planck scale, 1/(24 pi), is the
+     topological coupling of Sec. XI. It runs with b0 = 32/3 to the action S_0 = 9 pi^2/2, which does not depend on
      conventions (root.py). With the fundamental channel weight C_EFF = 1/2 in front (root.py),
      Lambda_conf = C_EFF M_Pl e^-S_0 = 314.2 MeV
      (higgs_ew.py). SU(3) stays unbroken, because the condensate sits in the singlet of 7 -> 1 + 3 +

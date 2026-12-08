@@ -15,7 +15,7 @@ THE STATEMENTS (computed below, over the same complete menus the scans use).
      removes no rival.
   G2 (every gate names its premise).  Each gate carries its premise: R1, "the definition of what
      'zero free parameters' means for a lattice vertex operator algebra" (the Octavian Coherence
-     Gate paper, R1, whose wording the lattice premises quote), self-presence, or quantum numbers
+     Gate paper, Sec. XIV C, whose wording the lattice premises quote), self-presence, or quantum numbers
      crystallising on breaking rather than being written on the vacuum.
 
 The menus are the scans' own: the lattices of rank 8 and the even unimodular lattices of rank 16 (Witt, Milnor),
@@ -104,7 +104,7 @@ def menus():
         "emergent Z3": "quantum numbers crystallise on breaking: an inherited Z3 is written on the vacuum",
         "non-pointed": "the quantum dimensions are read from a nonpointed sector",
         "modular extension": "the simple current extends the theory only at integer h_J",
-        "h_J = 1": "R1: h_J >= 2 is a W generator with a free normalisation",
+        "h_J = 1": "R3: h_J >= 2 is a W generator, and the closed algebra is not a current algebra",
         "(a) c_coset = 0": "every mode is assigned: no coset sector is left over",
         "(b) h_bridge = 1": "R1: the bridge is a current, not a W generator",
         "(c) every mode assigned": "every mode is assigned: gauge + matter + bridge",

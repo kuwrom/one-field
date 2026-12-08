@@ -26,7 +26,7 @@ Gate anchors (see __init__.py for the full chain):
 
 Reference:
     Kahsay, Kibrom Kidane (2026). The Octavian Coherence Gate: The Four Irreducible Integers of the
-    E₈(1) ⊃ G₂(1) × F₄(1) Conformal Embedding. Zenodo. https://doi.org/10.5281/zenodo.20493955
+    E₈(1) ⊃ G₂(1) × F₄(1) Conformal Embedding. arXiv:2612.08221. https://arxiv.org/pdf/2612.08221
 """
 
 import cmath
@@ -709,8 +709,8 @@ assert E_v2 == Fraction(1, 2)
 #
 # The wiring scan selects the SU(3)_3 extension current J=(3,0) by
 # h_J=k/3=1.  A dimension one current has its local normalisation fixed
-# by current algebra. Unlike a W-generator it introduces no independent
-# coupling.  The same scan computes the asymptotic charge probability
+# by current algebra, and the closed algebra is again a current algebra
+# (Spin(8)_1).  The same scan computes the asymptotic charge probability
 # of the pointed (simple current) extension channel,
 #
 #   P = Σ_{a∈Z₃} |S_{0a}|² = Σ_{a∈Z₃} d_a²/D²_tot = 3/36 = 1/12,

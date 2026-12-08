@@ -164,7 +164,7 @@ Verification, critique, tooling, and candidate derivations that come with a comm
 
 ## Paper
 
-- The Octavian Coherence Gate: The Four Irreducible Integers of the E₈⁽¹⁾ ⊃ G₂⁽¹⁾ × F₄⁽¹⁾ Conformal Embedding ([10.5281/zenodo.20493955](https://doi.org/10.5281/zenodo.20493955)). The four integers and the uniqueness of the embedding. The chain from the integers to the scorecard is this repository.
+- The Octavian Coherence Gate: The Four Irreducible Integers of the E₈⁽¹⁾ ⊃ G₂⁽¹⁾ × F₄⁽¹⁾ Conformal Embedding ([arXiv:2612.08221](https://arxiv.org/pdf/2612.08221)). The four integers and the uniqueness of the embedding. The chain from the integers to the scorecard is this repository.
 
 Related records: The Innocent Lepton ([10.5281/zenodo.19899091](https://doi.org/10.5281/zenodo.19899091)), One Substrate, Three Generations ([10.5281/zenodo.20069456](https://doi.org/10.5281/zenodo.20069456)), The Echo of Standing Waves ([10.5281/zenodo.20144381](https://doi.org/10.5281/zenodo.20144381)).
 

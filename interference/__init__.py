@@ -28,7 +28,7 @@ The electron sets the scale. M_Pl and G are OUTPUTS.  The integers are:
 
 Reference:
     Kahsay, Kibrom Kidane (2026). The Octavian Coherence Gate: The Four Irreducible Integers of the
-        E₈(1) ⊃ G₂(1) × F₄(1) Conformal Embedding. Zenodo. https://doi.org/10.5281/zenodo.20493955
+        E₈(1) ⊃ G₂(1) × F₄(1) Conformal Embedding. arXiv:2612.08221. https://arxiv.org/pdf/2612.08221
     The chain from the four integers to the scorecard is this repository.
 
 Run the derivation via:
