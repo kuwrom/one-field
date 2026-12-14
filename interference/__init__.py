@@ -43,7 +43,8 @@ What this package is (and is not)
 ================================================================================
 
 THE ONTOLOGY.  To be is, minimally, to be self-present.  Anything that exists already affects itself
-by being there.  Interference is the physical image of that self-presence.  Closure takes a record
+by being there.  At the quantum level, interference is how the patterns it forms are read.
+Closure takes a record
 to be a finite dimensional unital real composition algebra.  Composition is bilinear, and its
 positive definite norm (the ledger's probability weight) is multiplicative.  Hurwitz's theorem then
 leaves exactly R, C, H, and O.  With R as the amplitude baseline, the three nonreal extensions C, H,
@@ -125,8 +126,11 @@ THE GENERATIVE DIRECTION.  The engine derives the scorecard.  The substrate prob
 same structure emerges dynamically: the self-trapped lump, circulation, common mode sourcing,
 confinement and clock locking.  Each probe states its own verdict and kill
 condition.  The circulant ratios are closed algebraically.
-emergent_clock.py reports broadband clocks in substrate only 1D and 3D runs.  A confined phase 3D
-run that locks to the algebraic circulant belongs to the realization program.
+emergent_clock.py reports broadband clocks in substrate only 1D and 3D runs on the gas sign (g_0 > 0).
+On the committed sign (g_0 < 0 < g_1) a random cloud leaves a bound lump, and the g_1 term raises its
+lock toward the clock without completing it (tests/probes/lump_formation.py).  A confined phase 3D
+run that locks the clock belongs to the realization program.  The circulant's ratios are read at the
+quantized layer (LAYER SCOPING, tests/probes/circulant_normalization.py).
 
 WHERE THE QUESTIONS END.  The engine takes one number, and that number is a choice of unit, not physics.
 The ratio m_e/M_Pl is derived outright.  G, read through the common mode, sits within one
@@ -139,9 +143,9 @@ substrate interferes is not a second input either.  It is what is being derived,
 alpha_G_2(M_Pl), alpha(0), alpha_s.  What no theory can answer is why the amplitude is nonzero
 at all.
 Self-presence is UNIVERSAL, not conditional.  The empty world is present to itself too, and because
-it is nothing, its self-interaction generates no amplitude.  This is the zero orbit of x = b + W(x):
+it is empty, there is no amplitude to read.  This is the zero orbit of x = b + W(x):
 zero in, zero out.  It is not an exception to the axiom but its trivial fixed point.  Nothing does
-not escape the axiom.  It simply never closes into anything further.  Because self-interference
+not escape the axiom.  It simply never closes into anything further.  Because self-presence
 cannot be reduced further, anything beneath it is undecidable from inside, not merely unanswered.
 
 THE GAUGE FIELDS.  The gauge sector of the web is carried by collective excitations of the confined phase,
@@ -209,30 +213,30 @@ tests/substrate/nls_soliton.py, the Z_3-symmetric NLS of three components,
 
 R the total density, with |g_1/g_0| = 1/sqrt(2) and the self-bound
 sign g_0 < 0 < g_1 (tests/probes/self_bound_vacuum.py).  The common term binds, and the g_1 term
-locks the three phases to the clock (tests/probes/lump_stability.py).  In density density notation
-the same couplings are
-
-    i hbar d_t psi_k = -D nabla^2 psi_k + sum_j g_{kj} |psi_j|^2 psi_k,
-
-with g_{kk} = g_0 and g_{kj} = g_1 for k != j.  The phase lock comes from the exchange term.
+locks the three phases to the clock (tests/probes/lump_stability.py).
 
 The Fano plane cross product gives |C_3bar|/|C_1| = sqrt(2)
 (searchlight/octonions.py).  Gate 3 selects the SU(3)_3 modular data. Their canonical positive
 spherical trace gives the channel weight 1/d(fund) = 1/2.  The channel to circulant identification
 combines that trace with two cycle orientations and reads B/A = 2 sqrt(2)/2 = sqrt(2).
-The substrate realizes the same ratio as its coupling, |g_1/g_0| =
+The substrate reads the same number in coupling space as |g_1/g_0| =
 1/(B/A) (tests/substrate/nls_soliton.py,
 tests/probes/circulant_normalization.py).  The substrate is a realization.  A classical Q = 2/3 on
-the knot forming branch would falsify that separation.  The Madelung
+the matter forming branch (knots on the gas sign, lumps on the committed sign) would falsify that
+separation.  The Madelung
 decomposition psi_k = sqrt(rho_k) exp(i S_k / hbar) is exact, and the Z_3 Fourier split into q = 0
 (geometry) and q = 1, 2 (matter) is exact. This resolves the Barcelo-Liberati-Visser "two roles of
 rho" obstruction in single component analog gravity.  Status of the equation itself: the NLS form is DERIVED,
 up to locality, as the universal envelope normal form of weak local self-interference (tests/probes/envelope_universality.py).
 Locality is an axiom of self-presence.  A nonlocal self
 term would be interference with something elsewhere: a second thing.  That is coupling, not self-interference.
+The saturating (kappa/3) R^3 term is not supplied by the carrier.  It is a common mode term whose
+coefficient is the depth, and the gates do not use its power (tests/probes/saturation_origin.py).
 
 From this equation:
-  * the BdG linearisation gives Delta_k = A + B cos(theta + 2 pi k / 3), forced by [Delta, S] = 0.
+  * the BdG linearisation has the circulant form Delta_k = A + B cos(theta + 2 pi k / 3), forced by
+    [Delta, S] = 0.  The Koide ratios (sqrt 2, 2/9) are read at the quantized layer (masses.py,
+    LAYER SCOPING).
   * in the empty field the equation holds self-trapped lumps with the clock inside, whose weight is
     their energy
     (tests/probes/lump_in_empty_field.py).
@@ -314,7 +318,7 @@ The closure
             + Higgs  -> gravity
 
 Every degree of freedom of E_8 has a physical job.  Nothing is left over.  The layer data fix every
-number in the implemented scorecard. The mixing sector is identified rather than derived.
+number in the implemented scorecard.
 
 The precision hierarchy follows the dependency graph. Leptons sit closest to the Z_3 source. Quarks
 cross additional triality, generation scaling, and confinement edges. Gravity first appears at web
@@ -403,9 +407,10 @@ root.py                 | Depth-3 searchlight vocabulary.  Every derived
 masses.py               | 1 anchor + 8 mass predictions (2 leptons + 6 quarks)
                         | from the Z_3 circulant + WZW emergence
                         | ladder.
-mixing.py               | WZW/D^(6)* connection and mixing candidates;
-                        | the sector operator lift is depth 4
-                        | (mixing_z3_dichotomy.py, mixing_operator_search.py).
+mixing.py               | four readings of the solved D^(6)* boundary,
+                        | one per face. The depth 4 backreaction leaves
+                        | V invariant (mixing_z3_dichotomy.py,
+                        | mixing_depth4.py, mixing_operator_search.py).
 couplings.py            | alpha_s(M_Z) from the embedding index chain.
                         | alpha(0) from (7,26) bridge self-interference
                         | (one bridge, two readings).
@@ -518,8 +523,9 @@ COMPUTATION ORDER.  The six gates select SU(3)_3.  The lightest triality changin
 and the identified mass phase map sets theta = h.  The identified channel to circulant map
 applies the Fano CG, canonical positive spherical trace and orientation count to obtain B/A.
 Positivity and nondegeneracy leave theta = 2/9 as the sole value in the committed structural menu.
-The substrate realizes the amplitude ratio as its coupling.  masses.py then compares the
-calculated mass ratios with the PDG entries.
+The substrate reads the amplitude ratio in coupling space as |g_1/g_0| = 1/(B/A), and no scorecard
+number depends on the substrate (run.py).  masses.py then compares the calculated mass ratios with
+the PDG entries.
 
 NO SEARCHED FORMULAS. No formula was constructed for an unmeasured constant by searching
 combinations of (2, 3, 7, 26, pi).  In a four integer grammar such searches always succeed, which is

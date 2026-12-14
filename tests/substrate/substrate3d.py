@@ -8,7 +8,8 @@ The grid, the Z3 Fourier projections and the split step evolution are defined on
 The charge, disorder, spectrum, dimensionality and effective action probes share the saturated knot seed (texture_state).
 skyrmion_3d builds its own small amplitude formation seed, and each probe keeps
 its own charge estimator.  The equation is the repo's exact Z3-coupled NLS
-(tests/substrate/nls_soliton.py), g1 = g0/sqrt(2).  The saturated knot probes put an absorbing
+(tests/substrate/nls_soliton.py), g1 = g0/sqrt(2), on the gas sign g0 = 1 > 0 (nls_soliton.py,
+THE SIGN).  The saturated knot probes put an absorbing
 sponge on the relative modes at r > 9 to treat the far field (all reported physics is at r < 6).
 The formation probe runs without a sponge and conserves the norm.
 """

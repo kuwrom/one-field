@@ -13,6 +13,9 @@ evolve long (t = 40) and measure
      the knot's circulation rate omega. (m = hbar*omega is the framework's mass as rotation claim.
      It is the first measured input to the spectrum test.)
 
+SCOPE.  The gas sign g0 > 0 over a held uniform background
+(tests/substrate/nls_soliton.py, THE SIGN).  On the committed sign the particle is the spinning lump (spinning_lump.py).
+
 RESULT. The lump persists to t = 40, and the knot circulates relative to the condensate at omega_rel
 > 0. A seeded pure q = 1 winding mixes to equal q = 1 and q = 2 shares once the instability saturates.
 Unprotected labels mix.

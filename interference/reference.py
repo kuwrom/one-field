@@ -135,7 +135,7 @@ PDG_COSMO = {
 
 # Proton stability observational bound (single source, used by
 # tests/probes/substrate_depth.py for the CONTINGENCY_SURFACE floor).
-# Reference datum: it sets a measured floor and affects no prediction.
+# The lifetime limit bounds the depth only under the node event reading.
 SUPER_K = {
     'tau_p_yr': 1.6e34,        # Super-K partial lifetime bound
     'yr_s': 3.1557e7,          # Julian year, seconds

@@ -87,17 +87,16 @@ def test_circulant_normalization():
         and no normalisation can fix the phase.
     (b) The total and per mode second moments differ by the factor 2 of the two Z3 channels (Pv2P = 2*E[v2]).
         This is why the web's E_v2 = 1/2 sits alongside Pv2P = 1.
-    (c) theta = 0 forces exact two fold degeneracy at every amplitude. This excludes the
-        (1,-1/2,-1/2) harmonic.
-    (d) At alpha = 0 the substrate's uniform BdG circulant has B/A = 2(1 + 3r/2)/(1 - r) with r =
-        g1/g0 (14.07 at
-        r = 1/sqrt 2, and >= 2 for every r in [0, 1)). There the positive gap branch and the
-        modulational instability are DISJOINT.
+    (c) At theta = 0 the last two entries coincide for every B. Only at B = 0 are all three
+        entries equal and Q = 1/3.
+    (d) On the gas sign (the probe's SCOPE), at alpha = 0 the substrate's uniform BdG circulant has
+        B/A = 2|1 + 3r/2|/(1 - r) with r = g1/g0 (14.07 at r = 1/sqrt 2, and >= 2 for every r in
+        [0, 1)). There the positive gap branch and the modulational instability are DISJOINT.
     (e) A complex Z3 phase is admissible. It reaches (sqrt 2, 2/9) at a SINGLE physical point, which
         is modulationally stable (full 6x6 BdG, PART F; direct dynamics arbitration, PART G). Its
         'two inverse images' are one theory under the exact redundancy (g1, alpha) -> (-g1, alpha - pi).
-        The disjointness holds for every admissible (r, alpha), and the canonical point is a
-        stable uniform phase carrying the Koide circulant.
+        On the gas sign the disjointness holds for every admissible (r, alpha), and the canonical
+        point is a stable uniform phase carrying the Koide circulant.
     A per channel pairing reading reports coexistence instead. That is an artifact of the pairing,
     valid only at alpha = 0. The effective coupling route has no implementation."""
     from probes import circulant_normalization as cn
@@ -106,6 +105,15 @@ def test_circulant_normalization():
     assert abs(r["Pv2P_total"] - 1.0) < 1e-12
     assert abs(r["E_v2_mode"] - 0.5) < 1e-12
     assert r["theta0_degenerate"] is True
+    for amplitude, expected in ((0.0, 1 / 3), (1.0, 1 / 2), (math.sqrt(2), 2 / 3)):
+        delta = cn.spectrum(1.0, amplitude, 0.0)
+        assert delta[1] == pytest.approx(delta[2], abs=1e-12)
+        assert cn.koide_Q(delta) == pytest.approx(expected, abs=1e-12)
+    # A negative real off diagonal entry shifts the phase by pi and preserves the pair.
+    A, B, theta, delta = cn.bdg_circulant(1.0, -1.0)
+    assert B / A == pytest.approx(0.5)
+    assert abs(theta) == pytest.approx(math.pi)
+    assert delta[1] == pytest.approx(delta[2], abs=1e-12)
     assert abs(r["Q_canon"] - 2.0 / 3.0) < 1e-12
     assert abs(r["Q_harmonic"] - 0.5) < 1e-12
     assert r["BdG_BA"] >= 2.0

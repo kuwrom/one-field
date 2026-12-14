@@ -1,6 +1,6 @@
 """Orbital lock: can a component direction be tied to a spatial one?
 
-PREMISES. The committed substrate (tests/substrate/nls_soliton.py): three complex components psi_a,
+PREMISES. The gas sign substrate (tests/substrate/nls_soliton.py, THE SIGN): three complex components psi_a,
 spatial scalars, energy
 
     E = int { 1/2 sum_a |grad psi_a|^2 + (g0/2) rho_tot^2

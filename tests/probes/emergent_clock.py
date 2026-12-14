@@ -30,7 +30,8 @@ verdict fields are reported, including broadband = True for the
 substrate only 1D regime.
 
 The algebraic derivation gives B/A = √2 and θ = 2/9.  The 1D substrate run is broadband.  A confined
-phase 3D clock run would give an independent dynamical check of sharp locking to the derived circulant.
+phase 3D clock run would give an independent dynamical check of sharp clock locking.  The circulant's
+ratios are read at the quantized layer (circulant_normalization.py, LAYER SCOPING).
 
 SCOPE.  The gas sign g0 > 0 over a held uniform background
 (tests/substrate/nls_soliton.py, THE SIGN).  On the committed sign the particle is the spinning lump (spinning_lump.py).
@@ -135,7 +136,7 @@ def _one_seed(seed, g0=1.0):
 # are the frozen content.
 # VERDICT: the substrate only theory does not lock a sharp clock in 3D
 # either, free or isolated.  Rung 2 of the ladder is the confined
-# phase effective regime (the locked circulant clock), not more
+# phase effective regime (the locked clock), not more
 # substrate only evolution.
 
 N3, L3 = 24, 24.0
@@ -219,11 +220,13 @@ def run(report=print):
            f"{max(max(r['peak_shares']) for r in results):.2f})")
     if Q_mean is not None:
         report(f"  Q(dominant lines) = {Q_mean:.4f} ± {Q_spread:.4f} "
-               f"over {len(Qs)} seeds (math band [1/3, 1); circulant "
-               f"target 2/3. Degenerate clocks 1/3)")
+               f"over {len(Qs)} seeds (math band [1/3, 1); algebraic "
+               f"circulant 2/3, read at the quantized layer. Degenerate "
+               f"clocks 1/3)")
     report(f"  VERDICT: knots form from generic noise. The substrate only "
            f"1D regime is broadband on this horizon, with no sharp clock. "
-           f"The derived circulant supplies the 3D locked clock target.")
+           f"A sharp 3D clock lock is the realization program's target, "
+           f"and the circulant's ratios are read at the quantized layer.")
     return dict(results=results, Q_values=Qs, Q_mean=Q_mean,
                 Q_spread=Q_spread, broadband=not locked)
 

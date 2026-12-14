@@ -2,7 +2,7 @@
 Three circulants, one slot, and which of
 them can be the mass matrix.
 
-THE SLOT.  Lepton masses come from a Z₃-equivariant insertion, which is a real circulant Δ = c₀I +
+THE SLOT.  Lepton masses come from a Z₃-equivariant insertion, a Hermitian circulant Δ = c₀I +
 c₁S + c₁*S†.  Its eigenvalues are
 
     Δ_k = A + |B| cos(θ + 2πk/3),   A = c₀,  |B| = 2|c₁|,  θ = arg c₁
@@ -17,8 +17,8 @@ can be it.
                    the excluded normalisation argument in
                    protected_forgetting.py
   (3) BdG UNIFORM  the (B/A, θ) of the substrate's own circulant
-                   (nls_soliton.interaction_matrix) linearised about the uniform condensate. At α = 0,
-                   B/A = 2(1 + 3r/2)/(1 − r) with r = g₁/g₀
+                   (nls_soliton.interaction_matrix) linearised about the symmetric background ψ_k = √ρ₀. At α = 0,
+                   B/A = 2|1 + 3r/2|/(1 − r) with r = g₁/g₀ on the gas sign
 
 WHAT IS PROVED HERE (computed, not cited):
 
@@ -32,16 +32,16 @@ WHAT IS PROVED HERE (computed, not cited):
       The projector notation "Pv²P = ½P" names the total.  The two are distinct, and
       conflating them is the error this part rules out.
 
-  PART C: the θ = 0 degeneracy theorem.  For θ = 0 the spectrum is (1+B, 1−B/2, 1−B/2) for EVERY B:
-      two masses exactly equal.  Any circulant with a real off diagonal is θ = 0 and therefore
-      cannot carry three generations, at any coupling.
+  PART C: at θ = 0 the spectrum is (A+B, A−B/2, A−B/2).  The last two entries coincide for
+      every B.  At B = 0 all three coincide.  A negative real off diagonal entry gives θ = π
+      and also leaves a degenerate pair.
 
   PART D: the branch exclusivity theorem for the substrate.  For the BdG uniform circulant of the
       hermitian equation at α = 0,
-          B/A = 2(1 + 3r/2)/(1 − r),   r = g₁/g₀,
-      and B/A = √2 requires r = −0.1327 < 0, i.e. no modulational instability (max growth 0).  The
-      positive gap branch (which the Koide reading requires) and the unstable branch (which makes knots, i.e. matter)
-      are disjoint.
+          B/A = 2|1 + 3r/2|/(1 − r),   r = g₁/g₀.
+      On the positive gap branch B/A = √2 requires r ≈ −0.1327, which on the gas sign means g₁ < 0 and no
+      modulational instability (max growth 0).  The positive gap branch (which the Koide reading
+      requires) and the unstable branch (which makes knots, i.e. matter) are disjoint.
 
   PART E: the positivity window.  At the Koide forced B = √2, the requirement that all three gaps
       stay positive admits exactly a quarter of θ ∈ [0, 2π).  θ = 2/9 lies inside it with a thin margin.
@@ -52,11 +52,12 @@ WHAT THE PARTS ESTABLISH:
   · PARTS F-G construct a stable UNIFORM state whose effective circulant has (B/A, θ) = (√2, 2/9),
     and check it by direct dynamics.  knot_circulant.py measures the anomalous channel on a
     certified stationary knot (|sin β| = 0.70 at the core, against
-    exactly 0 for every uniform state).  On the knot the q1/q2 degeneracy is lifted at the
+    exactly 0 on the symmetric background).  On the knot the q1/q2 degeneracy is lifted at the
     eigenbasis level.  So the knot escapes the uniform background obstruction QUALITATIVELY.  The
     internal spectrum of an isolated knot belongs to the quantized layer (LAYER SCOPING below, which
     states its falsifier).
-  · The substrate runs at α = 0, where θ = 0 identically.  The blind clock measures Q ≈ 1/3 (emergent_clock.py).
+  · At α = 0 and g₁/g₀ = 1/√2 the symmetric gas background has θ = 0.  The blind clock
+    simulation finds Q ≈ 1/3 from the three peak frequencies after saturation (emergent_clock.py).
     A complex Z₃ phase α ≠ 0 is hermitian admissible
     (nls_soliton.interaction_matrix). It reaches (√2, 2/9) at ONE physical point (PART F).  That
     point appears in two coordinate patches, related by the exact redundancy (g₁, α) → (−g₁, α − π).
@@ -66,19 +67,28 @@ WHAT THE PARTS ESTABLISH:
     quantized layer (LAYER SCOPING below).
 
 LAYER SCOPING, stated with its falsifier.  The classical field is the first folding (amplitude and phase).
-It would provide the SLOTS: a stable loop, three internal modes, channel lifting.  The
+It would provide the SLOTS: a stable loop, the three positions locked into the clock
+(lump_stability.py), channel lifting.  On the committed sign the clock's orientation breaks time
+reversal and lifts the q1/q2 pair without a knot (self_bound_vacuum.py).  The
 RATIOS are set at the deeper foldings.  theta = 2/9 is a Sugawara conformal weight, a datum of the
 quantized bookkeeping.  The Brannen hierarchy is a near cancellation (one gap almost closing).  That
-is an O(1) structural fact, not an alpha/2pi response.  The classical layer cannot see it:
-classically, Q = 1/3 is the exact image of the spectrum at theta = 0.  Q in [1/3, 1) holds
-identically for any three positive lines, so the classical readout confirms nothing on its own.
+is an O(1) structural fact.  At θ = 0 two entries coincide, but Q still depends on B/A.
+On the positive gap branch, Q = 1/3 only when all three gaps are equal (B = 0).
+Any three positive lines give Q in [1/3, 1), so that range alone tests no prediction.
 tests/substrate/test_emergence.py reports Q and does not assert it.
-FALSIFIER: a classical measurement of Q = 2/3 would falsify the layer scoping.
+FALSIFIER: a classical measurement of Q = 2/3 on the matter forming branch (knots on the gas sign,
+lumps on the committed sign) would falsify the layer scoping.
+
+SCOPE.  The coupling computations (PARTS D, F, G) run on the gas sign g0 > 0
+(tests/substrate/nls_soliton.py, THE SIGN).  PARTS A, B, C and E are circulant algebra and hold on
+either sign.  At the equilibrium density of the self-bound liquid on the committed sign,
+the three distinct normal block eigenvalues give Q ≈ 0.4240 for every κ > 0.  The full
+Bogoliubov spectrum at zero momentum has one zero mode and two excitation gaps (self_bound_vacuum.py).
 
 RESULT.  Q = 1/3 + (B/A)²/6 for every θ, so Q = 2/3 pins B/A = √2 and leaves θ free. Of the three
 claimants only CANON, (√2, 2/9), sits on the positive gap branch with Q = 2/3, and HARMONIC (Q = ½,
 a degenerate pair) is excluded. The α = 0 BdG circulant reaches B/A = √2 only at negative g₁/g₀,
-where no instability forms knots.
+which on the gas sign means g₁ < 0, where no instability forms knots.
 
 Usage: python3 tests/probes/circulant_normalization.py
 """
@@ -129,8 +139,8 @@ def bdg_circulant(g0, g1, rho0=1.0, alpha=0.0):
         c₁ = [g₀ + g₁cos α + (g₁/2) e^{−iα}] ρ₀
         A = c₀,   |B| = 2|c₁|,   θ = arg c₁
 
-    At α = 0 this reduces to A = (g₀−g₁)ρ₀, |B| = 2(g₀+3g₁/2)ρ₀, θ = 0,
-    i.e. B/A = 2(1 + 3r/2)/(1 − r) with r = g₁/g₀, not the 2 + r of a nonhermitian equation (see nls_soliton.py).
+    At α = 0 this reduces to A = (g₀−g₁)ρ₀ and |B| = 2|g₀+3g₁/2|ρ₀.
+    For real c₁, θ is 0 for c₁ > 0 and π for c₁ < 0.  At c₁ = 0 the phase drops out.
     Verified against a finite difference Wirtinger Jacobian of nls_soliton's own
     interaction_matrix in `test_matches_live_substrate` below.
 
@@ -236,20 +246,18 @@ def run(report=print):
     out["E_v2_mode"] = mode_c
 
     ## PART C: the θ = 0 degeneracy theorem ##
-    report("\n  PART C: θ = 0 ⇒ exact two fold degeneracy, for every B")
+    report("\n  PART C: θ = 0 gives Δ₁ = Δ₂ for every B (A = 1)")
     report(f"    {'B':>10} {'Δ₀':>12} {'Δ₁':>12} {'Δ₂':>12} "
-           f"{'|Δ₁−Δ₂|':>10}")
+           f"{'|Δ₁−Δ₂|':>10} {'Q':>10}")
     theta0_deg = True
-    for B in (0.2, 1.0, B_CANON, 1.9):
+    for B in (0.0, 0.2, 1.0, B_CANON, 1.9):
         d = spectrum(1.0, B, 0.0)
         split = abs(d[1] - d[2])
         theta0_deg &= split < 1e-12
         report(f"    {B:10.6f} {d[0]:12.6f} {d[1]:12.6f} {d[2]:12.6f} "
-               f"{split:10.2e}")
+               f"{split:10.2e} {koide_Q(d):10.6f}")
     assert theta0_deg
-    report("    → any circulant with a REAL off diagonal (θ = 0) is "
-           "structurally")
-    report("      incapable of three generations, at any coupling")
+    report("    Q = 1/3 only at B = 0, where all three gaps coincide.")
     out["theta0_degenerate"] = bool(theta0_deg)
 
     ## the three claimants side by side ##
@@ -285,10 +293,10 @@ def run(report=print):
 
     # # PART D: branch exclusivity for the substrate ##
     report("\n  PART D: the substrate's branch exclusivity (hermitian "
-           "dynamics)")
+           "dynamics, gas sign)")
     report("    At α = 0 the normal circulant of the hermitian equation "
            "gives")
-    report("        B/A = 2(1 + 3r/2)/(1 − r),   r = g₁/g₀")
+    report("        B/A = 2|1 + 3r/2|/(1 − r),   r = g₁/g₀")
     report("    (a nonhermitian equation reads 2 + r instead; see "
            "nls_soliton.py)")
     report(f"    {'g₁/g₀':>10} {'B/A':>10} {'max growth':>12} "
@@ -305,9 +313,9 @@ def run(report=print):
         assert abs((B_r / A_r)
                    - abs(2.0 * (1 + 1.5 * r) / (1 - r))) < 1e-12
     r_needed = (B_CANON - 2.0) / (3.0 + B_CANON)
-    A_n, B_n, _, _ = bdg_circulant(1.0, r_needed)
+    A_n, B_n, _, eigs_n = bdg_circulant(1.0, r_needed)
     g_n = bdg_max_growth(1.0, r_needed)
-    report(f"    B/A = √2 requires g₁/g₀ = {r_needed:.6f} < 0 "
+    report(f"    On the positive gap branch B/A = √2 requires g₁/g₀ = {r_needed:.6f} < 0 "
            f"(check: B/A = {B_n / A_n:.9f})")
     report(f"    at that coupling max growth = {g_n:.6f} → "
            f"NO instability, no knots")
@@ -316,6 +324,7 @@ def run(report=print):
     report("      DISJOINT at α = 0.  Not a tuning problem.")
     out["r_needed_for_sqrt2"] = r_needed
     assert r_needed < 0
+    assert (eigs_n > 0).all()
     assert abs(B_n / A_n - B_CANON) < 1e-9
     assert g_n < 1e-8
     # validation of the 6x6 form: it reproduces the alpha = 0 theory
@@ -347,8 +356,7 @@ def run(report=print):
 
     # # PART F: the complex Z₃ phase and what it does and doesn't buy #
     report("\n  PART F: a complex Z₃ coupling (α ≠ 0)")
-    report("    The real projection that forces θ = 0 is NOT required by "
-           "hermiticity.")
+    report("    Hermiticity allows a complex off diagonal entry.")
     report("    E_α = ∫{½Σ|∇ψ|² + (g₀/2)ρ_tot² + g₁Σρ_k Re(e^{iα}ψ̄ψ)} is "
            "manifestly")
     report("    real for every α, so its gradient is hermitian; α is the "
@@ -391,10 +399,7 @@ def run(report=print):
 
     report("    WHAT THIS IS: the canonical point is REACHABLE by the "
            "substrate.")
-    report("      Only the anomalous channel reaches it: at α = 0, "
-           "θ = 0 forces")
-    report("      degeneracy and B/A ≥ 2, and no coupling reaches it "
-           "at all.")
+    report("      At α = 0 the off diagonal entry is real and two eigenvalues coincide.")
     report("    WHAT THIS IS NOT: a prediction.  Two knobs (g₁/g₀, α) "
            "are solved")
     report("      against two targets (B/A, θ), so the system is exactly "
@@ -429,7 +434,8 @@ def run(report=print):
     report("      6x6 statement: the Koide-"
            "readable branch and")
     report("      the knot forming branch are DISJOINT for EVERY "
-           "admissible (r, α).")
+           "admissible (r, α)")
+    report("      on the gas sign.")
     report("      The canonical point is a STABLE uniform phase whose "
            "linearised")
     report("      spectrum is the Koide circulant. Knots cannot form "
@@ -527,10 +533,10 @@ def run(report=print):
            "branch with Q = 2/3")
     report("    HARMONIC    : (B, θ) = (1, 0) → Q = ½, two masses "
            "degenerate. EXCLUDED")
-    report("    BdG UNIFORM : at α = 0, θ = 0 forces degeneracy and "
+    report("    BdG UNIFORM : at α = 0, two eigenvalues coincide and "
            "B/A = √2 needs")
-    report("                  g₁ < 0, which kills the instability. "
-           "Disjoint branches.")
+    report("                  g₁ < 0 on the gas sign, which kills the "
+           "instability. Disjoint branches.")
     report("    the three are NOT reconcilable at α = 0. The amplitude "
            "is pinned by Q")
     report("    alone, and the phase must come from elsewhere "
@@ -541,7 +547,7 @@ def run(report=print):
            "two coordinate patches, and it is STABLE")
     report("    (PART F, 6x6 BdG; PART G, direct dynamics), so the "
            "disjointness holds")
-    report("    for every admissible (r, α): the canonical point is a "
+    report("    for every admissible (r, α) on the gas sign: the canonical point is a "
            "stable uniform")
     report("    phase carrying the Koide circulant, and the "
            "knot forming phase cannot")

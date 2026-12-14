@@ -43,6 +43,9 @@ which is 1/2 = 1/d (the anisotropic Weyl value) in d = 2 where the contact coupl
 TT SECTOR. Pi_TT = M2 + A w^2 - B k^2 + O(w^4, k^4 log k). A is a positive spectral sum (healthy
 kinetic term); c_T^2 = B / A.
 
+SCOPE.  The gas sign g0 > 0 about the uniform clock (tests/substrate/nls_soliton.py, THE SIGN).  On
+the committed sign the vacuum is the empty field (lump_in_empty_field.py).
+
 RESULT (clock vacuum, numbers printed by run()):
   A = 4.7266e-4 > 0,  B = 5.2026e-3 > 0,
   c_T = 3.3177 = 2.191 c_ph = 3.529 c_rel,  lambda = 1/8.

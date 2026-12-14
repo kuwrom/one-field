@@ -90,10 +90,10 @@ def test_winding_texture_unit_charge():
     assert abs(abs(B) - 1.0) < 0.15
 
 
-def test_substrate_depth_measured():
-    """The substrate depth is a measured lower bound, not a premise: c rho xi^3 > ~196 per proton
-    (Super-K vs the Planckian attempt clock), ~324 ensemble. The deep condensate reading has two
-    decades of margin."""
+def test_substrate_depth_bound_under_node_event_reading():
+    """With one node event attempt per Planck time, the Super-K partial lifetime limit bounds
+    c rho xi^3 from below by about 196. Requiring fewer than one expected unwinding across the
+    ensemble gives a separate bound of about 324. Both depth bounds scale as 1/c."""
     from probes import substrate_depth
     r = substrate_depth.run(report=_silent)
     assert 190.0 < r["per_proton"] < 200.0
@@ -265,7 +265,7 @@ def test_lump_stability_common_term_binds_g1_makes_the_clock():
 def test_saturation_origin_is_the_depth_not_the_carrier():
     """The carrier's dispersion adds an attractive R^2 term to mu.  The static one loop sextic is attractive.
     The zero point energy of the relative pair would set an equilibrium five decades
-    below the measured depth floor. With the sextic the depth is
+    below the node event bound for c = 1. With the sextic the depth is
     sqrt(kappa)/(2 sqrt 3 a^2). Any total density saturating term gives the same stable count. The
     cubic norm sextic opens the relative sector at every kappa."""
     from probes import saturation_origin as so
@@ -380,7 +380,11 @@ def test_self_bound_vacuum_gas_sign_holds_nothing_self_bound_sign_binds():
     nothing without external pressure. At
     |g1/g0| = 1/sqrt2 only g0 < 0 < g1 keeps the clock as the phase
     ground state with a < 0. Adding a total density sextic gives a zero pressure point with eps - mu
-    n = 0, a real Bogoliubov spectrum, the relative gaps unchanged, and c_rel/c_ph = 0.691."""
+    n = 0, a real Bogoliubov spectrum, the relative gaps unchanged, and c_rel/c_ph = 0.691. The two
+    clock orientations have equal energy, and the lowest pass between them is a real state that costs
+    (5 - 3 sqrt 2)/48 g1 R^2 at fixed R. At equilibrium the three distinct positive normal block
+    eigenvalues give Q ≈ 0.4240 for every kappa > 0. The full Bogoliubov spectrum at zero momentum
+    has one zero mode and two excitation gaps."""
     from probes import self_bound_vacuum
 
     r = self_bound_vacuum.run(report=_silent)
@@ -391,3 +395,12 @@ def test_self_bound_vacuum_gas_sign_holds_nothing_self_bound_sign_binds():
     assert np.max(abs(r["gaps"] - r["gaps_expected"])) < 1e-4
     assert r["ratio_liquid"] == pytest.approx(0.6905, abs=1e-3)
     assert r["ratio_gas"] == pytest.approx(0.6209, abs=1e-3)
+    assert abs(r["orientation_gap"]) < 1e-12
+    assert r["clock_down"] == 0 and r["pass_down"] == 1 and r["pass_is_lowest"]
+    assert r["barrier"] == pytest.approx((5 - 3 * np.sqrt(2)) / 48 * r["R0"]**2 / np.sqrt(2), abs=1e-10)
+    assert r["barrier_fraction"] == pytest.approx(0.0361, abs=2e-4)
+    normal_eigenvalues = r["circulant_gaps"]
+    assert normal_eigenvalues[0] > 0 and len(set(np.round(normal_eigenvalues, 6))) == 3
+    assert r["BA_liquid"] == pytest.approx(0.7377, abs=1e-3)
+    q_expected = 14 / 3 - 3 * np.sqrt(2)
+    assert all(q == pytest.approx(q_expected, abs=1e-6) for q in r["Q_by_kappa"].values())

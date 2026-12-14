@@ -5,7 +5,7 @@ The knot generates the anomalous phase
 CONTEXT.  The Koide readable and knot forming phases of the substrate are disjoint for every
 admissible uniform coupling (r, alpha) (circulant_normalization PARTS D-G). At alpha = 0 the off
 diagonal entries of the interaction matrix are density weighted and REAL for every field configuration.
-So no state can generate the Koide phase in the NORMAL channel.  The remaining
+So no state with real components can generate the Koide phase in the NORMAL channel.  The remaining
 mechanism is the ANOMALOUS (pair) channel. Its BdG couplings go as psi psi, so they carry the phases
 of a nonuniform state.  This probe constructs a certified stationary knot and takes the first
 reading of that channel.
@@ -28,7 +28,7 @@ MEASURED (seed 11, N = 256, L = 40, residual ~1e-3).
   the phase lives
   in the normal channel).  The stationary knot has |sin beta| = 0.70
   at the core and 0.57 as the density weighted mean. This is a genuinely complex anomalous channel
-  that NO uniform state carries. The circular mean is beta = +0.171, identified with no target. ONE SEED.
+  that the symmetric background does not carry. The circular mean is beta = +0.171, identified with no target. ONE SEED.
   The existence facts are frozen. No quantitative
   identification is pinned.
 
@@ -42,12 +42,12 @@ BDG SPECTRUM (bdg() below).  The full 6N x 6N BdG on the certified background, w
 Laplacian and Wirtinger blocks.
 Validated: two exact zero modes (phase, translation), and stability at the residual scale (max Im
 omega ~ 1e-2).  MEASURED: the knot HYBRIDIZES the relative channels. Its low modes carry mixed q1/q2
-weight (~0.40/0.44). By contrast, every uniform alpha = 0 medium has exact q eigenmodes with exact
+weight (~0.40/0.44). By contrast, the symmetric background at alpha = 0 has exact q eigenmodes with exact
 q1/q2 degeneracy.  The knot lifts that degeneracy at the level of the eigenbasis.  No sharply
 localized internal triplet exists on this broad saturated texture (IPR ~ 1-2). The interpretation
 and its falsifier are the LAYER SCOPING statement in circulant_normalization.py. The classical layer
 provides the slots, the ratios are set at the deeper foldings, and a classical measurement of Q =
-2/3 would falsify that scoping.
+2/3 on the matter forming branch would falsify that scoping.
 
 SCOPE.  The gas sign g0 > 0 over a held uniform background
 (tests/substrate/nls_soliton.py, THE SIGN).  On the committed sign the particle is the spinning lump (spinning_lump.py).
@@ -178,7 +178,7 @@ def run(report=print):
     assert s[core] > 0.1
     report("-" * 70)
     report("  VERDICT: the knot GENERATES the anomalous phase the "
-           "uniform medium cannot")
+           "symmetric background cannot")
     report("  carry (uniform sin beta = 0 by identity; knot mean |sin beta| "
            f"= {mean_s:.2f}).  The")
     report("  quantitative identification (mean beta vs the canonical "

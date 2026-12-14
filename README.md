@@ -3,7 +3,7 @@
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.20323890.svg)](https://doi.org/10.5281/zenodo.20323890)
 [![tests](https://github.com/kuwrom/one-field/actions/workflows/tests.yml/badge.svg)](https://github.com/kuwrom/one-field/actions/workflows/tests.yml)
 
-Anything that exists already affects itself by being there. To be is, minimally, to be self-present. We mean this physically. A field has access to itself, the way a single photon passing through both slits interferes with itself. We call this self-presence, and interference is how it shows up. This framework starts from one field touching itself and records what emerges.
+Anything that exists already affects itself by being there. To be is, minimally, to be self-present. We mean this physically. A field has access to itself. We call this self-presence. At the quantum level, interference is how the patterns it forms are read, as with a single photon passing through both slits. This framework starts from one field touching itself and records what emerges.
 
 **A substrate self-interferes. Exactly one family of standing wave patterns closes to give our universe: the Standard Model, gravity, and the dark sector.**
 

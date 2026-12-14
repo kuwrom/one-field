@@ -40,7 +40,11 @@ diluteness rho xi^3 is a substrate depth parameter the web does not fix.  READ A
 stable fermionic matter exists, so through the closed implication chain the framework requires the
 substrate to be a deep condensate (rho xi^3 >> 1). Any independent measure of substrate depth must
 give that result.  Killed by: a derivation forcing rho xi^3 ~ 1, or the charged sector gap closing
-beyond Gaussian order in the saturated regime.
+beyond Gaussian order in the saturated regime.  That requirement is the node event reading of the gas
+sign probes.  If the common mode carries the gauge coupling, the depth it fixes fails that
+requirement, so the node event channel and that common mode are incompatible.  The self-bound lump
+carries no texture to unwind: its circulation persists by the conservation of charge and angular
+momentum (substrate_depth.py, THE CHANNEL).
 
 MEASURED.  Under the nonvariational variant of the equation, the classical endpoint is DEFECT FREE
 (rho_v = 0, perimeter law). Taken alone, that would mean the confined phase is not a property of the

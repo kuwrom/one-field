@@ -69,9 +69,10 @@ Matter formation therefore SELECTS A SCALE: the substrate picks a length and doe
 The instability saturates through nonlinear feedback.  By the closure theorem, any Z₃
 invariant spectrum it leaves is a circulant Δₖ = A + B cos(θ + 2πk/3). LAYER SCOPING (tests/probes/circulant_normalization.py):
 the classical field supplies the slots (a stable loop,
-three bound modes, channel lifting).  The amplitude √2 and phase 2/9 of the Koide circulant belong
-to the quantized bookkeeping.  The classical BdG at g₁ = g₀/√2 does not reproduce them (B/A = 14.07,
-θ = 0).  A classical measurement of Q = 2/3 would falsify that scoping.
+the three positions locked into the clock (tests/probes/lump_stability.py), channel lifting).  The
+amplitude √2 and phase 2/9 of the Koide circulant belong to the quantized bookkeeping.  The classical
+BdG at |g₁/g₀| = 1/√2 does not reproduce them (B/A = 14.07 and θ = 0 on the gas sign).
+A classical measurement of Q = 2/3 on the matter forming branch would falsify that scoping.
 
 ═══════════════════════════════════════════════════════════════════════
 MADELUNG DECOMPOSITION
@@ -118,7 +119,7 @@ from interference.root import (BA_ratio as _BA_ratio, Q0 as _Q0,  # noqa: E402
 # projector lemma (octonions.py).  The two body coupling reads that
 # number in COUPLING space as g₁/g₀ = 1/(B/A).  The rival readings:
 #   • matching the BdG circulant's B/A to √2 needs g₁/g₀ = −0.1327,
-#     which removes the modulational instability altogether;
+#     which on the gas sign removes the modulational instability altogether;
 #   • matching Koide Q of the BdG eigenvalues needs a third value.
 # See tests/probes/circulant_normalization.py for the full comparison.
 # The value below is the magnitude of the identification.  The
@@ -518,11 +519,11 @@ def derive(verbose=True):
     #     B/A = 2(1 + 3r/2)/(1 − r),   r = g₁/g₀
     # At the framework's r = 1/√2 this is 14.07, not the A = B form's
     # 2 + r = 2.71.  Solving B/A = √2 needs r = (√2−2)/(3+√2)
-    # = −0.1327 < 0.  So the Koide positive gap branch requires g₁ < 0,
-    # and g₁ < 0 removes the modulational instability.  θ = 0 (real
-    # coupling) forces Δ₁ = Δ₂ at any amplitude.  A complex Z₃ phase α
-    # lifts both obstructions and IS hermitian admissible
-    # (interaction_matrix), but the uniform state is then stable.
+    # = −0.1327 < 0.  On this module's gas sign the Koide positive gap
+    # branch then requires g₁ < 0, and g₁ < 0 removes the modulational
+    # instability.  θ = 0 (real coupling) forces Δ₁ = Δ₂ at any amplitude.
+    # A complex Z₃ phase α lifts both obstructions and IS hermitian
+    # admissible (interaction_matrix), but the uniform state is then stable.
     # See tests/probes/circulant_normalization.py.
     A_mass = float(bdg['A'][0, 0])           # c₀ = (g₀−g₁)ρ₀
     B_mass = 2.0 * float(bdg['A'][0, 1])     # |B| = 2(g₀+3g₁/2)ρ₀
@@ -537,8 +538,8 @@ def derive(verbose=True):
     print(f"    Q₀ = 1/3 + (B/A)²/6 = {Q0:.6f} = d₁₀/d₁₁ = 2/3")
     print(f"    substrate BdG circulant: B/A = 2(1+3r/2)/(1−r) = "
           f"{B_mass/A_mass:.6f}, θ = 0")
-    print(f"    B/A = √2 would need r = {r_koide:.6f} < 0 → no "
-          f"instability, no knots")
+    print(f"    B/A = √2 would need r = {r_koide:.6f} < 0 → on the gas "
+          f"sign no instability, no knots")
     print(f"    → the knot forming and the Koide carrying branches are "
           f"disjoint.")
     print(f"      Q₀ is read at the algebra layer "

@@ -164,7 +164,7 @@ def test_arena_rulers_one_clock_zero_rulers():
     """The continuous symmetry algebra of V is one dimensional (the common phase). The clock Hessian at
     fixed rho_tot has exactly one zero. The relative block is (5 -/+ sqrt13) g1 rho/2, paired by the
     twisted Z3 structure J (J^2 = -1, [H, J] = 0), with no zero. The U(1)^3 extension gives at most
-    two rulers. Three rulers are incompatible with the locked circulant and with the rank bound."""
+    two rulers. Three rulers are incompatible with the locked phases and with the rank bound."""
     from probes import arena_rulers
 
     r = arena_rulers.run(report=_silent)

@@ -12,6 +12,9 @@ PRE STATED MEANINGS (written before looking):
       spectrum lives at the MTC layer (mtc_spectrum.py), where the papers derive it.
   (c) broadband -> turbulent state. A true stationary profile is needed first.
 
+SCOPE.  The gas sign g0 > 0 over a held uniform background
+(tests/substrate/nls_soliton.py, THE SIGN).  On the committed sign the particle is the spinning lump (spinning_lump.py).
+
 RESULT. Outcome (a) is absent: no three lines sit in the fringe ratios. The circulant spectrum is
 read at the MTC layer (mtc_spectrum.py).
 

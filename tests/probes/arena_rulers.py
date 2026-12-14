@@ -229,7 +229,7 @@ def run(report=print):
     report("RESULT: one clock, zero rulers. Three rulers need the whole "
            "relative block to vanish (unlocked phases) and exceed the rank "
            "bound 3 in any case: strictly incompatible with the locked "
-           "circulant.")
+           "phases.")
     return dict(mu=mu, force_error=force_error, symmetry_dim=sym_dim,
                 clock_hessian=full, sphere_hessian=sphere,
                 relative_hessian=rel, relative_expected=expected,

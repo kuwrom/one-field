@@ -32,8 +32,8 @@ resulting Z₃-circulant has three eigenstates, identified with the electron, mu
 In the engine, mass is the squared gap of that pattern.
 
 The substrate realizes the pattern as a localized clock.  The circulant spectrum (B/A = √2, θ = 2/9)
-is algebraically derived. Testing whether the confined 3D substrate locks onto it belongs to the
-realization program (emergent_clock.py).
+is algebraically derived and read at the quantized layer (LAYER SCOPING below). Testing whether the
+confined 3D substrate locks the clock belongs to the realization program (emergent_clock.py).
 
 ═══════════════════════════════════════════════════════════════════════
 THE SUBSTRATE PICTURE (self-contained summary)
@@ -42,10 +42,12 @@ THE SUBSTRATE PICTURE (self-contained summary)
 The effective local model is the Z₃-symmetric coupled nonlinear Schrödinger system for three child
 condensates ψ_k:
 
-    iħ ∂ψ_k = −D∇²ψ_k + Σ_j g_kj |ψ_j|² ψ_k,   k = 1,2,3
-    g_kk = g₀,  g_kj = g₁ (k≠j),  with the G₂ IDENTIFICATION
+    iħ ∂_tψ_k = −D∇²ψ_k + ∂V/∂ψ̄_k,   k = 1,2,3
+    V = (g₀/2)R² + g₁ Σ_k ρ_k Re(ψ̄_{k+1}ψ_{k+2}) + (κ/3)R³,
+    R the total density, κ > 0 the saturating coefficient, with the G₂ IDENTIFICATION
     |g₁/g₀| = 1/√d₁₀ and the self-bound sign g₀ < 0 < g₁
-    (tests/probes/self_bound_vacuum.py).
+    (tests/probes/self_bound_vacuum.py).  The g₁ exchange term locks
+    the three phases to the clock (tests/probes/lump_stability.py).
 
 The framework identifies a lepton with a Z₃-equivariant Bogoliubov de Gennes (BdG) standing wave on
 this system.  Closure imposes cyclicity [Δ, S] = 0 on the mass amplitude matrix (the "forgetting"
@@ -58,9 +60,11 @@ with mₖ = Δₖ²,
 On the positive branch Q = 2/3 ⟺ |B/A| = √2.  So the Koide
 relation is an algebraic identity of the branch.
 
-LAYER SCOPING.  The classical field supplies the slots (a stable loop, three bound modes, channel lifting).
-The quantized level supplies the ratios (tests/probes/circulant_normalization.py, PARTS C, D).
-A classical measurement of Q = 2/3 would falsify that scoping.
+LAYER SCOPING.  The classical field supplies the slots (a stable loop, the three positions locked into
+the clock, channel lifting).  The quantized level supplies the ratios
+(tests/probes/circulant_normalization.py, PARTS C, D).  A classical measurement of Q = 2/3 on the
+matter forming branch (knots on the gas sign, lumps on the committed sign) would falsify that
+scoping.
 
 ═══════════════════════════════════════════════════════════════════════
 LEPTON MASSES, Z₃ circulant → Koide → masses
